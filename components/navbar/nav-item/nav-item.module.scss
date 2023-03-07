@@ -1,0 +1,23 @@
+.nav-item {
+    list-style: none;
+    text-transform: uppercase;
+    color: white;
+    font-size: 1.8rem;
+    height: 4rem;
+    display: grid;
+    grid-template-columns: 2rem 12rem;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+@media screen and (min-width: 648px) {
+    .nav-item {
+        display: grid;
+        grid-template-columns: auto;
+
+        &__text {
+            display: none;
+        }    
+    }
+}
