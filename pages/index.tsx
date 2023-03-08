@@ -1,7 +1,14 @@
-import NavWrapper from "../components/navbar/nav-wrapper";
+import Head from "next/head"
 
 export default function Home() {
   return (
-    <NavWrapper />
+    <>
+      <Head>
+        <title>Jared Bottelsen</title>
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <div>Hello</div>
+    </>
+
   )
 }
