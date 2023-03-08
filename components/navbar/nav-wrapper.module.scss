@@ -1,15 +1,10 @@
+@use '../../styles/variables';
+
 .wrapper {
-    background-color: #22233E;
+    background-color: variables.$dark-shade;
     height: auto;
     width: 100vw;
     display: inline-block;
-}
-
-.open-close-icon {
-    position: absolute;
-    font-size: 1.5rem;
-    color: cyan;
-    margin-left: 3rem;
 }
 
 .menu-item-wrapper {
@@ -25,14 +20,14 @@
         align-items: center;
         &:hover,
         &:focus {
-            background-color: cyan;
-        }    
+            background-color: variables.$navy;
+        }
     }
 }
 
 @media screen and (min-width: 648px) {
     .wrapper {
         height: 100vh;
-        width: 4rem;
+        width: 5rem;
     }
 }
