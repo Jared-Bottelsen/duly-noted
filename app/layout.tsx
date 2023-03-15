@@ -1,4 +1,5 @@
 import '../styles/globals.css';
+import ProvidersWrapper from './providersWrapper';
 
 export const metadata = {
   title: 'Jared Bottelsen',
@@ -12,7 +13,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="">{children}</body>
+      <ProvidersWrapper>
+        <body className="">{children}</body>
+      </ProvidersWrapper>
     </html>
   )
 }
