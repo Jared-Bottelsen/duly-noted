@@ -1,19 +1,22 @@
 "use client";
 import NavWrapper from '../components/navbar/nav-wrapper';
-import { useSession, signIn, signOut } from 'next-auth/react';
+import { useSession, signIn } from 'next-auth/react';
+import Header from './header';
 
 export default function Home() {
   const { data: session } = useSession();
-  console.log(session);
-  return (
-    <>
-      <div className='bg-cream'>
-        <nav className='absolute'>
-          <NavWrapper />
-          <button onClick={() => signIn()}>signIn</button>
-          <button onClick={() => signOut()}>signOut</button>
-        </nav>
-      </div>
-    </>
-  )
+  if (session) {
+    return (
+      <>
+        <div className='bg-light-teal h-screen'>
+          <nav className='absolute'>
+            <NavWrapper />
+          </nav>
+          <Header user={session?.user}></Header>
+        </div>
+      </>
+    )
+  } else {
+    return <button onClick={() => signIn()}>signIn</button>
+  }
 }
