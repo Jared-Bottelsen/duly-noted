@@ -1,7 +1,6 @@
-"use client";
 import NavWrapper from '../components/navbar/nav-wrapper';
 import { useSession, signIn } from 'next-auth/react';
-import Header from './header';
+import Header from '../components/header/header';
 
 export default function Home() {
   const { data: session } = useSession();
