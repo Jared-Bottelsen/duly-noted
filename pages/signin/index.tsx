@@ -13,17 +13,23 @@ interface ProviderInfo {
 
 function Signin({ providers }) {
   return (
-    <div>
-      {Object.values(providers).map((provider: ProviderInfo) => {
-        return (
-          <div key={provider.name}>
-            <button onClick={() => signIn(provider.id)}>
-              Sign in with {provider.name}
-            </button>
-          </div>
-        );
-      })}
-    </div>
+    <>
+      <main className='flex h-screen justify-center items-center bg-light-teal'>
+        <section className='flex justify-center items-center p-56 bg-dark-shade'>
+          <div className='flex justify-center p-4 w-56 border-2 border-main'>
+            {Object.values(providers).map((provider: ProviderInfo) => {
+              return (
+                <div key={provider.name}>
+                  <button onClick={() => signIn(provider.id)} className="text-light-shade">
+                    Sign in with {provider.name}
+                  </button>
+                </div>
+              );
+            })}
+          </div>    
+        </section>
+      </main>
+    </>
   );
 }
 
