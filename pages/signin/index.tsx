@@ -1,7 +1,8 @@
-import { getProviders, signIn, getCsrfToken } from 'next-auth/react';
+import { getProviders, signIn } from 'next-auth/react';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
 import { GetServerSidePropsContext } from 'next';
+import Image from 'next/image';
 
 interface ProviderInfo {
   callbackUrl: string,
@@ -14,19 +15,15 @@ interface ProviderInfo {
 function Signin({ providers }) {
   return (
     <>
-      <main className='flex h-screen justify-center items-center bg-light-teal'>
-        <section className='flex justify-center items-center p-56 bg-dark-shade'>
-          <div className='flex justify-center p-4 w-56 border-2 border-main'>
-            {Object.values(providers).map((provider: ProviderInfo) => {
-              return (
-                <div key={provider.name}>
-                  <button onClick={() => signIn(provider.id)} className="text-light-shade">
-                    Sign in with {provider.name}
-                  </button>
-                </div>
-              );
-            })}
-          </div>    
+      <main className='flex h-screen justify-center items-center bg-cream'>
+        <section className='flex justify-center items-center px-12 py-48 md:p-56 glass-bg-border'>
+          {Object.values(providers).map((provider: ProviderInfo) => {
+            return (
+              <button key={provider.name} onClick={() => signIn(provider.id)}>
+                <Image src="/google-button.png" height="250" width="250" alt="signin with Google"></Image>
+              </button>
+            );
+          })}
         </section>
       </main>
     </>
