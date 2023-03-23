@@ -8,7 +8,7 @@ export default function Home({ userSession }) {
   if (userSession) {
     return (
       <>
-        <div className='bg-light-teal h-screen'>
+        <div className='bg-cream h-screen'>
           <nav className='absolute'>
             <NavWrapper />
           </nav>
