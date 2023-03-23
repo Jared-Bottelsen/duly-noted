@@ -1,7 +1,6 @@
 @use '../../styles/variables';
 
 .wrapper {
-    background-color: variables.$dark-shade;
     height: auto;
     width: 100vw;
     display: inline-block;
@@ -13,21 +12,23 @@
     flex-direction: column;
     height: 100%;
     &__item {
-        width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
+        color: variables.$navy;
         &:hover,
         &:focus {
-            background-color: variables.$navy;
+            background-color: variables.$dark-accent;
+            color: variables.$light-teal;
+            border-radius: 16px;
         }
     }
 }
 
 @media screen and (min-width: 648px) {
     .wrapper {
-        height: 100vh;
+        height: 50vh;
         width: 5rem;
-        padding-top: 5rem;
+        margin-top: 25vh;
     }
 }

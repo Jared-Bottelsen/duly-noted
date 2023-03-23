@@ -27,7 +27,7 @@ export default function NavWrapper() {
 
   return (
     <>
-      <div className={styles['wrapper']}>
+      <div className={`${styles['wrapper']} glass-bg-border`}>
         <ul className={styles['menu-item-wrapper']}>
           {menuItems.map((item, index) => {
             const isLogout: boolean = item.name === 'logout';
