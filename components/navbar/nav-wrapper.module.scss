@@ -1,20 +1,16 @@
 @use '../../styles/variables';
 
 .wrapper {
-    height: auto;
+    position: fixed;
+    bottom: 0;
     width: 100vw;
-    display: inline-block;
 }
 
 .menu-item-wrapper {
     display: flex;
-    justify-content: flex-start;
-    flex-direction: column;
-    height: 100%;
+    justify-content: space-evenly;
+    flex-direction: row;
     &__item {
-        display: flex;
-        justify-content: center;
-        align-items: center;
         color: variables.$navy;
         &:hover,
         &:focus {
@@ -29,6 +25,12 @@
     .wrapper {
         height: 50vh;
         width: 5rem;
-        margin-top: 25vh;
+        bottom: 25%;
+    }
+
+    .menu-item-wrapper {
+        height: 100%;
+        flex-direction: column;
+        justify-content: flex-start;
     }
 }
