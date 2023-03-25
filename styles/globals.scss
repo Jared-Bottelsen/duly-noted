@@ -17,3 +17,9 @@
 .glass-bg {
   @extend %glass;
 }
+
+@media screen and (max-width: 648px) {
+  .glass-bg-border {
+    border-radius: 0;
+  }
+}
