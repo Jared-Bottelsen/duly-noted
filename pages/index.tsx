@@ -1,10 +1,9 @@
 import NavWrapper from '../components/navbar/nav-wrapper';
 import Header from '../components/header/header';
-import { GetServerSidePropsContext } from 'next';
-import { getServerSession } from 'next-auth';
-import { authOptions } from './api/auth/[...nextauth]';
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
+import prisma from '../lib/prisma';
 
-export default function Home({ userSession }) {
+export default function Home({ userSession }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   if (userSession) {
     return (
       <>
@@ -12,7 +11,7 @@ export default function Home({ userSession }) {
           <nav className='absolute'>
             <NavWrapper />
           </nav>
-          <Header user={userSession?.user}></Header>
+          <Header user={userSession}></Header>
         </div>
       </>
     )
@@ -20,10 +19,24 @@ export default function Home({ userSession }) {
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const { req, res } = context;
-  const session = await getServerSession(req, res, authOptions);
+  const browserSession = context.req.cookies['next-auth.session-token'];
+  const session = await prisma.session.findFirst({
+    where: {
+      sessionToken: browserSession
+    }
+  })
+  const user = await prisma.user.findFirst({
+    where: {
+      id: session?.userId
+    }
+  })
 
   if (!session) {
+    await prisma.user.delete({
+      where: {
+        id: user?.id
+      }
+    })
     return {
       redirect: { destination: "/signin"}
     }
@@ -31,7 +44,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      userSession: session
+      userSession: user
     }
   }
 }
