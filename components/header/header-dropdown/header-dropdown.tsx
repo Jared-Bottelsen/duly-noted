@@ -1,4 +1,3 @@
-import { signOut } from "next-auth/react"
 import Header from "../header"
 
 export default function HeaderDropdown(props: any) {
@@ -27,7 +26,7 @@ export default function HeaderDropdown(props: any) {
             <nav className="w-full">
                 <ul>
                     <button
-                        onClick={() => signOut()}
+                        onClick={() => props.userLogout()}
                         className="
                             w-full
                             p-1

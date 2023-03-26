@@ -1,3 +1,4 @@
+import { signOut } from 'next-auth/react';
 import { useState, useRef, useEffect } from 'react'
 import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
@@ -8,16 +9,22 @@ export default function Navigation(props: any) {
     const dropdownMenu: any = useRef(null);
 
     useEffect(() => {
+        function closeDropdown(e: Event) {
+            if (dropdownMenu.current && dropdownVisibility && !dropdownMenu.current.contains(e.target)) {
+                setDropdownVisibility(false);
+            }
+        }
+
         document.addEventListener('mousedown', closeDropdown);
+
          return () => {
             document.removeEventListener('mousedown', closeDropdown);
          }
     })
 
-    function closeDropdown(e: Event) {
-        if (dropdownMenu.current && dropdownVisibility && !dropdownMenu.current.contains(e.target)) {
-            setDropdownVisibility(false);
-        }
+    function userLogout() {
+        setDropdownVisibility(false);
+        signOut();
     }
 
     return (
@@ -36,7 +43,7 @@ export default function Navigation(props: any) {
                     >
                     <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
                 </button>
-                { dropdownVisibility && <HeaderDropdown user={props.user} /> }
+                { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
             </div>
         </aside>
     )
