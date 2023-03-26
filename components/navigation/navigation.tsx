@@ -17,9 +17,9 @@ export default function Navigation(props: any) {
 
         document.addEventListener('mousedown', closeDropdown);
 
-         return () => {
+        return () => {
             document.removeEventListener('mousedown', closeDropdown);
-         }
+        }
     })
 
     function userLogout() {
