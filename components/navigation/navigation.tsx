@@ -1,0 +1,43 @@
+import { useState, useRef, useEffect } from 'react'
+import Header from "../header/header";
+import HeaderDropdown from "../header/header-dropdown/header-dropdown";
+
+export default function Navigation(props: any) {
+
+    const [dropdownVisibility, setDropdownVisibility] = useState(false);
+    const dropdownMenu: any = useRef(null);
+
+    useEffect(() => {
+        document.addEventListener('mousedown', closeDropdown);
+         return () => {
+            document.removeEventListener('mousedown', closeDropdown);
+         }
+    })
+
+    function closeDropdown(e: Event) {
+        if (dropdownMenu.current && dropdownVisibility && !dropdownMenu.current.contains(e.target)) {
+            setDropdownVisibility(false);
+        }
+    }
+
+    return (
+        <aside className="h-screen w-64 bg-dark-shade">
+            <div ref={dropdownMenu}>
+                <button 
+                    onClick={() => setDropdownVisibility(!dropdownVisibility)}
+                    className="
+                        flex
+                        justify-center
+                        w-full
+                        hover:bg-main
+                        hover:bg-opacity-40
+                        p-3
+                        h-20"
+                    >
+                    <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
+                </button>
+                { dropdownVisibility && <HeaderDropdown user={props.user} /> }
+            </div>
+        </aside>
+    )
+}

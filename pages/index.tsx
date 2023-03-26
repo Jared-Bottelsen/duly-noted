@@ -1,7 +1,6 @@
-import NavWrapper from '../components/navbar/nav-wrapper';
-import Header from '../components/header/header';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 import prisma from '../lib/prisma';
+import Navigation from '../components/navigation/navigation';
 
 export default function Home({ userSession }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   if (userSession) {
@@ -9,9 +8,8 @@ export default function Home({ userSession }: InferGetServerSidePropsType<typeof
       <>
         <div className='bg-cream h-screen'>
           <nav className='absolute'>
-            <NavWrapper />
+            <Navigation user={userSession} />
           </nav>
-          <Header user={userSession}></Header>
         </div>
       </>
     )
