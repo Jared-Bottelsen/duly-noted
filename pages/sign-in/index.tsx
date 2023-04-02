@@ -1,7 +1,7 @@
 import { getProviders, signIn } from 'next-auth/react';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../api/auth/[...nextauth]';
-import { GetServerSidePropsContext } from 'next';
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 import Image from 'next/image';
 
 interface ProviderInfo {
@@ -12,12 +12,12 @@ interface ProviderInfo {
   type: string
 }
 
-function Signin({ providers }) {
+function Signin({ providers }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <>
       <main className='flex h-screen justify-center items-center bg-cream'>
         <section className='flex justify-center items-center px-12 py-48 md:p-56 glass-bg-border'>
-          {Object.values(providers).map((provider: ProviderInfo) => {
+          {Object.values(providers as any).map((provider: ProviderInfo) => {
             return (
               <button key={provider.name} onClick={() => signIn(provider.id)}>
                 <Image src="/google-button.png" height="250" width="250" alt="signin with Google"></Image>
@@ -39,7 +39,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   if (session) {
     return {
-      redirect: { destination: "/" },
+      redirect: { destination: `/users/${session.user?.name?.replace(/ /g, '_')}`}
     };
   }
 
