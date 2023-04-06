@@ -39,7 +39,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   if (session) {
     return {
-      redirect: { destination: `/u/${session.user?.name?.replace(/ /g, '_')}`}
+      redirect: { destination: `/${session.user?.name?.replace(/ /g, '_')}`}
     };
   }
 
