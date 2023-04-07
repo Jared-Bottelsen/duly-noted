@@ -1,8 +1,8 @@
 import { authOptions } from './api/auth/[...nextauth]';
 import { getServerSession } from 'next-auth';
-import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
+import { GetServerSidePropsContext } from 'next';
 
-export default function Home(props: InferGetServerSidePropsType<typeof getServerSideProps>) {
+export default function Home() {
   return
 }
 
