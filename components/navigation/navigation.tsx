@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
-import PageNav from '../page/page-nav';
+import PageFolder from '../page/page-folder';
 
 export default function Navigation(props: any) {
 
@@ -46,7 +46,7 @@ export default function Navigation(props: any) {
                         w-full
                         hover:bg-main
                         hover:bg-opacity-40
-                        p-3
+                        p-2
                         h-20"
                     >
                     <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
@@ -54,7 +54,8 @@ export default function Navigation(props: any) {
                 { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
             </div>
             <div>
-                { pages.map((i) => <PageNav key={i} /> ) }
+                {/* { pages.map((i) => <PageLink key={i} /> ) } */}
+                <PageFolder/>
             </div>
             <button
                 onClick={() => addPage()}
@@ -62,10 +63,11 @@ export default function Navigation(props: any) {
                     flex
                     items-center
                     mt-2
-                    pl-6
+                    pl-4
                     gap-2
                     w-full
                     text-light-teal
+                    text-lg
                     hover:bg-main 
                     hover:bg-opacity-40'
                 >

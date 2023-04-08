@@ -5,7 +5,7 @@ import Navigation from "./navigation/navigation";
 export default function Layout({ children }: { children: React.ReactNode}) {
   const { data: session } = useSession();
   return (
-    <div className="flex">
+    <div className={session ? "flex" : ""}>
       { session && <Navigation user={session.user}/> }
       <main>{ children }</main>
     </div>

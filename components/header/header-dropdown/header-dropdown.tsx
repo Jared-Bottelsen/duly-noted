@@ -4,6 +4,7 @@ export default function HeaderDropdown(props: any) {
     return (
         <article 
             className="
+                z-50
                 absolute
                 w-72
                 p-4
