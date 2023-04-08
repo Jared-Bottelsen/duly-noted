@@ -4,6 +4,7 @@ import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import PageFolder from '../page/page-folder';
+import { Resizable } from 're-resizable';
 
 export default function Navigation(props: any) {
 
@@ -36,44 +37,48 @@ export default function Navigation(props: any) {
     }
 
     return (
-        <aside className="h-screen w-64 bg-dark-shade">
-            <div ref={dropdownMenu}>
-                <button 
-                    onClick={() => setDropdownVisibility(!dropdownVisibility)}
-                    className="
+        <Resizable
+            minWidth={264}
+            maxWidth={500}
+        >
+            <aside className="h-screen bg-dark-shade">
+                <div ref={dropdownMenu}>
+                    <button 
+                        onClick={() => setDropdownVisibility(!dropdownVisibility)}
+                        className="
+                            w-full
+                            pl-4
+                            hover:bg-main
+                            hover:bg-opacity-40
+                            p-2
+                            h-20"
+                        >
+                        <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
+                    </button>
+                    { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
+                </div>
+                <div>
+                    {/* { pages.map((i) => <PageLink key={i} /> ) } */}
+                    <PageFolder/>
+                </div>
+                <button
+                    onClick={() => addPage()}
+                    className='
                         flex
-                        justify-center
+                        items-center
+                        mt-2
+                        pl-4
+                        gap-2
                         w-full
-                        hover:bg-main
-                        hover:bg-opacity-40
-                        p-2
-                        h-20"
+                        text-light-teal
+                        text-lg
+                        hover:bg-main 
+                        hover:bg-opacity-40'
                     >
-                    <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
+                    <FaPlus />
+                    Add a Page
                 </button>
-                { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
-            </div>
-            <div>
-                {/* { pages.map((i) => <PageLink key={i} /> ) } */}
-                <PageFolder/>
-            </div>
-            <button
-                onClick={() => addPage()}
-                className='
-                    flex
-                    items-center
-                    mt-2
-                    pl-4
-                    gap-2
-                    w-full
-                    text-light-teal
-                    text-lg
-                    hover:bg-main 
-                    hover:bg-opacity-40'
-                >
-                <FaPlus />
-                Add a Page
-            </button>
-        </aside>
+            </aside>
+        </Resizable>
     )
 }
