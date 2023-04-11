@@ -3,15 +3,54 @@ import { useState, useRef, useEffect } from 'react'
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
-import PageFolder from '../page/page-folder';
 import { Resizable } from 're-resizable';
+import Content from '../content/content';
 
 export default function Navigation(props: any) {
-
     const [dropdownVisibility, setDropdownVisibility] = useState(false);
     const dropdownMenu: any = useRef(null);
 
-    const [pages, setPages] = useState([0]);
+    const testContent: any[] = [
+        {
+            id: 12345,
+            name: 'Folder 1',
+            contentType: 'folder',
+            depth: 0,
+            children: [
+                {
+                    id: 11223,
+                    name: 'folder 2',
+                    contentType: 'folder',
+                    depth: 1,
+                    children: [
+                        {
+                            id: 11222,
+                            contentType: 'page',
+                            depth: 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 44332,
+            contentType: 'page',
+            depth: 0
+        },
+        {
+            id: 43423,
+            name: 'Folder 3',
+            contentType: 'folder',
+            depth: 0,
+            children: [
+                {
+                    id: 54542,
+                    contentType: 'page',
+                    depth: 1
+                }
+            ]
+        }
+    ]
 
     useEffect(() => {
         function closeDropdown(e: Event) {
@@ -30,10 +69,6 @@ export default function Navigation(props: any) {
     function userLogout() {
         setDropdownVisibility(false);
         signOut();
-    }
-
-    function addPage() {
-        setPages([...pages, 1])
     }
 
     return (
@@ -58,11 +93,9 @@ export default function Navigation(props: any) {
                     { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
                 </div>
                 <div>
-                    {/* { pages.map((i) => <PageLink key={i} /> ) } */}
-                    <PageFolder/>
+                    <Content content={testContent} />
                 </div>
                 <button
-                    onClick={() => addPage()}
                     className='
                         flex
                         items-center
