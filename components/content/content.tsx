@@ -1,8 +1,8 @@
-import Page from "../page/page"
+import Page from "./page"
 import { useState } from "react"
-import { FaFolderOpen } from "react-icons/fa";
+import Folder from "./folder";
 
-export default function Content({content}) {
+export default function Content({ content }) {
   const [showChildren, setShowChildren] = useState({});
 
   const toggleChildren = (name) => {
@@ -11,38 +11,35 @@ export default function Content({content}) {
 
   return (
     <>
-      <div className="pl-6">
+      <div className="pl-4">
         {
-          content.map((parent) => {
+          content.map((folders) => {
             return (
-              <div key={parent.id}>
+              <div key={folders.id}>
                 {
-                  parent.contentType === 'folder' &&
-                  <button
-                    onClick={() => toggleChildren(parent.name)} 
-                    className='
-                      flex
-                      gap-2
-                      w-full
-                      items-center
-                      text-light-teal
-                      text-lg
-                      hover:bg-main
-                      hover:bg-opacity-40'
-                  >
-                    <FaFolderOpen/>
-                    <p>{parent.id}</p>
-                  </button>
+                  folders.isFolder &&
+                    <Folder toggle={toggleChildren} childName={folders.name}/>
                 }
                 {
-                  parent.contentType === 'page' &&
+                  folders.children &&
+                    <div className="border-l-2 border-light-teal border-spacing-1" style={{ display: !showChildren[folders.name] ? "none" : "block" }}>
+                      <Content content={folders.children} />
+                    </div>
+                }
+              </div>
+            )
+          })
+        }
+      </div>
+
+      <div className="pl-4">
+        {
+          content.map((pages) => {
+            return (
+              <div key={pages.id}>
+                {
+                  !pages.isFolder &&
                     <Page/>
-                }
-                {
-                  parent.children &&
-                  <div style={{ display: !showChildren[parent.name] ? "none" : "block" }}>
-                    <Content content={parent.children} />
-                  </div>
                 }
               </div>
             )
