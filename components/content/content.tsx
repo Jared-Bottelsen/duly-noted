@@ -22,7 +22,10 @@ export default function Content({ content }) {
                 }
                 {
                   folders.children &&
-                    <div className="border-l-2 border-light-teal border-spacing-1" style={{ display: !showChildren[folders.name] ? "none" : "block" }}>
+                    <div
+                      className="border-l-2 border-light-teal border-spacing-1"
+                      style={{ display: !showChildren[folders.name] ? "none" : "block" }}
+                    >
                       <Content content={folders.children} />
                     </div>
                 }

@@ -5,10 +5,14 @@ import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
 import Content from '../content/content';
+import ContentAddButton from '../content/content-add-button';
 
 export default function Navigation(props: any) {
-    const [dropdownVisibility, setDropdownVisibility] = useState(false);
-    const dropdownMenu: any = useRef(null);
+    const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
+    const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
+
+    const contentDropdownMenu: any = useRef(null);
+    const headerDropdownMenu: any = useRef(null);
 
     const testContent: any[] = [
         {
@@ -66,20 +70,28 @@ export default function Navigation(props: any) {
 
     useEffect(() => {
         function closeDropdown(e: Event) {
-            if (dropdownMenu.current && dropdownVisibility && !dropdownMenu.current.contains(e.target)) {
-                setDropdownVisibility(false);
+            if (headerDropdownMenu.current && headerDropdownVisibility && !headerDropdownMenu.current.contains(e.target)) {
+                setHeaderDropdownVisibility(false);
+            }
+        }
+
+        function closeContentDropdown(e: Event) {
+            if (contentDropdownMenu.current && contentDropdownMenu && !contentDropdownMenu.current.contains(e.target)) {
+                setContentDropdownVisiblity(false);
             }
         }
 
         document.addEventListener('mousedown', closeDropdown);
+        document.addEventListener('mousedown', closeContentDropdown);
 
         return () => {
             document.removeEventListener('mousedown', closeDropdown);
+            document.removeEventListener('mousedown', closeContentDropdown);
         }
     })
 
     function userLogout() {
-        setDropdownVisibility(false);
+        setHeaderDropdownVisibility(false);
         signOut();
     }
 
@@ -89,9 +101,9 @@ export default function Navigation(props: any) {
             maxWidth={500}
         >
             <aside className="h-screen bg-dark-shade">
-                <div ref={dropdownMenu}>
+                <header ref={headerDropdownMenu}>
                     <button 
-                        onClick={() => setDropdownVisibility(!dropdownVisibility)}
+                        onClick={() => setHeaderDropdownVisibility(!headerDropdownVisibility)}
                         className="
                             w-full
                             pl-4
@@ -102,27 +114,37 @@ export default function Navigation(props: any) {
                         >
                         <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
                     </button>
-                    { dropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
-                </div>
-                <div>
+                    { headerDropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
+                </header>
+
+                <section>
                     <Content content={testContent} />
-                </div>
-                <button
-                    className='
-                        flex
-                        items-center
-                        mt-2
-                        pl-4
-                        gap-2
-                        w-full
-                        text-light-teal
-                        text-lg
-                        hover:bg-main 
-                        hover:bg-opacity-40'
-                    >
-                    <FaPlus />
-                    Add a Page
-                </button>
+                </section>
+
+                <section ref={contentDropdownMenu} >
+                    <button
+                        onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
+                        className='
+                            flex
+                            items-center
+                            mt-2
+                            pl-4
+                            gap-2
+                            w-full
+                            text-light-teal
+                            text-lg
+                            hover:bg-main 
+                            hover:bg-opacity-40'
+                        >
+                        <FaPlus />
+                        Add Content
+                    </button>
+                    <div className='pl-4 mt-2'>
+                        {
+                            contentDropdownVisibility && <ContentAddButton/>
+                        }
+                    </div>
+                </section>
             </aside>
         </Resizable>
     )
