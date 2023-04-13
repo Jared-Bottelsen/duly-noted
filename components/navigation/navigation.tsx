@@ -6,67 +6,15 @@ import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
 import Content from '../content/content';
 import ContentAddButton from '../content/content-add-button';
+import { testContent } from '../content/test-content';
 
 export default function Navigation(props: any) {
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
+    const [contentArray, setContentArray] = useState(testContent);
 
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
-
-    const testContent: any[] = [
-        {
-            id: 12345,
-            name: 'Folder 1',
-            isFolder: true,
-            children: [
-                {
-                    id: 11223,
-                    name: 'Folder 2',
-                    isFolder: true,
-                    children: [
-                        {
-                            id: 11222,
-                            isFolder: false,
-                        },
-                        {
-                            id: 12345,
-                            name: 'Folder 3',
-                            isFolder: true,
-                            children: [
-                                {
-                                    id: 11223,
-                                    name: 'Folder 4',
-                                    isFolder: true,
-                                    children: [
-                                        {
-                                            id: 11222,
-                                            isFolder: false,
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                    ]
-                }
-            ]
-        },
-        {
-            id: 44332,
-            isFolder: false,
-        },
-        {
-            id: 43423,
-            name: 'Folder 3',
-            isFolder: true,
-            children: [
-                {
-                    id: 54542,
-                    isFolder: false,
-                }
-            ]
-        }
-    ]
 
     useEffect(() => {
         function closeDropdown(e: Event) {
@@ -118,7 +66,7 @@ export default function Navigation(props: any) {
                 </header>
 
                 <section>
-                    <Content content={testContent} />
+                    <Content content={contentArray} />
                 </section>
 
                 <section ref={contentDropdownMenu} >
