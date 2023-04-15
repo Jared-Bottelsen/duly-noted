@@ -12,7 +12,7 @@ export default function folder(props) {
         text-light-teal
         text-lg'
     >
-      <FaFolderOpen/>
+      <FaFolderOpen className=" text-main"/>
       <p>{props.childName}</p>
     </button>
   )

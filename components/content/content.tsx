@@ -1,9 +1,11 @@
 import Page from "./page"
 import { useState } from "react"
 import Folder from "./folder";
+import { useRouter } from "next/router";
 
 export default function Content({ content }) {
   const [showChildren, setShowChildren] = useState({});
+  const router = useRouter();
 
   const toggleChildren = (name) => {
     setShowChildren({ ...showChildren, [name]: !showChildren[name] });
@@ -42,7 +44,10 @@ export default function Content({ content }) {
               <div key={pages.id}>
                 {
                   !pages.isFolder &&
-                    <Page/>
+                  <Page link={{
+                    pathname: '/[user]/page/[pid]',
+                    query: { user: router.query.user, pid: pages.id }
+                  }}/>
                 }
               </div>
             )

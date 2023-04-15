@@ -33,8 +33,7 @@ export default function HeaderDropdown(props: any) {
                             p-1
                             border-2
                             hover:bg-main
-                            hover:bg-opacity-40
-                            border-dark-shade
+                            border-light-teal
                             rounded-lg">
                         <li>Sign Out</li>
                     </button>
