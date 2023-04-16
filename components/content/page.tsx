@@ -15,7 +15,7 @@ export default function PageLink(props) {
             text-lg'
         >
             <FaFileAlt />
-            <p>The Page Title</p>  
+            <p>{props.name}</p>  
         </div>
       </Link>
     </>

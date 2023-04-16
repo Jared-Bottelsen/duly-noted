@@ -1,3 +1,5 @@
+import { IContent, ContentType } from "./contentTypes";
+
 export const testContent: any[] = [
   {
       id: 12345,
@@ -11,6 +13,7 @@ export const testContent: any[] = [
               children: [
                   {
                       id: 12455,
+                      name: 'Page 1',
                       isFolder: false,
                   },
                   {
@@ -25,6 +28,7 @@ export const testContent: any[] = [
                               children: [
                                   {
                                       id: 44433,
+                                      name: 'Page 2',
                                       isFolder: false,
                                   }
                               ]
@@ -37,6 +41,7 @@ export const testContent: any[] = [
   },
   {
       id: 44332,
+      name: 'Page 3',
       isFolder: false,
   },
   {
@@ -46,8 +51,31 @@ export const testContent: any[] = [
       children: [
           {
               id: 54542,
+              name: 'Page 4',
               isFolder: false,
           }
       ]
   }
 ]
+
+export const testFolderAddition: IContent = {
+    id: (Math.random() * 100),
+    name: `Untitled`,
+    contentType: ContentType.FOLDER,
+    isFolder: true,
+    children: [
+      {
+        id: (Math.random() * 100),
+        name: `Untitled`,
+        contentType: ContentType.PAGE,
+        isFolder: false,
+      }
+    ]
+  };
+
+export const testPageAddition: IContent = {
+    id: (Math.random() * 100),
+    name: `Untitled`,
+    contentType: ContentType.PAGE,
+    isFolder: false,
+  }

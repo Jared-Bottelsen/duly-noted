@@ -5,13 +5,14 @@ import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
 import Content from '../content/content';
-import ContentAddButton from '../content/content-add-button';
+import ContentAdd from '../content/content-add';
 import { testContent } from '../content/test-content';
+import { IContent }  from '../content/contentTypes'
 
 export default function Navigation(props: any) {
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
-    const [contentArray, setContentArray] = useState(testContent);
+    const [contentArray, setContentArray] = useState<IContent[]>(testContent);
 
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
@@ -89,7 +90,11 @@ export default function Navigation(props: any) {
                     </button>
                     <div className='pl-4 mt-2'>
                         {
-                            contentDropdownVisibility && <ContentAddButton/>
+                            contentDropdownVisibility && 
+                            <ContentAdd
+                                addNewContent={setContentArray}
+                                contentArray={contentArray}
+                            />
                         }
                     </div>
                 </section>

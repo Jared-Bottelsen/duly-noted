@@ -3,7 +3,7 @@ import { FaFolderOpen } from "react-icons/fa";
 export default function folder(props) {
   return (
     <button
-      onClick={() => props.toggle(props.childName)} 
+      onClick={() => props.toggle(props.name)} 
       className='
         flex
         gap-2
@@ -13,7 +13,7 @@ export default function folder(props) {
         text-lg'
     >
       <FaFolderOpen className=" text-main"/>
-      <p>{props.childName}</p>
+      <p>{props.name}</p>
     </button>
   )
 }

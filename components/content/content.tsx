@@ -20,7 +20,7 @@ export default function Content({ content }) {
               <div key={folders.id}>
                 {
                   folders.isFolder &&
-                    <Folder toggle={toggleChildren} childName={folders.name}/>
+                    <Folder toggle={toggleChildren} name={folders.name}/>
                 }
                 {
                   folders.children &&
@@ -44,10 +44,13 @@ export default function Content({ content }) {
               <div key={pages.id}>
                 {
                   !pages.isFolder &&
-                  <Page link={{
-                    pathname: '/[user]/page/[pid]',
-                    query: { user: router.query.user, pid: pages.id }
-                  }}/>
+                  <Page
+                    link={{
+                      pathname: '/[user]/page/[pid]',
+                      query: { user: router.query.user, pid: pages.id }
+                    }}
+                    name={pages.name}
+                  />
                 }
               </div>
             )
