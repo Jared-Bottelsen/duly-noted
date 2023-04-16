@@ -66,9 +66,9 @@ export default function Navigation(props: any) {
                     { headerDropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
                 </header>
 
-                <section>
+                <nav>
                     <Content content={contentArray} />
-                </section>
+                </nav>
 
                 <section ref={contentDropdownMenu} >
                     <button
