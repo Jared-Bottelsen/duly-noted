@@ -1,4 +1,4 @@
-import { IContent, ContentType } from "./contentTypes";
+import { IContent } from "./contentTypes";
 
 export const testContent: any[] = [
   {
@@ -59,23 +59,11 @@ export const testContent: any[] = [
 ]
 
 export const testFolderAddition: IContent = {
-    id: (Math.random() * 100),
     name: `Untitled`,
-    contentType: ContentType.FOLDER,
     isFolder: true,
-    children: [
-      {
-        id: (Math.random() * 100),
-        name: `Untitled`,
-        contentType: ContentType.PAGE,
-        isFolder: false,
-      }
-    ]
-  };
+  } as any;
 
 export const testPageAddition: IContent = {
-    id: (Math.random() * 100),
     name: `Untitled`,
-    contentType: ContentType.PAGE,
     isFolder: false,
   }
