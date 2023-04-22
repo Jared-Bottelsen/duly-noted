@@ -8,13 +8,24 @@ export default function ContentAdd(props) {
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
 
-  function addContent(content: IContent, contentName: string) {
+  async function addContent(content: IContent, contentName: string) {
     !contentName ? content.name = 'Untitled' : content.name = contentName;
 
     props.addNewContent([
         ...props.contentArray,
         content
     ])
+    
+    try {
+      const body = content
+      await fetch('/api/post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+    } catch (error) {
+      console.error(error);
+    }
 
     setIsFolder(false);
     setIsPage(false);
@@ -46,7 +57,13 @@ export default function ContentAdd(props) {
         <form onSubmit={() => event?.preventDefault()} className="flex flex-col">
           <label className="text-light-teal">{`${isFolder ? 'Folder' : 'Page'} Name`}</label>
           <div className="flex flex-col gap-3">
-            <input className="border-none focus-visible:outline-none" autoFocus type="text" value={contentName} onChange={(e) => setContentName(e.target.value)} />
+            <input
+              className="border-none focus-visible:outline-none"
+              autoFocus
+              type="text"
+              value={contentName}
+              onChange={(e) => setContentName(e.target.value)}
+            />
             <button
               onClick={() => addContent(isFolder ? testFolderAddition : testPageAddition, contentName)}
               className="w-full border-2 rounded-lg hover:bg-main border-light-teal p-1 text-light-teal"
