@@ -10,7 +10,6 @@ import { testContent } from '../content/test-content';
 import { IContent }  from '../content/contentTypes'
 
 export default function Navigation(props: any) {
-    props.userId.then((value) => console.log(value));
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
     const [contentArray, setContentArray] = useState<IContent[]>(testContent);

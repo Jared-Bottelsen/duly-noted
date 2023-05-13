@@ -1,23 +1,15 @@
-import type { AppProps, AppContext } from 'next/app'
+import type { AppProps } from 'next/app'
 import { SessionProvider } from 'next-auth/react'
 import '../styles/globals.scss';
 import Layout from '../components/layout';
-import App from 'next/app';
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <SessionProvider session={pageProps.userSession}>
+    <SessionProvider session={pageProps.session}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
     </SessionProvider>
   )
   
-}
-
-MyApp.getInitialProps = async (context: AppContext) => {
-  const ctx = App.getInitialProps(context);
-  return {
-    ...ctx,
-  }
 }
