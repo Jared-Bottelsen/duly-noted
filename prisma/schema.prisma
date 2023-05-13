@@ -64,7 +64,7 @@ model Page {
   folder    Folder? @relation(fields: [folderId], references: [id])
   folderId  String? @unique
   parent    Content? @relation(fields: [parentId], references: [id])
-  parentId  String?  @unique
+  parentId  String?
 }
 
 model Folder {
@@ -74,7 +74,7 @@ model Folder {
   children  Page[]
 
   parent    Content? @relation(fields: [parentId], references: [id])
-  parentId  String?  @unique
+  parentId  String?
 }
 
 model Content {
