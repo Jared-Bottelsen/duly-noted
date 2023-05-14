@@ -66,4 +66,4 @@ export const testFolderAddition: IContent = {
 export const testPageAddition: IContent = {
     name: `Untitled`,
     isFolder: false,
-  }
+  } as any;
