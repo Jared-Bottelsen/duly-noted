@@ -16,8 +16,13 @@
     "module": "esnext",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
     "jsx": "preserve",
     "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["src/*"]
+    },
     "plugins": [
       {
         "name": "next"
@@ -29,6 +34,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "./*.js",
+    "./src/**/*.js",
     ".next/types/**/*.ts"
   ],
   "exclude": [
