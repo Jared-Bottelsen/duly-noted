@@ -8,6 +8,7 @@ import Content from '../content/content';
 import ContentAdd from '../content/content-add';
 import { testContent } from '../content/test-content';
 import { IContent }  from '../content/contentTypes'
+import { trpc } from '~/utils/trpc';
 
 export default function Navigation(props: any) {
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
@@ -16,6 +17,9 @@ export default function Navigation(props: any) {
 
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
+
+    const testing = trpc.hello.useQuery(props.user);
+    console.log(testing.data);
 
     useEffect(() => {
         function closeDropdown(e: Event) {

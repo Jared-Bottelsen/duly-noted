@@ -2,8 +2,9 @@ import type { AppProps } from 'next/app'
 import { SessionProvider } from 'next-auth/react'
 import '../styles/globals.scss';
 import Layout from '../components/layout';
+import { trpc } from '~/utils/trpc';
 
-export default function MyApp({ Component, pageProps }: AppProps) {
+const MyApp = ({ Component, pageProps }: AppProps) => {
   return (
     <SessionProvider session={pageProps.session}>
       <Layout>
@@ -11,5 +12,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       </Layout>
     </SessionProvider>
   )
-  
 }
+
+export default trpc.withTRPC(MyApp);
