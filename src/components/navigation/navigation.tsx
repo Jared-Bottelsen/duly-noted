@@ -7,7 +7,7 @@ import { Resizable } from 're-resizable';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
 import { testContent } from '../content/test-content';
-import { IContent }  from '../content/contentTypes'
+import { IContent }  from '~/utils/contentTypes'
 import { trpc } from '~/utils/trpc';
 
 export default function Navigation(props: any) {
@@ -20,7 +20,7 @@ export default function Navigation(props: any) {
 
     const testing = trpc.folderRouter.create.useQuery({
       name: 'Value',
-        isFolder: true,
+      isFolder: true,
       parentId: '12345',
       children: [
         {

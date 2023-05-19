@@ -1,4 +1,4 @@
-import { IContent } from "./contentTypes";
+import { IContent } from "~/utils/contentTypes";
 
 export const testContent: any[] = [
   {

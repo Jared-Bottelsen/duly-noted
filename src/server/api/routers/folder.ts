@@ -1,4 +1,4 @@
-import { Folder } from "~/components/content/contentTypes";
+import { Folder } from "~/utils/contentTypes";
 import { t } from "~/server/api/trpc";
 
 export const folderRouter = t.router({

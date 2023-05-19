@@ -1,5 +1,5 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
-import { IContent } from "./contentTypes";
+import { IContent } from "~/utils/contentTypes";
 import { testFolderAddition, testPageAddition } from "./test-content";
 import { useState } from "react";
 
