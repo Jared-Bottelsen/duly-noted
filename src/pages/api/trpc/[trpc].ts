@@ -1,8 +1,8 @@
 import { createContext } from "~/server/api/trpc";
-import * as trpcNext from "@trpc/server/adapters/next";
 import  { appRouter } from "~/server/api/routers/_app";
+import { createNextApiHandler } from "@trpc/server/adapters/next";
 
-export default trpcNext.createNextApiHandler({
+export default createNextApiHandler({
   router: appRouter,
-  createContext,
-});
+  createContext
+})

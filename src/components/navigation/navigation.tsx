@@ -18,8 +18,20 @@ export default function Navigation(props: any) {
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
 
-    const testing = trpc.hello.useQuery(props.user);
-    console.log(testing.data);
+    const testing = trpc.folderRouter.create.useQuery({
+      name: 'Value',
+        isFolder: true,
+      parentId: '12345',
+      children: [
+        {
+          name: 'The Name',
+          isFolder: false,
+          parentId: '12345',
+          folderId: '11234'
+        }
+      ]
+    });
+    console.log(testing.data)
 
     useEffect(() => {
         function closeDropdown(e: Event) {

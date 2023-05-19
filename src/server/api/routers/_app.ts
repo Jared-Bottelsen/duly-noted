@@ -1,9 +1,10 @@
 import { t } from "~/server/api/trpc";
-import prisma from "~/server/db";
 import { hello } from "./hello";
+import { folderRouter } from "~/server/api/routers/folder";
 
 export const appRouter = t.router({
-  hello
+  hello: hello,
+  folderRouter: folderRouter  
 });
 
  export type AppRouter = typeof appRouter;
