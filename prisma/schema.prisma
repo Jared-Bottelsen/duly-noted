@@ -11,18 +11,18 @@ datasource db {
 }
 
 model Account {
-  id                 String  @id @default(cuid())
-  userId             String
-  type               String
-  provider           String
-  providerAccountId  String
-  refresh_token      String?  @db.Text
-  access_token       String?  @db.Text
-  expires_at         Int?
-  token_type         String?
-  scope              String?
-  id_token           String?  @db.Text
-  session_state      String?
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -51,37 +51,37 @@ model User {
 model VerificationToken {
   identifier String
   token      String   @unique
-  expires    DateTime 
+  expires    DateTime
 
   @@unique([identifier, token])
 }
 
 model Page {
-  id        String @id @default(cuid())
-  name      String
-  isFolder  Boolean
+  id       String  @id @default(cuid())
+  name     String
+  isFolder Boolean
 
-  folder    Folder? @relation(fields: [folderId], references: [id])
-  folderId  String? @unique
-  parent    Content? @relation(fields: [parentId], references: [id])
-  parentId  String?
+  folder   Folder?  @relation(fields: [folderId], references: [id])
+  folderId String?  @unique
+  parent   Content? @relation(fields: [parentId], references: [id])
+  parentId String?
 }
 
 model Folder {
-  id        String @id @default(cuid())
-  name      String
-  isFolder  Boolean
-  children  Page[]
+  id       String  @id @default(cuid())
+  name     String
+  isFolder Boolean
+  children Page[]
 
-  parent    Content? @relation(fields: [parentId], references: [id])
-  parentId  String?
+  parent   Content? @relation(fields: [parentId], references: [id])
+  parentId String?
 }
 
 model Content {
-  id       String @id @default(cuid())
-  folders  Folder[]
-  pages    Page[]
+  id      String   @id @default(cuid())
+  folders Folder[]
+  pages   Page[]
 
-  user      User @relation(fields: [userId], references: [id])
-  userId    String @unique
+  user   User   @relation(fields: [userId], references: [id])
+  userId String @unique
 }
