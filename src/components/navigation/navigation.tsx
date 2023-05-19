@@ -27,7 +27,7 @@ export default function Navigation(props: any) {
           name: 'The Name',
           isFolder: false,
           parentId: '12345',
-          folderId: '11234'
+          folderId: '12345'
         }
       ]
     });

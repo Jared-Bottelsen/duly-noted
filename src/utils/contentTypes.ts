@@ -6,17 +6,17 @@ export interface IContent {
   children?: IContent[]
 }
 
-export const Page = z.object({
+export const IPage = z.object({
   name: z.string(),
   isFolder: z.boolean(),
   folderId: z.string(),
   parentId: z.string()
 })
 
-export const Folder = z.object({
+export const IFolder = z.object({
   name: z.string(),
   isFolder: z.boolean(),
-  children: z.array(Page),
+  children: z.array(IPage),
   parentId: z.string()
 })
 
