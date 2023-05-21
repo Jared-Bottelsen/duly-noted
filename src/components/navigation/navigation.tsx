@@ -18,7 +18,7 @@ export default function Navigation(props: any) {
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
 
-    const testing = trpc.folderRouter.create.useQuery({
+    const testing = trpc.folder.create.useQuery({
       name: 'Value',
       isFolder: true,
       parentId: '12345',
