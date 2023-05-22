@@ -45,7 +45,8 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
-  content       Content?
+  folders       Folder[]
+  pages         Page[]
 }
 
 model VerificationToken {
@@ -57,31 +58,23 @@ model VerificationToken {
 }
 
 model Page {
-  id       String  @id @default(cuid())
+  id       String   @id @default(cuid())
   name     String
   isFolder Boolean
 
   folder   Folder?  @relation(fields: [folderId], references: [id])
-  folderId String?  @unique
-  parent   Content? @relation(fields: [parentId], references: [id])
-  parentId String?
+  folderId String?  
+
+  user     User     @relation(fields: [userId], references: [id])
+  userId   String   
 }
 
 model Folder {
   id       String  @id @default(cuid())
   name     String
   isFolder Boolean
-  children Page[]
-
-  parent   Content? @relation(fields: [parentId], references: [id])
-  parentId String?
-}
-
-model Content {
-  id      String   @id @default(cuid())
-  folders Folder[]
-  pages   Page[]
-
-  user   User   @relation(fields: [userId], references: [id])
-  userId String @unique
+  pages    Page[]
+  
+  user     User    @relation(fields: [userId], references: [id])
+  userId   String  
 }

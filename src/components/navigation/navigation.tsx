@@ -18,21 +18,6 @@ export default function Navigation(props: any) {
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
 
-    const testing = trpc.folder.create.useQuery({
-      name: 'Value',
-      isFolder: true,
-      parentId: '12345',
-      children: [
-        {
-          name: 'The Name',
-          isFolder: false,
-          parentId: '12345',
-          folderId: '12345'
-        }
-      ]
-    });
-    console.log(testing.data)
-
     useEffect(() => {
         function closeDropdown(e: Event) {
             if (headerDropdownMenu.current && headerDropdownVisibility && !headerDropdownMenu.current.contains(e.target)) {

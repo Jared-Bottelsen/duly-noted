@@ -16,7 +16,7 @@ export const IPage = z.object({
 export const IFolder = z.object({
   name: z.string(),
   isFolder: z.boolean(),
-  children: z.array(IPage),
-  parentId: z.string()
+  userId: z.string(),
+  pages: z.array(IPage).optional()
 })
 
