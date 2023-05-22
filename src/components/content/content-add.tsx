@@ -1,5 +1,4 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
-import { testFolderAddition, testPageAddition } from "./test-content";
 import { useState } from "react";
 
 export default function ContentAdd(props: any) {
@@ -7,12 +6,9 @@ export default function ContentAdd(props: any) {
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
 
-  async function addContent(content: any, contentName: string) {
-    !contentName ? content.name = 'Untitled' : content.name = contentName;
-
+  async function addContent() {
     props.addNewContent([
         ...props.contentArray,
-        content
     ])
 
     setIsFolder(false);
@@ -53,7 +49,7 @@ export default function ContentAdd(props: any) {
               onChange={(e) => setContentName(e.target.value)}
             />
             <button
-              onClick={() => addContent(isFolder ? testFolderAddition : testPageAddition, contentName)}
+              onClick={() => addContent()}
               className="w-full border-2 rounded-lg hover:bg-main border-light-teal p-1 text-light-teal"
               >
               Add

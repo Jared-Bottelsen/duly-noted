@@ -1,5 +1,3 @@
-import { IContent } from "~/utils/contentTypes";
-
 export const testContent: any[] = [
   {
       id: 12345,
@@ -57,13 +55,3 @@ export const testContent: any[] = [
       ]
   }
 ]
-
-export const testFolderAddition: IContent = {
-    name: `Untitled`,
-    isFolder: true,
-  } as any;
-
-export const testPageAddition: IContent = {
-    name: `Untitled`,
-    isFolder: false,
-  } as any;
