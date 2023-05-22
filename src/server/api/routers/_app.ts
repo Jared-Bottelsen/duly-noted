@@ -1,8 +1,10 @@
 import { t } from "~/server/api/trpc";
-import { userRouter } from "~/server/api/routers/user";
+import { folderRouter  } from "~/server/api/routers/folder";
+import { userRouter } from "./user";
 
 export const appRouter = t.router({
-  user: userRouter,
+  folder: folderRouter,
+  user: userRouter
 });
 
  export type AppRouter = typeof appRouter;

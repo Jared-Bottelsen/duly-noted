@@ -1,24 +1,28 @@
-import { IFolder } from "~/utils/contentTypes";
+import { z } from "zod";
 import { t } from "~/server/api/trpc";
 import prisma from "~/server/db";
+export const userRouter = t.router({
+  get: t.procedure.input(z.string()).query(({ input }) => {
+    return (
+      prisma.user.findFirst({
+        where: {
+          id: input  
+        }
+      })
+    )
+  }),
 
-export const userRouter  = t.router({
-  createFolder: t.procedure.input(IFolder).query(
-     ({ input }) => {
-      return (
-         prisma.user.update({
-          where: {
-            id: input.userId
-          },
-          data: {
-            folders: {
-              create: {
-                name: input.name,
-                isFolder: input.isFolder
-              }
-            }
-          }
-        })
-      )
-    })
-}) 
+  getWithContent: t.procedure.input(z.string()).query(({ input }) => {
+    return (
+      prisma.user.findFirst({
+        where: {
+          id: input  
+        },
+        include: {
+          folders: true,
+          pages: true
+        }
+      })
+    )
+  })
+})
