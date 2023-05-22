@@ -6,14 +6,12 @@ import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
-import { testContent } from '../content/test-content';
-import { IContent }  from '~/utils/contentTypes'
 import { trpc } from '~/utils/trpc';
 
 export default function Navigation(props: any) {
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
-    const [contentArray, setContentArray] = useState<IContent[]>(testContent);
+    const [contentArray, setContentArray] = useState([]);
 
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
