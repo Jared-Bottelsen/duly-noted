@@ -1,31 +1,19 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
-import { IContent } from "~/utils/contentTypes";
 import { testFolderAddition, testPageAddition } from "./test-content";
 import { useState } from "react";
 
-export default function ContentAdd(props) {
+export default function ContentAdd(props: any) {
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
 
-  async function addContent(content: IContent, contentName: string) {
+  async function addContent(content: any, contentName: string) {
     !contentName ? content.name = 'Untitled' : content.name = contentName;
 
     props.addNewContent([
         ...props.contentArray,
         content
     ])
-    
-    try {
-      const body = content
-      await fetch('/api/post', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      })
-    } catch (error) {
-      console.error(error);
-    }
 
     setIsFolder(false);
     setIsPage(false);
