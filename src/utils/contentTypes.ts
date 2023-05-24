@@ -14,3 +14,8 @@ export const IFolder = z.object({
   pages: z.array(IPage).optional()
 })
 
+export const IContent = z.array(
+  z.array(IFolder),
+  z.array(IPage)
+)
+

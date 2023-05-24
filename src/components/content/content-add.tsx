@@ -1,18 +1,26 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { useState } from "react";
+import { trpc } from "~/utils/trpc";
 
 export default function ContentAdd(props: any) {
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
+  const createFolder = trpc.folder.create.useMutation({
+    onSuccess: () => {
+      props.refetchContent(); 
+    }
+  });
 
-  async function addContent() {
-    props.addNewContent([
-        ...props.contentArray,
-    ])
-
+  function addContent(folderName: string) {
+    createFolder.mutate({
+      name: folderName,
+      isFolder: true,
+      userId: props.user.id
+    })
     setIsFolder(false);
     setIsPage(false);
+    props.setMenuVisibility(false);
 }
 
   return (
@@ -49,7 +57,7 @@ export default function ContentAdd(props: any) {
               onChange={(e) => setContentName(e.target.value)}
             />
             <button
-              onClick={() => addContent()}
+              onClick={() => addContent(contentName)}
               className="w-full border-2 rounded-lg hover:bg-main border-light-teal p-1 text-light-teal"
               >
               Add

@@ -9,14 +9,20 @@ import ContentAdd from '../content/content-add';
 import { trpc } from '~/utils/trpc';
 
 export default function Navigation(props: any) {
+    const {data: user, refetch} = trpc.user.getWithContent.useQuery(props.user.id);
+
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
-    const [contentArray, setContentArray] = useState([]);
+    const [contentArray, setContentArray] = useState<any[]>([]);
 
     const contentDropdownMenu: any = useRef(null);
     const headerDropdownMenu: any = useRef(null);
-
+    
     useEffect(() => {
+        if (!contentArray.length && (user?.folders && user?.pages)) {
+          setContentArray([...user.folders, ...user.pages])
+        }
+
         function closeDropdown(e: Event) {
             if (headerDropdownMenu.current && headerDropdownVisibility && !headerDropdownMenu.current.contains(e.target)) {
                 setHeaderDropdownVisibility(false);
@@ -36,11 +42,18 @@ export default function Navigation(props: any) {
             document.removeEventListener('mousedown', closeDropdown);
             document.removeEventListener('mousedown', closeContentDropdown);
         }
-    })
+    }, [contentArray, headerDropdownVisibility, user])
 
     function userLogout() {
         setHeaderDropdownVisibility(false);
         signOut();
+    }
+
+    function refetchContent() {
+      refetch().then((updatedContent: any) => {
+        const { data } = updatedContent;
+        setContentArray([...data.folders, ...data.pages]);
+    })
     }
 
     return (
@@ -91,8 +104,10 @@ export default function Navigation(props: any) {
                         {
                             contentDropdownVisibility && 
                             <ContentAdd
-                                addNewContent={setContentArray}
                                 contentArray={contentArray}
+                                user={props.user}
+                                refetchContent={refetchContent}
+                                setMenuVisibility={setContentDropdownVisiblity}
                             />
                         }
                     </div>
