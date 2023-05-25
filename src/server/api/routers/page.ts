@@ -3,7 +3,7 @@ import prisma from '~/server/db';
 import { IPage } from '~/utils/contentTypes';
 
 export const pageRouter = t.router({
-  create: t.procedure.input(IPage).mutation(({ input }) => {
+  create: t.procedure.input(IPage.omit({folderId: true})).mutation(({ input }) => {
     return (
       prisma.page.create({
         data: {

@@ -3,12 +3,12 @@ import { useState } from "react"
 import Folder from "./folder";
 import { useRouter } from "next/router";
 
-export default function Content({ content }) {
+export default function Content({ content, user, refetchContent, setMenuVisibility}) {
   const [showChildren, setShowChildren] = useState({});
   const router = useRouter();
 
-  const toggleChildren = (name) => {
-    setShowChildren({ ...showChildren, [name]: !showChildren[name] });
+  const toggleChildren = (id) => {
+    setShowChildren({ ...showChildren, [id]: !showChildren[id] });
   };
 
   return (
@@ -20,15 +20,15 @@ export default function Content({ content }) {
               <div key={folders.id}>
                 {
                   folders.isFolder &&
-                    <Folder toggle={toggleChildren} name={folders.name}/>
+                    <Folder toggle={toggleChildren} user={user} folder={folders} id={folders.id} refetchContent={refetchContent} setMenuVisibility={setMenuVisibility}/>
                 }
                 {
-                  folders.children &&
+                  folders.folders &&
                     <div
                       className="border-l-2 border-light-teal border-spacing-1"
-                      style={{ display: !showChildren[folders.name] ? "none" : "block" }}
+                      style={{ display: !showChildren[folders.id] ? "none" : "block" }}
                     >
-                      <Content content={folders.children} />
+                      <Content user={user} content={[...folders?.folders, ...folders?.pages]} refetchContent={refetchContent} setMenuVisibility={setMenuVisibility}/>
                     </div>
                 }
               </div>

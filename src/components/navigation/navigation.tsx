@@ -79,7 +79,7 @@ export default function Navigation(props: any) {
                 </header>
 
                 <nav>
-                    <Content content={contentArray} />
+                    <Content user={props.user} content={contentArray} refetchContent={refetchContent} setMenuVisibility={setContentDropdownVisiblity}/>
                 </nav>
 
                 <section ref={contentDropdownMenu} >
@@ -104,7 +104,6 @@ export default function Navigation(props: any) {
                         {
                             contentDropdownVisibility && 
                             <ContentAdd
-                                contentArray={contentArray}
                                 user={props.user}
                                 refetchContent={refetchContent}
                                 setMenuVisibility={setContentDropdownVisiblity}

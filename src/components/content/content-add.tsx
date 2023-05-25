@@ -7,29 +7,49 @@ export default function ContentAdd(props: any) {
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
   const createFolder = trpc.folder.create.useMutation({
-    onSuccess: () => {
-      props.refetchContent(); 
-    }
+    onSuccess: () =>  props.refetchContent() 
   });
   const createPage = trpc.page.create.useMutation({
-    onSuccess: () => {
-      props.refetchContent();
-    }
+    onSuccess: () => props.refetchContent()
+  })
+
+  const createChildPage = trpc.page.createChildPage.useMutation({
+    onSuccess: () => props.refetchContent()
+  })
+
+  const createChildFolder = trpc.folder.createChildFolder.useMutation({
+    onSuccess: () => props.refetchContent()
   })
 
   function addContent(contentName: string) {
     if (isFolder) {
-      createFolder.mutate({
-        name: contentName,
-        isFolder: true,
-        userId: props.user.id
-      })
+      if (props.contentId) {
+        createChildFolder.mutate({
+          name: contentName,
+          isFolder: true,
+          id: props.contentId
+        })
+      } else {
+        createFolder.mutate({
+          name: contentName,
+          isFolder: true,
+          userId: props.user.id
+        })
+      }
     } else if (isPage) {
-      createPage.mutate({
-        name: contentName,
-        isFolder: false,
-        userId: props.user.id
-      }) 
+      if (props.contentId) {
+        createChildPage.mutate({
+          name: contentName,
+          isFolder: false,
+          folderId: props.contentId,
+        })
+      } else {
+        createPage.mutate({
+          name: contentName,
+          isFolder: false,
+          userId: props.user.id
+        })
+      }
     }
     setIsFolder(false);
     setIsPage(false);
