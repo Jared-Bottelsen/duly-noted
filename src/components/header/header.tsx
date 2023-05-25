@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-export default function Header(props: any) {
+export default function Header({imgDimensions, user}) {
   return (
     <>
       <header
@@ -13,12 +13,12 @@ export default function Header(props: any) {
       >
         <Image
           className="rounded-full"
-          src={props.user?.image} 
-          height={props.imgDimensions.height}
-          width={props.imgDimensions.width}
+          src={user?.image} 
+          height={imgDimensions.height}
+          width={imgDimensions.width}
           alt="current user">
         </Image>
-        {props.user?.name}
+        {user?.name}
       </header>
     </>
   )

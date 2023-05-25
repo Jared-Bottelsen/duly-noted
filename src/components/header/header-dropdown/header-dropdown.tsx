@@ -1,6 +1,6 @@
 import Header from "../header"
 
-export default function HeaderDropdown(props: any) {
+export default function HeaderDropdown({user, userLogout}) {
     return (
         <article 
             className="
@@ -19,15 +19,15 @@ export default function HeaderDropdown(props: any) {
                 font-bold"
             >
             <header>
-                <Header user={props.user} imgDimensions={{ height: '30', width: '30'}}/>
+                <Header user={user} imgDimensions={{ height: '30', width: '30'}}/>
                 <br />
-                {props.user.email}
+                {user.email}
             </header>
             <br />
             <nav className="w-full">
                 <ul>
                     <button
-                        onClick={() => props.userLogout()}
+                        onClick={() => userLogout()}
                         className="
                             w-full
                             p-1

@@ -1,15 +1,15 @@
-import { signOut } from 'next-auth/react';
-import { useState, useRef, useEffect } from 'react'
+import Content from '../content/content';
+import ContentAdd from '../content/content-add';
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
-import Content from '../content/content';
-import ContentAdd from '../content/content-add';
+import { signOut } from 'next-auth/react';
+import { useEffect, useRef, useState} from 'react'
 import { trpc } from '~/utils/trpc';
 
-export default function Navigation(props: any) {
-    const {data: user, refetch} = trpc.user.getWithContent.useQuery(props.user.id);
+export default function Navigation({ currentUser }) {
+    const {data: user, refetch} = trpc.user.getWithContent.useQuery(currentUser.id);
 
     const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
@@ -73,13 +73,21 @@ export default function Navigation(props: any) {
                             p-2
                             h-20"
                         >
-                        <Header user={props.user} imgDimensions={{ height: '50', width: '50' }}/>
+                        <Header user={currentUser} imgDimensions={{ height: '50', width: '50' }}/>
                     </button>
-                    { headerDropdownVisibility && <HeaderDropdown user={props.user} userLogout={userLogout} /> }
+                    { 
+                        headerDropdownVisibility && 
+                            <HeaderDropdown user={currentUser} userLogout={userLogout} />
+                    }
                 </header>
 
                 <nav>
-                    <Content user={props.user} content={contentArray} refetchContent={refetchContent} setMenuVisibility={setContentDropdownVisiblity}/>
+                    <Content
+                        user={currentUser}
+                        content={contentArray}
+                        refetchContent={refetchContent}
+                        setMenuVisibility={setContentDropdownVisiblity}
+                    />
                 </nav>
 
                 <section ref={contentDropdownMenu} >
@@ -104,9 +112,10 @@ export default function Navigation(props: any) {
                         {
                             contentDropdownVisibility && 
                             <ContentAdd
-                                user={props.user}
+                                user={currentUser}
                                 refetchContent={refetchContent}
                                 setMenuVisibility={setContentDropdownVisiblity}
+                                contentId={null}
                             />
                         }
                     </div>

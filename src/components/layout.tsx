@@ -1,6 +1,6 @@
-import { useSession } from "next-auth/react";
-import React from "react";
 import Navigation from "./navigation/navigation";
+import React from "react";
+import { useSession } from "next-auth/react";
 
 export default function Layout({ children }: { children: React.ReactNode}) {
   const { data: session } = useSession();
@@ -10,7 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode}) {
       {  
         (session) && 
           <>
-            <Navigation user={session.user}/>
+            <Navigation currentUser={session.user}/>
           </>
       }
       <main>{ children }</main>

@@ -2,7 +2,7 @@ import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import { useState } from "react";
 
-export default function ContentAdd({contentId, refetchContent, setMenuVisibility, user}) {
+export default function ContentAdd({ contentId, refetchContent, setMenuVisibility, user }) {
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
