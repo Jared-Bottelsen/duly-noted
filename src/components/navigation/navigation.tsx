@@ -19,7 +19,7 @@ export default function Navigation({ currentUser }) {
     const headerDropdownMenu: any = useRef(null);
     
     useEffect(() => {
-        if (!contentArray.length && (user?.folders && user?.pages)) {
+        if (!contentArray.length && (user?.folders.length && user?.pages.length)) {
           setContentArray([...user.folders, ...user.pages])
         }
 
