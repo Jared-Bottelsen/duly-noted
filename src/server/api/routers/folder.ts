@@ -13,5 +13,23 @@ export const folderRouter  = t.router({
         }
       })
     )
-  })
+  }),
+
+  createChildFolder: t.procedure.input(IFolder).mutation(({ input }) => {
+    return (
+      prisma.folder.update({
+        where: {
+          id: input.id,
+        },
+        data: {
+          folders: {
+            create: {
+              name: input.name,
+              isFolder: input.isFolder,
+            }
+          }          
+        }
+      })
+    )
+  }),
 })

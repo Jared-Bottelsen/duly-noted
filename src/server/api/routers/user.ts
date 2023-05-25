@@ -13,13 +13,73 @@ export const userRouter = t.router({
   }),
 
   getWithContent: t.procedure.input(z.string()).query(({ input }) => {
+    /**
+     * Pull current user and include 10 levels deep of folder children
+     * This is a workaround until prisma implements recursive includes on queries
+     */
     return (
       prisma.user.findFirst({
         where: {
           id: input  
         },
         include: {
-          folders: true,
+          pages: true,
+          folders: { 
+            include: { 
+              pages: true,
+              folders: {
+                include: {
+                  pages: true,
+                  folders: {
+                    include: {
+                      pages: true,
+                     folders: {
+                      include: {
+                        pages: true,
+                        folders: {
+                          include: {
+                            pages: true,
+                            folders: {
+                              include: {
+                                pages: true,
+                                folders: {
+                                  include: {
+                                    pages: true,
+                                    folders: {
+                                      include: {
+                                        pages: true,
+                                        folders: {
+                                          include: {
+                                            pages: true,
+                                            folders: {
+                                              include: {
+                                                pages: true,
+                                                folders: {
+                                                  include: {
+                                                    pages: true,
+                                                    folders: true
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
           pages: true
         }
       })

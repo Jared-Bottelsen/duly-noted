@@ -13,6 +13,17 @@ export const pageRouter = t.router({
         }
       })
     )
+  }),
+
+  createChildPage: t.procedure.input(IPage.omit({userId: true})).mutation(({ input }) => {
+    return (
+      prisma.page.create({
+        data: {
+          name: input.name,
+          isFolder: input.isFolder,
+          folderId: input.folderId,
+        }
+      })
+    )
   })
-  
 })
