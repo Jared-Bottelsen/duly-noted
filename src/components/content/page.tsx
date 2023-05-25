@@ -1,10 +1,10 @@
 import { FaFileAlt } from "react-icons/fa"
 import Link from "next/link";
 
-export default function PageLink(props) {
+export default function PageLink({link, name}) {
   return (
     <>
-      <Link href={props.link}>
+      <Link href={link}>
         <div
           className='
             flex
@@ -15,7 +15,7 @@ export default function PageLink(props) {
             text-lg'
         >
             <FaFileAlt />
-            <p>{props.name}</p>  
+            <p>{name}</p>  
         </div>
       </Link>
     </>

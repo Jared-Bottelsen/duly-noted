@@ -1,59 +1,61 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
-import { useState } from "react";
 import { trpc } from "~/utils/trpc";
+import { useState } from "react";
 
-export default function ContentAdd(props: any) {
+export default function ContentAdd({contentId, refetchContent, setMenuVisibility, user}) {
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
+
   const createFolder = trpc.folder.create.useMutation({
-    onSuccess: () =>  props.refetchContent() 
+    onSuccess: () =>  refetchContent() 
   });
+
+  const createChildFolder = trpc.folder.createChildFolder.useMutation({
+    onSuccess: () => refetchContent()
+  })
+  
   const createPage = trpc.page.create.useMutation({
-    onSuccess: () => props.refetchContent()
+    onSuccess: () => refetchContent()
   })
 
   const createChildPage = trpc.page.createChildPage.useMutation({
-    onSuccess: () => props.refetchContent()
-  })
-
-  const createChildFolder = trpc.folder.createChildFolder.useMutation({
-    onSuccess: () => props.refetchContent()
+    onSuccess: () => refetchContent()
   })
 
   function addContent(contentName: string) {
     if (isFolder) {
-      if (props.contentId) {
+      if (contentId) {
         createChildFolder.mutate({
           name: contentName,
           isFolder: true,
-          id: props.contentId
+          id: contentId
         })
       } else {
         createFolder.mutate({
           name: contentName,
           isFolder: true,
-          userId: props.user.id
+          userId: user.id
         })
       }
     } else if (isPage) {
-      if (props.contentId) {
+      if (contentId) {
         createChildPage.mutate({
           name: contentName,
           isFolder: false,
-          folderId: props.contentId,
+          folderId: contentId,
         })
       } else {
         createPage.mutate({
           name: contentName,
           isFolder: false,
-          userId: props.user.id
+          userId: user.id
         })
       }
     }
     setIsFolder(false);
     setIsPage(false);
-    props.setMenuVisibility(false);
+    setMenuVisibility(false);
 }
 
   return (
