@@ -80,7 +80,6 @@ export const userRouter = t.router({
             }
           }
         },
-          pages: true
         }
       })
     )
