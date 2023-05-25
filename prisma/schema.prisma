@@ -58,23 +58,27 @@ model VerificationToken {
 }
 
 model Page {
-  id       String   @id @default(cuid())
-  name     String
-  isFolder Boolean
-
-  folder   Folder?  @relation(fields: [folderId], references: [id])
-  folderId String?  
-
-  user     User     @relation(fields: [userId], references: [id])
-  userId   String   
-}
-
-model Folder {
   id       String  @id @default(cuid())
   name     String
   isFolder Boolean
+
+  folder   Folder? @relation(fields: [folderId], references: [id])
+  folderId String?
+
+  user   User?   @relation(fields: [userId], references: [id])
+  userId String?
+}
+
+model Folder {
+  id       String   @id @default(cuid())
+  name     String
+  isFolder Boolean
   pages    Page[]
-  
-  user     User    @relation(fields: [userId], references: [id])
-  userId   String  
+
+  folders  Folder[] @relation("children")
+  folder   Folder?  @relation("children", fields: [folderId], references: [id])
+  folderId String?
+
+  user   User?   @relation(fields: [userId], references: [id])
+  userId String?
 }
