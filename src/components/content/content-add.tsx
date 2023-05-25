@@ -11,13 +11,26 @@ export default function ContentAdd(props: any) {
       props.refetchContent(); 
     }
   });
+  const createPage = trpc.page.create.useMutation({
+    onSuccess: () => {
+      props.refetchContent();
+    }
+  })
 
-  function addContent(folderName: string) {
-    createFolder.mutate({
-      name: folderName,
-      isFolder: true,
-      userId: props.user.id
-    })
+  function addContent(contentName: string) {
+    if (isFolder) {
+      createFolder.mutate({
+        name: contentName,
+        isFolder: true,
+        userId: props.user.id
+      })
+    } else if (isPage) {
+      createPage.mutate({
+        name: contentName,
+        isFolder: false,
+        userId: props.user.id
+      }) 
+    }
     setIsFolder(false);
     setIsPage(false);
     props.setMenuVisibility(false);

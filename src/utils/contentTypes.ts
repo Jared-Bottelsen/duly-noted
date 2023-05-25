@@ -3,8 +3,7 @@ import { z } from "zod";
 export const IPage = z.object({
   name: z.string(),
   isFolder: z.boolean(),
-  folderId: z.string(),
-  parentId: z.string()
+  userId: z.string()
 })
 
 export const IFolder = z.object({
