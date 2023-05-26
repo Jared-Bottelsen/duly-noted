@@ -1,4 +1,5 @@
 import ConfirmDialog from "../alerts/confirm";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt } from "react-icons/fa"
 import Link from "next/link";
 import { useState } from "react";
@@ -9,7 +10,21 @@ export default function PageLink({id, link, name, refetchContent}) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const deleteMutation = trpc.page.deletePage.useMutation({
-        onSuccess: () => refetchContent({showAlert: true, content: 'Page Deleted Successfully!'}),
+        onSuccess: () => {
+            refetchContent({
+                contentType: ContentTypes.PAGE,
+                action: ContentActions.DELETE,
+                content: 'Page Deleted Successfully!'
+            })
+        },
+
+        onError: () => {
+            refetchContent({
+                ContentType: ContentTypes.PAGE,
+                action: ContentActions.DELETE,
+                content: ''
+            })
+        }
     });
 
     function deletePage() {

@@ -1,4 +1,5 @@
 import ContentAdd from "./content-add";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { useState } from "react";
 import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
@@ -10,7 +11,21 @@ export default function Folder({folder, id, refetchContent, toggle, user}) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const deleteFolder = trpc.folder.deleteFolder.useMutation({
-    onSuccess: () => refetchContent({showAlert: true, content: 'Folder Deleted Successfully!'})
+    onSuccess: () => {
+      refetchContent({
+        contentType: ContentTypes.FOLDER,
+        action: ContentActions.DELETE,
+        content: 'Folder Deleted Successfully!'
+      })
+    },
+
+    onError: () => {
+      refetchContent({
+          ContentType: ContentTypes.FOLDER,
+          action: ContentActions.DELETE,
+          content: ''
+      })
+  }
   })
 
   function toggleMenu() {
