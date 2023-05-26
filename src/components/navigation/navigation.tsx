@@ -114,44 +114,45 @@ export default function Navigation({ currentUser }) {
                         }
                         {
                             user && 
-                                <Content
-                                    user={currentUser}
-                                    content={contentArray}
-                                    refetchContent={refetchContent}
-                                />
+                                <>
+                                    <Content
+                                        user={currentUser}
+                                        content={contentArray}
+                                        refetchContent={refetchContent}
+                                    />
+                                    <section ref={contentDropdownMenu} >
+                                    <button
+                                        onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
+                                        className='
+                                            flex
+                                            items-center
+                                            mt-2
+                                            pl-4
+                                            gap-2
+                                            w-full
+                                            text-light-teal
+                                            text-lg
+                                            hover:bg-main 
+                                            hover:bg-opacity-40'
+                                        >
+                                        <FaPlus />
+                                        Add Content
+                                    </button>
+                                    <div className='pl-4 mt-2'>
+                                        {
+                                            contentDropdownVisibility && 
+                                                <ContentAdd
+                                                    user={currentUser}
+                                                    refetchContent={refetchContent}
+                                                    setMenuVisibility={setContentDropdownVisiblity}
+                                                    contentId={null}
+                                                />
+                                        }
+                                    </div>
+                                </section>
+                            </>
                         }
                     </nav>
-
-                    <section ref={contentDropdownMenu} >
-                        <button
-                            onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
-                            className='
-                                flex
-                                items-center
-                                mt-2
-                                pl-4
-                                gap-2
-                                w-full
-                                text-light-teal
-                                text-lg
-                                hover:bg-main 
-                                hover:bg-opacity-40'
-                            >
-                            <FaPlus />
-                            Add Content
-                        </button>
-                        <div className='pl-4 mt-2'>
-                            {
-                                contentDropdownVisibility && 
-                                <ContentAdd
-                                    user={currentUser}
-                                    refetchContent={refetchContent}
-                                    setMenuVisibility={setContentDropdownVisiblity}
-                                    contentId={null}
-                                />
-                            }
-                        </div>
-                    </section>
                 </aside>
             </Resizable>
             <ActionSnackbar
