@@ -1,6 +1,6 @@
 import { IFolder } from "~/utils/contentTypes";
-import { t } from "~/server/api/trpc";
 import prisma from "~/server/db";
+import { t } from "~/server/api/trpc";
 
 export const folderRouter  = t.router({
   create: t.procedure.input(IFolder).mutation(({ input }) => {
@@ -32,4 +32,14 @@ export const folderRouter  = t.router({
       })
     )
   }),
+
+  deleteFolder: t.procedure.input(IFolder.pick({id: true})).mutation(({ input }) => {
+    return (
+      prisma.folder.delete({
+        where: {
+          id: input.id
+        }
+      })
+    )
+  })
 })

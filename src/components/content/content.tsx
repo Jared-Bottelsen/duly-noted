@@ -60,6 +60,8 @@ export default function Content({ content, user, refetchContent }) {
                       query: { user: router.query.user, pid: pages.id }
                     }}
                     name={pages.name}
+                    id={pages.id}
+                    refreshContent={refetchContent}
                   />
                 }
               </div>
