@@ -62,7 +62,7 @@ model Page {
   name     String
   isFolder Boolean
 
-  folder   Folder? @relation(fields: [folderId], references: [id])
+  folder   Folder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
   folderId String?
 
   user   User?   @relation(fields: [userId], references: [id])
@@ -76,7 +76,7 @@ model Folder {
   pages    Page[]
 
   folders  Folder[] @relation("children")
-  folder   Folder?  @relation("children", fields: [folderId], references: [id])
+  folder   Folder?  @relation("children", fields: [folderId], references: [id], onDelete: Cascade)
   folderId String?
 
   user   User?   @relation(fields: [userId], references: [id])
