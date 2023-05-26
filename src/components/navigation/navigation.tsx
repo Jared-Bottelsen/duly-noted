@@ -1,4 +1,4 @@
-import ActionSnackbar from '../dialogs/actionSnackbar';
+import ActionSnackbar from '../alerts/actionSnackbar';
 import { CircularProgress } from '@mui/material';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';

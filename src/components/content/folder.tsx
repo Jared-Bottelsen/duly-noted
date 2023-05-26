@@ -2,7 +2,7 @@ import ContentAdd from "./content-add";
 import { useState } from "react";
 import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
-import ConfirmDialog from "../dialogs/confirm";
+import ConfirmDialog from "../alerts/confirm";
 
 export default function Folder({folder, id, refetchContent, toggle, user}) {
   const [isShowing, setIsShowing] = useState(false);

@@ -1,4 +1,4 @@
-import ConfirmDialog from "../dialogs/confirm";
+import ConfirmDialog from "../alerts/confirm";
 import { FaFileAlt } from "react-icons/fa"
 import Link from "next/link";
 import { useState } from "react";
