@@ -1,4 +1,5 @@
 import ActionSnackbar from '../dialogs/actionSnackbar';
+import { CircularProgress } from '@mui/material';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
 import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
@@ -105,11 +106,20 @@ export default function Navigation({ currentUser }) {
                     </header>
 
                     <nav>
-                        <Content
-                            user={currentUser}
-                            content={contentArray}
-                            refetchContent={refetchContent}
-                        />
+                        {
+                            !user && 
+                                <div className='w-full flex justify-center'>
+                                    <CircularProgress />
+                                </div>
+                        }
+                        {
+                            user && 
+                                <Content
+                                    user={currentUser}
+                                    content={contentArray}
+                                    refetchContent={refetchContent}
+                                />
+                        }
                     </nav>
 
                     <section ref={contentDropdownMenu} >
