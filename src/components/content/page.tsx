@@ -1,13 +1,15 @@
+import ConfirmDialog from "../dialogs/confirm";
 import { FaFileAlt } from "react-icons/fa"
 import Link from "next/link";
 import { useState } from "react";
 import { trpc } from "~/utils/trpc";
 
-export default function PageLink({id, link, name, refreshContent}) {
+export default function PageLink({id, link, name, refetchContent}) {
     const [buttonsVisible, setButtonsVisible] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const deleteMutation = trpc.page.deletePage.useMutation({
-        onSuccess: () => refreshContent()
+        onSuccess: () => refetchContent({showAlert: true, content: 'Page Deleted Successfully!'}),
     });
 
     function deletePage() {
@@ -36,11 +38,18 @@ export default function PageLink({id, link, name, refreshContent}) {
                 {
                     buttonsVisible &&
                         <button
-                            className="w-6 h-6 p-0 text-light-teal text-xl flex justify-center items-center mr-2 rounded hover:bg-main"
-                            onClick={() => deletePage()}
+                            className="w-6 h-6 text-light-teal text-xl flex justify-center items-center mr-2 rounded hover:bg-main"
+                            onClick={() => setIsDialogOpen(true)}
                         >-</button>
                 }
             </div>
+            <ConfirmDialog
+                isDialogOpen={isDialogOpen}
+                setIsDialogOpen={setIsDialogOpen}
+                closeAction={deletePage}
+                dialogTitle="Really Delete Page?"
+                dialogBody="Are you sure you wish to delete this page? This operation cannot be undone."
+            />
         </>
     )
 }

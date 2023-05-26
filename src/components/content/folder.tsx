@@ -2,13 +2,15 @@ import ContentAdd from "./content-add";
 import { useState } from "react";
 import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
+import ConfirmDialog from "../dialogs/confirm";
 
 export default function Folder({folder, id, refetchContent, toggle, user}) {
   const [isShowing, setIsShowing] = useState(false);
   const [isMenuShowing, setIsMenuShowing] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const deleteFolder = trpc.folder.deleteFolder.useMutation({
-    onSuccess: () => refetchContent()
+    onSuccess: () => refetchContent({showAlert: true, content: 'Folder Deleted Successfully!'})
   })
 
   function toggleMenu() {
@@ -60,7 +62,7 @@ export default function Folder({folder, id, refetchContent, toggle, user}) {
                         <span
                           role="button"
                           className="h-6 w-6 mr-2 flex items-center justify-center rounded hover:bg-main"
-                          onClick={() => folderDelete()}>
+                          onClick={() => setIsDialogOpen(true)}>
                             -
                         </span>
                       </div>
@@ -78,6 +80,13 @@ export default function Folder({folder, id, refetchContent, toggle, user}) {
               </div>
         </div>
       </div>
+      <ConfirmDialog
+        isDialogOpen={isDialogOpen}
+        setIsDialogOpen={setIsDialogOpen}
+        closeAction={folderDelete}
+        dialogTitle="Really Delete Folder?"
+        dialogBody="Are you sure you wish to delete this folder? This operation cannot be undone."
+      />
     </>
   )
 }

@@ -61,8 +61,9 @@ export default function Content({ content, user, refetchContent }) {
                     }}
                     name={pages.name}
                     id={pages.id}
-                    refreshContent={refetchContent}
+                    refetchContent={refetchContent}
                   />
+
                 }
               </div>
             )

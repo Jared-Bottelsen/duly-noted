@@ -1,6 +1,7 @@
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import { useState } from "react";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
 
 export default function ContentAdd({ contentId, refetchContent, setMenuVisibility, user }) {
   const [isFolder, setIsFolder] = useState<boolean>(false);
@@ -8,19 +9,75 @@ export default function ContentAdd({ contentId, refetchContent, setMenuVisibilit
   const [contentName, setContentName] = useState<string>('');
 
   const createFolder = trpc.folder.create.useMutation({
-    onSuccess: () =>  refetchContent() 
+      onSuccess: () => {
+        refetchContent({
+          contentType: ContentTypes.FOLDER,
+          action: ContentActions.CREATE,
+          content: 'Folder Successfully Created!'
+        }) 
+      },
+      
+      onError: () => {
+        refetchContent({
+          contentType: ContentTypes.FOLDER,
+          action: ContentActions.CREATE,
+          content: ''
+        })
+      }
   });
 
   const createChildFolder = trpc.folder.createChildFolder.useMutation({
-    onSuccess: () => refetchContent()
+      onSuccess: () => {
+        refetchContent({
+          contentType: ContentTypes.FOLDER,
+          action: ContentActions.CREATE,
+          content: 'Child Folder Successfully Created!'
+        })
+      },
+      
+      onError: () => {
+        refetchContent({
+          contentType: ContentTypes.FOLDER,
+          action: ContentActions.CREATE,
+          content: ''
+        })
+      }
   })
   
   const createPage = trpc.page.create.useMutation({
-    onSuccess: () => refetchContent()
+      onSuccess: () => {
+        refetchContent({
+          contentType: ContentTypes.PAGE,
+          action: ContentActions.CREATE,
+          content: 'Page Successfully Created'
+        })
+      },
+      
+      onError: () => {
+        refetchContent({
+          contentType: ContentTypes.PAGE,
+          action: ContentActions.CREATE,
+          content: ''
+        })
+      }
   })
 
   const createChildPage = trpc.page.createChildPage.useMutation({
-    onSuccess: () => refetchContent()
+      onSuccess: () => {
+        refetchContent({
+          contentType: ContentTypes.PAGE,
+          action: ContentActions.CREATE,
+          content: 'Child Page Successfully Created'
+        })
+      },
+      
+      onError: () => {
+        refetchContent({
+          contentType: ContentTypes.PAGE,
+          action: ContentActions.CREATE,
+          content: ''
+        })
+      }
   })
 
   function addContent(contentName: string) {
