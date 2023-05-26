@@ -19,7 +19,7 @@ export default function Navigation({ currentUser }) {
     const headerDropdownMenu: any = useRef(null);
     
     useEffect(() => {
-        if (!contentArray.length && (user?.folders.length && user?.pages.length)) {
+        if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
           setContentArray([...user.folders, ...user.pages])
         }
 
@@ -58,7 +58,7 @@ export default function Navigation({ currentUser }) {
 
     return (
         <Resizable
-            minWidth={264}
+            minWidth={300}
             maxWidth={500}
         >
             <aside className="h-screen bg-dark-shade">
@@ -86,7 +86,6 @@ export default function Navigation({ currentUser }) {
                         user={currentUser}
                         content={contentArray}
                         refetchContent={refetchContent}
-                        setMenuVisibility={setContentDropdownVisiblity}
                     />
                 </nav>
 

@@ -85,7 +85,7 @@ export default function ContentAdd({ contentId, refetchContent, setMenuVisibilit
           <label className="text-light-teal">{`${isFolder ? 'Folder' : 'Page'} Name`}</label>
           <div className="flex flex-col gap-3">
             <input
-              className="border-none focus-visible:outline-none"
+              className="border-none focus-visible:outline-none text-dark-shade"
               autoFocus
               type="text"
               value={contentName}

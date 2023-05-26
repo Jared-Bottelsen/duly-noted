@@ -3,7 +3,7 @@ import Page from "./page"
 import { useRouter } from "next/router";
 import { useState } from "react"
 
-export default function Content({ content, user, refetchContent, setMenuVisibility}) {
+export default function Content({ content, user, refetchContent }) {
   const [showChildren, setShowChildren] = useState({});
   const router = useRouter();
 
@@ -26,7 +26,6 @@ export default function Content({ content, user, refetchContent, setMenuVisibili
                       folder={folders}
                       id={folders.id}
                       refetchContent={refetchContent}
-                      setMenuVisibility={setMenuVisibility}
                     />
                 }
                 {
@@ -39,7 +38,6 @@ export default function Content({ content, user, refetchContent, setMenuVisibili
                         user={user}
                         content={[...folders?.folders, ...folders?.pages]}
                         refetchContent={refetchContent}
-                        setMenuVisibility={setMenuVisibility}
                       />
                     </div>
                 }
