@@ -27,7 +27,7 @@ export default function PageLink({id, link, name, refreshContent}) {
                             items-center
                             gap-2
                             text-light-teal
-                            text-lg'
+                            text-xl'
                     >
                     <FaFileAlt />
                     <p>{name}</p>  
