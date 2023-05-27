@@ -1,5 +1,5 @@
 import ActionSnackbar from '../alerts/actionSnackbar';
-import { CircularProgress } from '@mui/material';
+import { Button, CircularProgress } from '@mui/material';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
 import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
@@ -121,23 +121,15 @@ export default function Navigation({ currentUser }) {
                                         refetchContent={refetchContent}
                                     />
                                     <section ref={contentDropdownMenu} >
-                                    <button
-                                        onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
-                                        className='
-                                            flex
-                                            items-center
-                                            mt-2
-                                            pl-4
-                                            gap-2
-                                            w-full
-                                            text-light-teal
-                                            text-lg
-                                            hover:bg-main 
-                                            hover:bg-opacity-40'
+                                    <div className='flex justify-center mt-6'>
+                                        <Button
+                                            onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
+                                            sx={{width: '250px'}} startIcon={<FaPlus />}
+                                            variant='outlined'
                                         >
-                                        <FaPlus />
-                                        Add Content
-                                    </button>
+                                            Add Content
+                                        </Button>
+                                    </div>
                                     <div className='pl-4 mt-2'>
                                         {
                                             contentDropdownVisibility && 
