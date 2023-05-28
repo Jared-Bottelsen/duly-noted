@@ -77,7 +77,7 @@ export default function Navigation({ currentUser }) {
 
                     <Header user={currentUser} signOut={userLogout}/>
 
-                    <nav>
+                    <section>
                         {
                             !user && 
                                 <div className='w-full flex justify-center'>
@@ -93,30 +93,30 @@ export default function Navigation({ currentUser }) {
                                         refetchContent={refetchContent}
                                     />
                                     <section ref={contentDropdownMenu} >
-                                    <div className='flex justify-center mt-6'>
-                                        <Button
-                                            onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
-                                            sx={{width: '250px'}} startIcon={<FaPlus />}
-                                            variant='outlined'
-                                        >
-                                            Add Content
-                                        </Button>
-                                    </div>
-                                    <div className='pl-4 mt-2'>
-                                        {
-                                            contentDropdownVisibility && 
-                                                <ContentAdd
-                                                    user={currentUser}
-                                                    refetchContent={refetchContent}
-                                                    setMenuVisibility={setContentDropdownVisiblity}
-                                                    contentId={''}
-                                                />
-                                        }
-                                    </div>
-                                </section>
-                            </>
+                                        <div className='flex justify-center mt-6'>
+                                            <Button
+                                                onClick={() => setContentDropdownVisiblity(!contentDropdownVisibility)}
+                                                sx={{width: '250px'}} startIcon={<FaPlus />}
+                                                variant='outlined'
+                                            >
+                                                Add Content
+                                            </Button>
+                                        </div>
+                                        <div className='pl-4 mt-2'>
+                                            {
+                                                contentDropdownVisibility && 
+                                                    <ContentAdd
+                                                        user={currentUser}
+                                                        refetchContent={refetchContent}
+                                                        setMenuVisibility={setContentDropdownVisiblity}
+                                                        contentId={''}
+                                                    />
+                                            }
+                                        </div>
+                                    </section>
+                                </>
                         }
-                    </nav>
+                    </section>
                 </aside>
             </Resizable>
             <ActionSnackbar
