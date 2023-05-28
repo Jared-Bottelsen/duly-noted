@@ -1,5 +1,5 @@
 import ActionSnackbar from "../alerts/actionSnackbar";
-import { AppBar, Button, Drawer, IconButton, Toolbar, useMediaQuery, useTheme } from "@mui/material";
+import { AppBar, Button, CircularProgress, Drawer, IconButton, Toolbar, useMediaQuery, useTheme } from "@mui/material";
 import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
 import ContentAdd from "../content/content-add";
 import Content from "../content/content";
@@ -107,29 +107,41 @@ export default function MobileNavigation({ currentUser }) {
                         <MdOutlineArrowBackIos/>
                     </IconButton>
                 </div>
-                <Content
-                    user={currentUser}
-                    content={contentArray}
-                    refetchContent={refetchContent}
-                />
-                <div className="flex justify-center mt-6">
-                    <Button
-                        onClick={handleAddContentClick}
-                        sx={{width: '90%'}}
-                        startIcon={<FaPlus />}
-                        variant='contained'
-                        color='info'
-                    >
-                        Add
-                    </Button>
-                </div>
-                <ContentAdd
-                    user={currentUser}
-                    refetchContent={refetchContent}
-                    contentId={''}
-                    contentAddAnchor={anchorEl}
-                    setContentAddAnchor={setAnchorEl}
-                />
+                {
+                     !user && 
+                        <div className="w-full flex justify-center">
+                            <CircularProgress/>
+                        </div>
+                }
+                {
+                    user && 
+                        <>
+                            <Content
+                                user={currentUser}
+                                content={contentArray}
+                                refetchContent={refetchContent}
+                            />
+                            <div className="flex justify-center mt-6">
+                                <Button
+                                    onClick={handleAddContentClick}
+                                    sx={{width: '90%'}}
+                                    startIcon={<FaPlus />}
+                                    variant='contained'
+                                    color='info'
+                                >
+                                    Add
+                                </Button>
+                            </div>
+                            <ContentAdd
+                                user={currentUser}
+                                refetchContent={refetchContent}
+                                contentId={''}
+                                contentAddAnchor={anchorEl}
+                                setContentAddAnchor={setAnchorEl}
+                            />
+                        </>
+                }
+
             </Drawer>
             <ActionSnackbar
                 alertOpen={alertOpen}
