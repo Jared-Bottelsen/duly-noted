@@ -1,4 +1,4 @@
-import Folder from "./folder";
+import Folder from "./folder/folder";
 import Page from "./page"
 import { useRouter } from "next/router";
 import { useState } from "react"

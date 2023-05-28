@@ -1,6 +1,6 @@
 import ConfirmDialog from "../alerts/confirm";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
-import { FaFileAlt } from "react-icons/fa"
+import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
 import Link from "next/link";
 import { useState } from "react";
 import { trpc } from "~/utils/trpc";
@@ -60,9 +60,11 @@ export default function PageLink({id, link, name, refetchContent}: PageLinkProps
                 {
                     buttonsVisible &&
                         <button
-                            className="w-6 h-6 text-light-teal text-xl flex justify-center items-center mr-2 rounded hover:bg-main"
+                            className="text-light-teal flex items-center mr-3"
                             onClick={() => setIsDialogOpen(true)}
-                        >-</button>
+                        >
+                            <FaTrashAlt/>
+                        </button>
                 }
             </div>
             <ConfirmDialog

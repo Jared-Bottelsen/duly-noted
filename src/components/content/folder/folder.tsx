@@ -1,9 +1,12 @@
-import ContentAdd from "./content-add";
+import { BsThreeDots } from 'react-icons/bs';
+import ContentAdd from "../content-add";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { MouseEvent, useState } from "react";
 import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
-import ConfirmDialog from "../alerts/confirm";
+import ConfirmDialog from "../../alerts/confirm";
+import { IconButton } from "@mui/material";
+import FolderActions from './folder-actions';
 
 export default function Folder({
   folder,
@@ -18,11 +21,14 @@ export default function Folder({
   const [isShowing, setIsShowing] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
+  const [tripleDotEl, setTripleDotEl] = useState<null | HTMLElement>(null);
 
-  const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
+  const handleShowActionsMenu = (event: MouseEvent<HTMLElement>) => {
+    setActionsAnchorEl(event.currentTarget);
+    setTripleDotEl(event.currentTarget);
   }
-
+ 
   const deleteFolder = trpc.folder.deleteFolder.useMutation({
     onSuccess: () => {
       refetchContent({
@@ -71,37 +77,29 @@ export default function Folder({
             </div>
           </div>
         </button>
-        <div className="flex items-center justify-center h-8 ml-auto text-xl text-light-teal">
-              <div>
-                <div className={!isShowing ? "w-14 h-6" : ""}>
-                  {
-                    isShowing && 
-                      <div className="flex">
-                        <span
-                          role="button"
-                          className="h-6 w-6 flex items-center justify-center rounded hover:bg-main"
-                          onClick={handleAddContentClick}>
-                            +
-                        </span>
-                        <span
-                          role="button"
-                          className="h-6 w-6 mr-2 flex items-center justify-center rounded hover:bg-main"
-                          onClick={() => setIsDialogOpen(true)}>
-                            -
-                        </span>
-                      </div>
-                  }
-                </div>
-                  <ContentAdd
-                    user={user}
-                    refetchContent={refetchContent}
-                    contentId={folder.id}
-                    setShowChildren={setShowChildren}
-                    showChildren={showChildren}
-                    contentAddAnchor={anchorEl}
-                    setContentAddAnchor={setAnchorEl}
-                  />
-              </div>
+        <div className="h-8 ml-auto text-xl text-light-teal">
+            {
+              isShowing && 
+                <IconButton onClick={handleShowActionsMenu}>
+                  <BsThreeDots className='text-light-teal'/>
+                </IconButton>
+            }
+            <FolderActions
+              folderActionsAnchor={actionsAnchorEl}
+              setFolderActionsAnchor={setActionsAnchorEl}
+              parentAnchorEl={tripleDotEl}
+              deleteFunction={setIsDialogOpen}
+              hideTripleDot={setIsShowing}
+              contentAddProps={{
+                user: user,
+                refetchContent: refetchContent,
+                contentId: folder.id,
+                setShowChildren: setShowChildren,
+                showChildren: showChildren,
+                contentAddAnchor: anchorEl,
+                setContentAddAnchor: setAnchorEl
+              }}
+            />
         </div>
       </div>
       <ConfirmDialog

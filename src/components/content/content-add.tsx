@@ -4,14 +4,15 @@ import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import { useState } from "react";
 
-interface ContentAddProps {
+export interface ContentAddProps {
   contentId: string,
   refetchContent: Function,
   setShowChildren?: Function,
   showChildren?: {number: boolean},
   user: any,
-  contentAddAnchor: HTMLElement | null,
-  setContentAddAnchor: Function
+  contentAddAnchor?: HTMLElement | null,
+  setContentAddAnchor?: null | Function,
+  hideTripleDot?: null | Function
 }
 
 export default function ContentAdd({
@@ -21,7 +22,8 @@ export default function ContentAdd({
     showChildren,
     user,
     contentAddAnchor,
-    setContentAddAnchor
+    setContentAddAnchor,
+    hideTripleDot
   }: ContentAddProps) {
 
   const [isFolder, setIsFolder] = useState<boolean>(false);
@@ -30,7 +32,8 @@ export default function ContentAdd({
   const open = Boolean(contentAddAnchor);
 
   const handleClose = () => {
-    setContentAddAnchor(null)
+    if (setContentAddAnchor) setContentAddAnchor(null);
+    if (hideTripleDot) hideTripleDot(false);
     setTimeout(() => {
         setIsFolder(false);
         setIsPage(false);
@@ -151,7 +154,7 @@ export default function ContentAdd({
         setIsFolder(false);
         setIsPage(false);
     }, 500)
-    setContentAddAnchor(null);
+    if (setContentAddAnchor) setContentAddAnchor(null);
 }
 
   return (
@@ -183,7 +186,7 @@ export default function ContentAdd({
                             className="flex gap-4"
                         >
                             <FaFolderOpen/>
-                            Add a Folder
+                            Add Folder
                         </Button>
                     </MenuItem>
                     <MenuItem sx={{width: '100%'}}>
