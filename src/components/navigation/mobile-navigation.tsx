@@ -1,0 +1,113 @@
+import ActionSnackbar from "../alerts/actionSnackbar";
+import { AppBar, Drawer, IconButton, Toolbar } from "@mui/material";
+import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
+import Content from "../content/content";
+import { GiHamburgerMenu } from 'react-icons/gi';
+import Header from "../header/header";
+import { MdOutlineArrowBackIos } from 'react-icons/md';
+import { signOut } from "next-auth/react";
+import { trpc } from "~/utils/trpc";
+import { useEffect, useState } from "react";
+
+interface AlertOptions {
+    contentType: ContentTypes,
+    action: ContentActions,
+    content: string
+}
+
+export default function MobileNavigation({ currentUser }) {
+    const {data: user, refetch} = trpc.user.getWithContent.useQuery(currentUser.id);
+    const [isOpen, setIsOpen] = useState(false);
+    const [contentArray, setContentArray] = useState<any[]>([]);
+    const [alertOpen, setAlertOpen] = useState(false);
+    const [alertContent, setAlertContent] = useState('');
+    const [alertType, setAlertType] = useState<ContentAlertType>();
+
+    useEffect(() => {
+        if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
+          setContentArray([...user.folders, ...user.pages])
+        }
+
+    }, [contentArray, user])
+
+
+    const openDrawer = () => {
+        setIsOpen(true);
+    }
+
+    const closeDrawer = () => {
+        setIsOpen(false);
+    }
+
+    function refetchContent(alertOptions?: AlertOptions) {
+        refetch().then((updatedContent: any) => {
+          const { data } = updatedContent;
+          setContentArray([...data.folders, ...data.pages]);
+          if (alertOptions) {
+              setAlertOpen(true);
+              setAlertType(ContentAlertType.SUCCESS);
+              setAlertContent(alertOptions.content);
+          }
+          }).catch(() => {
+              if (alertOptions) {
+                  setAlertOpen(true);
+                  setAlertType(ContentAlertType.ERROR);
+                  setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
+              }
+          })
+      }
+
+    return (
+        <>
+            <AppBar position="sticky">
+                <Toolbar sx={{backgroundColor: 'rgb(42 41 48)'}}>
+                    <IconButton
+                        size="large"
+                        sx={{color: "rgb(230 244 241)"}}
+                        onClick={openDrawer}
+                    >
+                        <GiHamburgerMenu />
+                    </IconButton>
+                    <div className="ml-auto">
+                        <Header signOut={signOut} user={user}/>
+                    </div>
+                </Toolbar>
+            </AppBar>
+            <Drawer 
+                anchor="left"
+                open={isOpen}
+                onClose={closeDrawer}
+                PaperProps={{
+                    sx: {
+                        backgroundColor: 'rgb(42 41 48)',
+                        maxWidth: '90%',
+                        minWidth: '50%',
+                        padding: '1rem 0'
+                    }
+                }}
+            >
+                <div className="flex ml-auto mb-6">
+                    <IconButton
+                        sx={{
+                            color: 'rgb(230 244 241)'
+                        }}
+                        onClick={() => setIsOpen(false)}
+                    >
+                        <MdOutlineArrowBackIos/>
+                    </IconButton>
+                </div>
+                <Content
+                    user={currentUser}
+                    content={contentArray}
+                    refetchContent={refetchContent}
+                />
+            </Drawer>
+            <ActionSnackbar
+                alertOpen={alertOpen}
+                setAlertOpen={setAlertOpen}
+                content={alertContent}
+                alertType={alertType}
+            />
+        </>
+    )
+}

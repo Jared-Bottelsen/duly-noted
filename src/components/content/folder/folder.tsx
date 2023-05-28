@@ -1,12 +1,11 @@
 import { BsThreeDots } from 'react-icons/bs';
-import ContentAdd from "../content-add";
-import { ContentActions, ContentTypes } from "~/utils/content.enums";
-import { MouseEvent, useState } from "react";
-import { FaFolderOpen } from "react-icons/fa";
-import { trpc } from "~/utils/trpc";
 import ConfirmDialog from "../../alerts/confirm";
-import { IconButton } from "@mui/material";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
+import { FaFolderOpen } from "react-icons/fa";
 import FolderActions from './folder-actions';
+import { IconButton, useMediaQuery, useTheme } from "@mui/material";
+import { MouseEvent, useState } from "react";
+import { trpc } from "~/utils/trpc";
 
 export default function Folder({
   folder,
@@ -23,6 +22,9 @@ export default function Folder({
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
   const [tripleDotEl, setTripleDotEl] = useState<null | HTMLElement>(null);
+
+  const theme = useTheme();
+  const desktop = useMediaQuery(theme.breakpoints.up('lg'));
 
   const handleShowActionsMenu = (event: MouseEvent<HTMLElement>) => {
     setActionsAnchorEl(event.currentTarget);
@@ -79,7 +81,7 @@ export default function Folder({
         </button>
         <div className="h-8 ml-auto text-xl text-light-teal">
             {
-              isShowing && 
+              (isShowing || !desktop) && 
                 <IconButton onClick={handleShowActionsMenu}>
                   <BsThreeDots className='text-light-teal'/>
                 </IconButton>

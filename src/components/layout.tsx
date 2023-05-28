@@ -1,19 +1,39 @@
+import MobileNavigation from "./navigation/mobile-navigation";
 import Navigation from "./navigation/navigation";
 import React from "react";
 import { useSession } from "next-auth/react";
+import { useMediaQuery, useTheme } from "@mui/material";
 
 export default function Layout({ children }: { children: React.ReactNode}) {
   const { data: session } = useSession();
+  const theme = useTheme();
+  const desktop = useMediaQuery(theme.breakpoints.up('lg'));
 
   return (
-    <div className={session ? "flex" : ""}>
+    <>
       {  
-        (session) && 
+        session && 
           <>
-            <Navigation currentUser={session.user}/>
+            {  
+              desktop &&
+                <div className={"flex"}>
+                  <Navigation currentUser={session.user}/>
+                  <main>{ children }</main>
+                </div>
+            }          
+            {
+              !desktop &&
+                <div className={"flex flex-col"}>
+                  <MobileNavigation currentUser={session.user}/>
+                  <main>{ children }</main>
+                </div>
+            }          
           </>
       }
-      <main>{ children }</main>
-    </div>
+      {
+        !session &&
+          <main>{ children }</main>
+      }
+    </>
   )
 }

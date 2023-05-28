@@ -2,8 +2,9 @@ import ConfirmDialog from "../alerts/confirm";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
 import Link from "next/link";
-import { useState } from "react";
 import { trpc } from "~/utils/trpc";
+import { useMediaQuery, useTheme } from "@mui/material";
+import { useState } from "react";
 
 interface PageLinkProps {
     id: string,
@@ -15,6 +16,9 @@ interface PageLinkProps {
 export default function PageLink({id, link, name, refetchContent}: PageLinkProps) {
     const [buttonsVisible, setButtonsVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const theme = useTheme();
+    const desktop = useMediaQuery(theme.breakpoints.up('lg'));  
 
     const deleteMutation = trpc.page.deletePage.useMutation({
         onSuccess: () => {
@@ -58,9 +62,9 @@ export default function PageLink({id, link, name, refetchContent}: PageLinkProps
                     </div>
                 </Link>
                 {
-                    buttonsVisible &&
+                    (buttonsVisible || !desktop) &&
                         <button
-                            className="text-light-teal flex items-center mr-3"
+                            className="text-light-teal flex items-center mr-4"
                             onClick={() => setIsDialogOpen(true)}
                         >
                             <FaTrashAlt/>

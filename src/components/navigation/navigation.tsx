@@ -49,13 +49,13 @@ export default function Navigation({ currentUser }) {
             setAlertType(ContentAlertType.SUCCESS);
             setAlertContent(alertOptions.content);
         }
-    }).catch(() => {
-        if (alertOptions) {
-            setAlertOpen(true);
-            setAlertType(ContentAlertType.ERROR);
-            setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
-        }
-    })
+        }).catch(() => {
+            if (alertOptions) {
+                setAlertOpen(true);
+                setAlertType(ContentAlertType.ERROR);
+                setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
+            }
+        })
     }
 
     return (

@@ -1,6 +1,6 @@
-import { Avatar, Button } from "@mui/material"
-import { MouseEvent, useState } from "react"
+import { Avatar, Button, useMediaQuery, useTheme } from "@mui/material"
 import HeaderDropdown from "./header-dropdown/header-dropdown";
+import { MouseEvent, useState } from "react"
 
 export default function Header({user, signOut}) {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -8,6 +8,9 @@ export default function Header({user, signOut}) {
         setAnchorEl(event.currentTarget);
     }
 
+    const theme = useTheme();
+    const tablet = useMediaQuery(theme.breakpoints.up('md'));
+  
     return (
         <>
             <Button
@@ -15,18 +18,17 @@ export default function Header({user, signOut}) {
                 size="medium"
                 fullWidth={true}
                 sx={{
-                color: 'rgb(230 244 241)',
-                fontSize: '18px',
-                textTransform: 'capitalize',
-                display: 'flex',
-                gap: '1rem',
-                justifyContent: 'start',
-                marginLeft: '0.4rem'
-
+                    color: 'rgb(230 244 241)',
+                    fontSize: '18px',
+                    textTransform: 'capitalize',
+                    display: 'flex',
+                    gap: '1rem',
+                    justifyContent: 'start',
+                    marginLeft: '0.4rem'
                 }}
             >
                 <Avatar sx={{width: '50px', height: '50px'}} src={user?.image}/>
-                {user?.name}
+                {tablet && user?.name}
             </Button>
             <HeaderDropdown
                 menuAnchor={anchorEl}
