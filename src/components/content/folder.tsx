@@ -1,6 +1,6 @@
 import ContentAdd from "./content-add";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
-import { useState } from "react";
+import { MouseEvent, useState } from "react";
 import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import ConfirmDialog from "../alerts/confirm";
@@ -14,9 +14,14 @@ export default function Folder({
   toggle,
   user
 }) {
+
   const [isShowing, setIsShowing] = useState(false);
-  const [isMenuShowing, setIsMenuShowing] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+  const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  }
 
   const deleteFolder = trpc.folder.deleteFolder.useMutation({
     onSuccess: () => {
@@ -35,10 +40,6 @@ export default function Folder({
       })
     }
   })
-
-  function toggleMenu() {
-    setIsMenuShowing(!isMenuShowing);
-  }
 
   function folderDelete() {
     deleteFolder.mutate({
@@ -79,7 +80,7 @@ export default function Folder({
                         <span
                           role="button"
                           className="h-6 w-6 flex items-center justify-center rounded hover:bg-main"
-                          onClick={() => toggleMenu()}>
+                          onClick={handleAddContentClick}>
                             +
                         </span>
                         <span
@@ -91,17 +92,15 @@ export default function Folder({
                       </div>
                   }
                 </div>
-                  {
-                    isMenuShowing &&
-                      <ContentAdd
-                        user={user}
-                        refetchContent={refetchContent}
-                        contentId={folder.id}
-                        setMenuVisibility={setIsMenuShowing}
-                        setShowChildren={setShowChildren}
-                        showChildren={showChildren}
-                      />
-                  }
+                  <ContentAdd
+                    user={user}
+                    refetchContent={refetchContent}
+                    contentId={folder.id}
+                    setShowChildren={setShowChildren}
+                    showChildren={showChildren}
+                    contentAddAnchor={anchorEl}
+                    setContentAddAnchor={setAnchorEl}
+                  />
               </div>
         </div>
       </div>

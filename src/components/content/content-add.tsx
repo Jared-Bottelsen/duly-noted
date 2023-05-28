@@ -1,29 +1,41 @@
+import { Button, Input, InputLabel, Menu, MenuItem, MenuList, Paper } from "@mui/material";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import { useState } from "react";
-import { ContentActions, ContentTypes } from "~/utils/content.enums";
 
 interface ContentAddProps {
   contentId: string,
   refetchContent: Function,
-  setMenuVisibility: Function,
   setShowChildren?: Function,
   showChildren?: {number: boolean},
-  user: any
+  user: any,
+  contentAddAnchor: HTMLElement | null,
+  setContentAddAnchor: Function
 }
 
 export default function ContentAdd({
     contentId,
     refetchContent,
-    setMenuVisibility,
     setShowChildren,
     showChildren,
-    user
+    user,
+    contentAddAnchor,
+    setContentAddAnchor
   }: ContentAddProps) {
 
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
+  const open = Boolean(contentAddAnchor);
+
+  const handleClose = () => {
+    setContentAddAnchor(null)
+    setTimeout(() => {
+        setIsFolder(false);
+        setIsPage(false);
+    }, 500)
+  }
 
   const createFolder = trpc.folder.create.useMutation({
       onSuccess: () => {
@@ -135,53 +147,91 @@ export default function ContentAdd({
         })
       }
     }
-    setIsFolder(false);
-    setIsPage(false);
-    setMenuVisibility(false);
+    setTimeout(() => {
+        setIsFolder(false);
+        setIsPage(false);
+    }, 500)
+    setContentAddAnchor(null);
 }
 
   return (
-    <div className="absolute z-50 w-72 h-32 bg-dark-accent flex items-center justify-center rounded-lg p-4">
-      {
-        (!isFolder && !isPage) &&
-        <div className="flex gap-2 flex-col w-full text-light-teal text-lg">
-          <button
-            onClick={() => setIsFolder(true)}
-            className="p-1 flex justify-center items-center gap-2 hover:bg-main border-2 rounded-lg"
-          >
-            <FaFolderOpen/>
-            Add a Folder
-          </button>
-          <button
-            onClick={() => setIsPage(true)}
-            className="p-1 flex justify-center items-center gap-2 hover:bg-main border-2 rounded-lg"
-          >
-            <FaFileAlt/>
-            Add a Page
-          </button>
-        </div>
-      }
-      {
-        (isFolder || isPage) && 
-        <form onSubmit={() => event?.preventDefault()} className="flex flex-col">
-          <label className="text-light-teal">{`${isFolder ? 'Folder' : 'Page'} Name`}</label>
-          <div className="flex flex-col gap-3">
-            <input
-              className="border-none focus-visible:outline-none text-dark-shade"
-              autoFocus
-              type="text"
-              value={contentName}
-              onChange={(e) => setContentName(e.target.value)}
-            />
-            <button
-              onClick={() => addContent(contentName)}
-              className="w-full border-2 rounded-lg hover:bg-main border-light-teal p-1 text-light-teal"
-              >
-              Add
-            </button>
-          </div>
-        </form>
-      }
-    </div>
+    <Menu
+        anchorEl={contentAddAnchor}
+        id="content-add-menu"
+        open={open}
+        onClose={handleClose}
+        PaperProps={{
+            elevation: 0,
+            sx: {
+                overflow: 'visible',
+                filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+                width: '250px',
+                backgroundColor: 'gray',
+                color: 'rgb(230 244 241)',
+            },
+        }}
+    >
+        {
+            (!isFolder && !isPage) &&
+                <MenuList sx={{display: 'flex', alignItems: 'center', flexDirection: 'column'}}>
+                    <MenuItem sx={{width: '100%'}}>
+                        <Button
+                            onClick={() => setIsFolder(true)}
+                            fullWidth={true}
+                            variant="contained"
+                            color="info"
+                            className="flex gap-4"
+                        >
+                            <FaFolderOpen/>
+                            Add a Folder
+                        </Button>
+                    </MenuItem>
+                    <MenuItem sx={{width: '100%'}}>
+                        <Button
+                            onClick={() => setIsPage(true)}
+                            fullWidth={true}
+                            variant="contained"
+                            color="info"
+                            className="flex gap-4"
+                        >
+                            <FaFileAlt/>
+                            Add a Page
+                        </Button>
+                    </MenuItem>
+                </MenuList>
+        }
+
+        {
+            (isFolder || isPage) && 
+                <MenuList>
+                    <Paper sx={{backgroundColor: 'gray'}} elevation={0}>
+                        <form onSubmit={() => event?.preventDefault()} className="flex flex-col items-center">
+                            <div className="w-4/5">
+                                <InputLabel
+                                    sx={{color: 'rgb(230 244 241)'}}
+                                    htmlFor="content-name-input"
+                                >
+                                    {isFolder ? 'Folder' : 'Page'} Name
+                                </InputLabel>
+                                <Input
+                                    autoFocus={true}
+                                    sx={{color: 'rgb(230 244 241)', width: '100%'}}
+                                    id="content-name-input"
+                                    onChange={(e) => setContentName(e.target.value)}
+                                ></Input>
+                                <Button
+                                    onClick={() => addContent(contentName)}
+                                    fullWidth={true}
+                                    variant="contained"
+                                    sx={{marginTop: '1rem'}}
+                                >
+                                    Submit
+                                </Button>
+                            </div>
+                        </form>
+                    </Paper>
+                </MenuList>
+        }
+    </Menu>
   )
 }
