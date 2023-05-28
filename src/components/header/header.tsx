@@ -13,11 +13,16 @@ export default function Header({user, signOut}) {
             <Button
                 onClick={handleClick}
                 size="medium"
-                className="flex gap-4"
+                fullWidth={true}
                 sx={{
                 color: 'rgb(230 244 241)',
                 fontSize: '18px',
-                textTransform: 'capitalize'
+                textTransform: 'capitalize',
+                display: 'flex',
+                gap: '1rem',
+                justifyContent: 'start',
+                marginLeft: '0.4rem'
+
                 }}
             >
                 <Avatar sx={{width: '50px', height: '50px'}} src={user?.image}/>

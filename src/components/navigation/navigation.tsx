@@ -68,7 +68,7 @@ export default function Navigation({ currentUser }) {
 
                     <Header user={currentUser} signOut={userLogout}/>
 
-                    <section>
+                    <section className='mt-4'>
                         {
                             !user && 
                                 <div className='w-full flex justify-center'>
@@ -90,6 +90,7 @@ export default function Navigation({ currentUser }) {
                                                 sx={{width: '250px'}}
                                                 startIcon={<FaPlus />}
                                                 variant='contained'
+                                                color='info'
                                             >
                                                 Add Content
                                             </Button>
