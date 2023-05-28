@@ -1,15 +1,15 @@
 import ActionSnackbar from "../alerts/actionSnackbar";
-import { AppBar, Button, Drawer, IconButton, Toolbar } from "@mui/material";
+import { AppBar, Button, Drawer, IconButton, Toolbar, useMediaQuery, useTheme } from "@mui/material";
 import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
+import ContentAdd from "../content/content-add";
 import Content from "../content/content";
+import { FaPlus } from "react-icons/fa";
 import { GiHamburgerMenu } from 'react-icons/gi';
 import Header from "../header/header";
 import { MdOutlineArrowBackIos } from 'react-icons/md';
 import { signOut } from "next-auth/react";
 import { trpc } from "~/utils/trpc";
 import { useEffect, useState, MouseEvent } from "react";
-import ContentAdd from "../content/content-add";
-import { FaPlus } from "react-icons/fa";
 
 interface AlertOptions {
     contentType: ContentTypes,
@@ -25,6 +25,10 @@ export default function MobileNavigation({ currentUser }) {
     const [alertContent, setAlertContent] = useState('');
     const [alertType, setAlertType] = useState<ContentAlertType>();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+    const theme = useTheme();
+    const tablet = useMediaQuery(theme.breakpoints.up('md'));  
+
 
     useEffect(() => {
         if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
@@ -88,7 +92,7 @@ export default function MobileNavigation({ currentUser }) {
                     sx: {
                         backgroundColor: 'rgb(42 41 48)',
                         maxWidth: '100%',
-                        minWidth: '50%',
+                        minWidth: `${tablet ? '50%' : '75%'}`,
                         padding: '1rem 0'
                     }
                 }}
