@@ -80,7 +80,7 @@ export default function MobileNavigation({ currentUser }) {
                 PaperProps={{
                     sx: {
                         backgroundColor: 'rgb(42 41 48)',
-                        maxWidth: '90%',
+                        maxWidth: '100%',
                         minWidth: '50%',
                         padding: '1rem 0'
                     }
