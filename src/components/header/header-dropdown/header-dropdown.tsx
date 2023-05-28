@@ -1,44 +1,40 @@
-import Header from "../header"
+import { Avatar, Button, Menu, MenuItem } from "@mui/material"
 
-export default function HeaderDropdown({user, userLogout}) {
+
+export default function HeaderDropdown({ menuAnchor, setMenuAnchor, signOut, user}) {
+    const isOpen = Boolean(menuAnchor);
+
+    const handleClose = () => {
+        setMenuAnchor(null);
+    }
     return (
-        <article 
-            className="
-                z-50
-                absolute
-                w-72
-                p-4
-                flex
-                flex-col
-                items-start
-                bg-dark-color
-                bg-dark-accent
-                ml-7
-                rounded-md
-                text-light-teal
-                font-bold"
-            >
-            <header>
-                <Header user={user} imgDimensions={{ height: '30', width: '30'}}/>
-                <br />
-                {user.email}
-            </header>
-            <br />
-            <nav className="w-full">
-                <ul>
-                    <button
-                        onClick={() => userLogout()}
-                        className="
-                            w-full
-                            p-1
-                            border-2
-                            hover:bg-main
-                            border-light-teal
-                            rounded-lg">
-                        <li>Sign Out</li>
-                    </button>
-                </ul>
-            </nav>
-        </article>
+        <Menu
+            anchorEl={menuAnchor}
+            id="header-menu"
+            open={isOpen}
+            onClose={handleClose}
+            PaperProps={{
+                elevation: 0,
+                sx: {
+                    overflow: 'visible',
+                    filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+                    width: '280px',
+                    backgroundColor: 'gray',
+                    color: 'rgb(230 244 241)',
+                  },
+            }}
+        >
+            <MenuItem sx={{marginBottom: '0.5rem'}} className="flex gap-4">
+                <Avatar src={user?.image}/> {user?.name}
+            </MenuItem>
+            <MenuItem sx={{marginBottom: '1rem', display: 'flex', justifyContent: 'center'}}>
+                {user?.email}
+            </MenuItem>
+            <MenuItem>
+                <Button variant="contained" color="info" fullWidth={true} onClick={signOut}>
+                    Sign Out
+                </Button>
+            </MenuItem>
+        </Menu>
     )
 }

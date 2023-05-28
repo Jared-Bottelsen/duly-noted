@@ -5,7 +5,6 @@ import ContentAdd from '../content/content-add';
 import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
-import HeaderDropdown from "../header/header-dropdown/header-dropdown";
 import { Resizable } from 're-resizable';
 import { signOut } from 'next-auth/react';
 import { useEffect, useRef, useState} from 'react'
@@ -20,7 +19,6 @@ interface AlertOptions {
 export default function Navigation({ currentUser }) {
     const {data: user, refetch} = trpc.user.getWithContent.useQuery(currentUser.id);
 
-    const [headerDropdownVisibility, setHeaderDropdownVisibility] = useState(false);
     const [contentDropdownVisibility, setContentDropdownVisiblity] = useState(false);
     const [contentArray, setContentArray] = useState<any[]>([]);
     const [alertOpen, setAlertOpen] = useState(false);
@@ -28,17 +26,10 @@ export default function Navigation({ currentUser }) {
     const [alertType, setAlertType] = useState<ContentAlertType>();
 
     const contentDropdownMenu: any = useRef(null);
-    const headerDropdownMenu: any = useRef(null);
     
     useEffect(() => {
         if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
           setContentArray([...user.folders, ...user.pages])
-        }
-
-        function closeDropdown(e: Event) {
-            if (headerDropdownMenu.current && headerDropdownVisibility && !headerDropdownMenu.current.contains(e.target)) {
-                setHeaderDropdownVisibility(false);
-            }
         }
 
         function closeContentDropdown(e: Event) {
@@ -47,17 +38,14 @@ export default function Navigation({ currentUser }) {
             }
         }
 
-        document.addEventListener('mousedown', closeDropdown);
         document.addEventListener('mousedown', closeContentDropdown);
 
         return () => {
-            document.removeEventListener('mousedown', closeDropdown);
             document.removeEventListener('mousedown', closeContentDropdown);
         }
-    }, [contentArray, headerDropdownVisibility, user])
+    }, [contentArray, user])
 
     function userLogout() {
-        setHeaderDropdownVisibility(false);
         signOut();
     }
 
@@ -86,24 +74,8 @@ export default function Navigation({ currentUser }) {
                 maxWidth={500}
             >
                 <aside className="h-screen bg-dark-shade">
-                    <header ref={headerDropdownMenu}>
-                        <button 
-                            onClick={() => setHeaderDropdownVisibility(!headerDropdownVisibility)}
-                            className="
-                                w-full
-                                pl-4
-                                hover:bg-main
-                                hover:bg-opacity-40
-                                p-2
-                                h-20"
-                            >
-                            <Header user={currentUser} imgDimensions={{ height: '50', width: '50' }}/>
-                        </button>
-                        { 
-                            headerDropdownVisibility && 
-                                <HeaderDropdown user={currentUser} userLogout={userLogout} />
-                        }
-                    </header>
+
+                    <Header user={currentUser} signOut={userLogout}/>
 
                     <nav>
                         {
