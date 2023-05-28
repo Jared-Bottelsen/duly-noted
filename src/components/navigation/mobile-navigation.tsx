@@ -1,5 +1,5 @@
 import ActionSnackbar from "../alerts/actionSnackbar";
-import { AppBar, Drawer, IconButton, Toolbar } from "@mui/material";
+import { AppBar, Button, Drawer, IconButton, Toolbar } from "@mui/material";
 import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
 import Content from "../content/content";
 import { GiHamburgerMenu } from 'react-icons/gi';
@@ -7,7 +7,9 @@ import Header from "../header/header";
 import { MdOutlineArrowBackIos } from 'react-icons/md';
 import { signOut } from "next-auth/react";
 import { trpc } from "~/utils/trpc";
-import { useEffect, useState } from "react";
+import { useEffect, useState, MouseEvent } from "react";
+import ContentAdd from "../content/content-add";
+import { FaPlus } from "react-icons/fa";
 
 interface AlertOptions {
     contentType: ContentTypes,
@@ -22,6 +24,7 @@ export default function MobileNavigation({ currentUser }) {
     const [alertOpen, setAlertOpen] = useState(false);
     const [alertContent, setAlertContent] = useState('');
     const [alertType, setAlertType] = useState<ContentAlertType>();
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     useEffect(() => {
         if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
@@ -37,6 +40,10 @@ export default function MobileNavigation({ currentUser }) {
 
     const closeDrawer = () => {
         setIsOpen(false);
+    }
+
+    const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
+        setAnchorEl(event.currentTarget);
     }
 
     function refetchContent(alertOptions?: AlertOptions) {
@@ -100,6 +107,24 @@ export default function MobileNavigation({ currentUser }) {
                     user={currentUser}
                     content={contentArray}
                     refetchContent={refetchContent}
+                />
+                <div className="flex justify-center mt-6">
+                    <Button
+                        onClick={handleAddContentClick}
+                        sx={{width: '90%'}}
+                        startIcon={<FaPlus />}
+                        variant='contained'
+                        color='info'
+                    >
+                        Add
+                    </Button>
+                </div>
+                <ContentAdd
+                    user={currentUser}
+                    refetchContent={refetchContent}
+                    contentId={''}
+                    contentAddAnchor={anchorEl}
+                    setContentAddAnchor={setAnchorEl}
                 />
             </Drawer>
             <ActionSnackbar
