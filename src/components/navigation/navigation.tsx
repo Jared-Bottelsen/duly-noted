@@ -87,8 +87,9 @@ export default function Navigation({ currentUser }) {
                                         <div className='flex justify-center mt-6'>
                                             <Button
                                                 onClick={handleAddContentClick}
-                                                sx={{width: '250px'}} startIcon={<FaPlus />}
-                                                variant='outlined'
+                                                sx={{width: '250px'}}
+                                                startIcon={<FaPlus />}
+                                                variant='contained'
                                             >
                                                 Add Content
                                             </Button>
