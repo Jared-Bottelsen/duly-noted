@@ -137,7 +137,7 @@ export default function Navigation({ currentUser }) {
                                                     user={currentUser}
                                                     refetchContent={refetchContent}
                                                     setMenuVisibility={setContentDropdownVisiblity}
-                                                    contentId={null}
+                                                    contentId={''}
                                                 />
                                         }
                                     </div>

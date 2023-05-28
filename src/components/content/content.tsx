@@ -22,6 +22,8 @@ export default function Content({ content, user, refetchContent }) {
                   folders.isFolder &&
                     <Folder
                       toggle={toggleChildren}
+                      setShowChildren={setShowChildren}
+                      showChildren={showChildren}
                       user={user}
                       folder={folders}
                       id={folders.id}

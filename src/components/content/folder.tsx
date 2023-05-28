@@ -5,7 +5,15 @@ import { FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
 import ConfirmDialog from "../alerts/confirm";
 
-export default function Folder({folder, id, refetchContent, toggle, user}) {
+export default function Folder({
+  folder,
+  id,
+  refetchContent,
+  setShowChildren,
+  showChildren,
+  toggle,
+  user
+}) {
   const [isShowing, setIsShowing] = useState(false);
   const [isMenuShowing, setIsMenuShowing] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -25,7 +33,7 @@ export default function Folder({folder, id, refetchContent, toggle, user}) {
           action: ContentActions.DELETE,
           content: ''
       })
-  }
+    }
   })
 
   function toggleMenu() {
@@ -90,6 +98,8 @@ export default function Folder({folder, id, refetchContent, toggle, user}) {
                         refetchContent={refetchContent}
                         contentId={folder.id}
                         setMenuVisibility={setIsMenuShowing}
+                        setShowChildren={setShowChildren}
+                        showChildren={showChildren}
                       />
                   }
               </div>

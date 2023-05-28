@@ -5,7 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { trpc } from "~/utils/trpc";
 
-export default function PageLink({id, link, name, refetchContent}) {
+interface PageLinkProps {
+    id: string,
+    link: { pathname: string, query: { user: any, pid: string } },
+    name: string,
+    refetchContent: Function
+}
+
+export default function PageLink({id, link, name, refetchContent}: PageLinkProps) {
     const [buttonsVisible, setButtonsVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 

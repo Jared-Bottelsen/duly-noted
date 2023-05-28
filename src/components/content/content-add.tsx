@@ -3,7 +3,24 @@ import { trpc } from "~/utils/trpc";
 import { useState } from "react";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 
-export default function ContentAdd({ contentId, refetchContent, setMenuVisibility, user }) {
+interface ContentAddProps {
+  contentId: string,
+  refetchContent: Function,
+  setMenuVisibility: Function,
+  setShowChildren?: Function,
+  showChildren?: {number: boolean},
+  user: any
+}
+
+export default function ContentAdd({
+    contentId,
+    refetchContent,
+    setMenuVisibility,
+    setShowChildren,
+    showChildren,
+    user
+  }: ContentAddProps) {
+
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
@@ -88,6 +105,10 @@ export default function ContentAdd({ contentId, refetchContent, setMenuVisibilit
           isFolder: true,
           id: contentId
         })
+        
+        if (setShowChildren) {
+          setShowChildren({...showChildren, [contentId]: true})
+        }
       } else {
         createFolder.mutate({
           name: contentName,
@@ -102,6 +123,10 @@ export default function ContentAdd({ contentId, refetchContent, setMenuVisibilit
           isFolder: false,
           folderId: contentId,
         })
+        
+        if (setShowChildren) {
+          setShowChildren({...showChildren, [contentId]: true})
+        }
       } else {
         createPage.mutate({
           name: contentName,
