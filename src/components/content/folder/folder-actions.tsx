@@ -50,7 +50,7 @@ export default function FolderActions({
                     sx: {
                         overflow: 'visible',
                         filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
-                        width: '200px',
+                        width: '250px',
                         backgroundColor: 'gray',
                         color: 'rgb(230 244 241)',
                     },
