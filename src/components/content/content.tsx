@@ -31,6 +31,17 @@ export default function Content({ content, user, refetchContent }) {
                     />
                 }
                 {
+                  (!folders.folders?.length && !folders.pages?.length) &&
+                    <div
+                      className="border-l-2 border-light-teal"
+                      style={{ display: !showChildren[folders.id] ? "none" : "block" }}
+                    >
+                      <p className="ml-4 text-light-teal italic">
+                        No Content in Folder
+                      </p>
+                    </div>
+                }
+                {
                   folders.folders &&
                     <div
                       className="border-l-2 border-light-teal border-spacing-1"
