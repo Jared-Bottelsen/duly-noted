@@ -236,7 +236,7 @@ export default function ContentAdd({
                                     onChange={(e) => handleInputChange(e)}
                                     error={isValidationError}
                                     inputProps={{
-                                      pattern: "[a-zA-Z0-9_|]{0,20}",
+                                      pattern: "[a-zA-Z0-9_| ]{0,20}",
                                       title: "Alphanumeric Only up to 15 Characters"
                                     }}
                                 ></Input>
