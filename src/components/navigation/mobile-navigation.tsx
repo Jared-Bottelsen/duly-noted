@@ -96,7 +96,7 @@ export default function MobileNavigation({ currentUser }) {
                         backgroundColor: 'rgb(42 41 48)',
                         maxWidth: '100%',
                         minWidth: `${tablet ? '50%' : '75%'}`,
-                        padding: '1rem 0'
+                        padding: '1rem 0.5rem 0 0'
                     }
                 }}
             >
