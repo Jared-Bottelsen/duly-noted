@@ -60,7 +60,7 @@ export default function Folder({
       <div
         onMouseEnter={() => setIsShowing(true)}
         onMouseLeave={() => setIsShowing(false)} 
-        className="flex"
+        className="flex h-8"
       >
         <button
           onClick={() => toggle(id)} 

@@ -46,7 +46,7 @@ export default function PageLink({id, link, name, refetchContent}: PageLinkProps
             <div
                 onMouseEnter={() => setButtonsVisible(true)}
                 onMouseLeave={() => setButtonsVisible(false)}
-                className="flex justify-between items-center"
+                className="flex h-8 justify-between items-center"
             >
                 <Link href={link} className="w-full">
                     <div
