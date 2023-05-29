@@ -1,8 +1,8 @@
 import { Button, Input, InputLabel, Menu, MenuItem, MenuList, Paper } from "@mui/material";
+import { ChangeEvent, useState } from "react";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
-import { useState } from "react";
 
 export interface ContentAddProps {
   contentId: string,
@@ -29,6 +29,7 @@ export default function ContentAdd({
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isPage, setIsPage] = useState<boolean>(false);
   const [contentName, setContentName] = useState<string>('');
+  const [isValidationError, setIsValidationError] = useState(false);
   const open = Boolean(contentAddAnchor);
 
   const handleClose = () => {
@@ -113,6 +114,9 @@ export default function ContentAdd({
   })
 
   function addContent(contentName: string) {
+
+    if (isValidationError || !contentName) return;
+
     if (isFolder) {
       if (contentId) {
         createChildFolder.mutate({
@@ -155,7 +159,17 @@ export default function ContentAdd({
         setIsPage(false);
     }, 500)
     if (setContentAddAnchor) setContentAddAnchor(null);
-}
+  }
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setIsValidationError(false);
+
+    setContentName(e.target.value);
+
+    if (e.target.validity.patternMismatch) {
+       setIsValidationError(true);
+    }
+  }
 
   return (
     <Menu
@@ -217,11 +231,19 @@ export default function ContentAdd({
                                     {isFolder ? 'Folder' : 'Page'} Name
                                 </InputLabel>
                                 <Input
-                                    autoFocus={true}
                                     sx={{color: 'rgb(230 244 241)', width: '100%'}}
                                     id="content-name-input"
-                                    onChange={(e) => setContentName(e.target.value)}
+                                    onChange={(e) => handleInputChange(e)}
+                                    error={isValidationError}
+                                    inputProps={{
+                                      pattern: "[a-zA-Z0-9_|]{0,20}",
+                                      title: "Alphanumeric Only up to 15 Characters"
+                                    }}
                                 ></Input>
+                                {
+                                  isValidationError &&
+                                    <span className="text-sm float-right" style={{color: 'red'}}>Valid input required</span>
+                                }
                                 <Button
                                     onClick={() => addContent(contentName)}
                                     fullWidth={true}

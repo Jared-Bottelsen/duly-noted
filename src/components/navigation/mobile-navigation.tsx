@@ -1,5 +1,14 @@
 import ActionSnackbar from "../alerts/actionSnackbar";
-import { AppBar, Button, CircularProgress, Drawer, IconButton, Toolbar, useMediaQuery, useTheme } from "@mui/material";
+import { 
+    AppBar,
+    Button,
+    CircularProgress,
+    Drawer,
+    IconButton,
+    Toolbar,
+    useMediaQuery,
+    useTheme 
+} from "@mui/material";
 import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
 import ContentAdd from "../content/content-add";
 import Content from "../content/content";
