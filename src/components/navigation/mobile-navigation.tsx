@@ -71,7 +71,7 @@ export default function MobileNavigation({ currentUser }) {
     return (
         <>
             <AppBar position="sticky">
-                <Toolbar sx={{backgroundColor: 'rgb(42 41 48)'}}>
+                <Toolbar sx={{backgroundColor: 'rgb(42 41 48)', height: '75px'}}>
                     <IconButton
                         size="large"
                         sx={{color: "rgb(230 244 241)"}}
@@ -88,6 +88,9 @@ export default function MobileNavigation({ currentUser }) {
                 anchor="left"
                 open={isOpen}
                 onClose={closeDrawer}
+                ModalProps={{
+                    keepMounted: true
+                }}      
                 PaperProps={{
                     sx: {
                         backgroundColor: 'rgb(42 41 48)',
@@ -97,10 +100,12 @@ export default function MobileNavigation({ currentUser }) {
                     }
                 }}
             >
-                <div className="flex ml-auto mb-6">
+                <div className="flex justify-between items-center mb-6 px-2">
+                    <h1 className="text-light-teal text-2xl ml-2">Content</h1>
                     <IconButton
                         sx={{
-                            color: 'rgb(230 244 241)'
+                            color: 'rgb(230 244 241)',
+                            padding: '0'
                         }}
                         onClick={() => setIsOpen(false)}
                     >
@@ -124,7 +129,7 @@ export default function MobileNavigation({ currentUser }) {
                             <div className="flex justify-center mt-6">
                                 <Button
                                     onClick={handleAddContentClick}
-                                    sx={{width: '90%'}}
+                                    sx={{width: '250px'}}
                                     startIcon={<FaPlus />}
                                     variant='contained'
                                     color='info'

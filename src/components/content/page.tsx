@@ -3,7 +3,7 @@ import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
 import Link from "next/link";
 import { trpc } from "~/utils/trpc";
-import { useMediaQuery, useTheme } from "@mui/material";
+import { IconButton, useMediaQuery, useTheme } from "@mui/material";
 import { useState } from "react";
 
 interface PageLinkProps {
@@ -46,7 +46,7 @@ export default function PageLink({id, link, name, refetchContent}: PageLinkProps
             <div
                 onMouseEnter={() => setButtonsVisible(true)}
                 onMouseLeave={() => setButtonsVisible(false)}
-                className="flex justify-between"
+                className="flex justify-between items-center"
             >
                 <Link href={link} className="w-full">
                     <div
@@ -63,12 +63,18 @@ export default function PageLink({id, link, name, refetchContent}: PageLinkProps
                 </Link>
                 {
                     (buttonsVisible || !desktop) &&
-                        <button
-                            className="text-light-teal flex items-center mr-4"
+                        <IconButton
+                            sx={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                fontSize: '1.2rem',
+                                padding: '8px 0'
+                            }}
                             onClick={() => setIsDialogOpen(true)}
                         >
-                            <FaTrashAlt/>
-                        </button>
+                            <FaTrashAlt className="text-light-teal mr-2"/>
+                        </IconButton>
                 }
             </div>
             <ConfirmDialog

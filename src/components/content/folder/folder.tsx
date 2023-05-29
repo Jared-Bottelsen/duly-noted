@@ -79,11 +79,14 @@ export default function Folder({
             </div>
           </div>
         </button>
-        <div className="h-8 ml-auto text-xl text-light-teal">
+        <div className="ml-auto flex text-xl text-light-teal">
             {
               (isShowing || !desktop) && 
-                <IconButton onClick={handleShowActionsMenu}>
-                  <BsThreeDots className='text-light-teal'/>
+                <IconButton
+                  sx={{ padding: '5px' }} 
+                  onClick={handleShowActionsMenu}
+                >
+                    <BsThreeDots className='text-light-teal self-center'/>
                 </IconButton>
             }
             <FolderActions
