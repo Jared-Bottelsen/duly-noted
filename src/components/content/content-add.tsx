@@ -61,7 +61,11 @@ export default function ContentAdd({
   });
 
   const createChildFolder = trpc.folder.createChildFolder.useMutation({
-      onSuccess: () => {
+      onSuccess: () => {   
+        if (setShowChildren) {
+          setShowChildren({...showChildren, [contentId]: true})
+        }
+
         refetchContent({
           contentType: ContentTypes.FOLDER,
           action: ContentActions.CREATE,
@@ -98,11 +102,16 @@ export default function ContentAdd({
 
   const createChildPage = trpc.page.createChildPage.useMutation({
       onSuccess: () => {
+
         refetchContent({
           contentType: ContentTypes.PAGE,
           action: ContentActions.CREATE,
           content: 'Child Page Successfully Created'
         })
+
+        if (setShowChildren) {
+          setShowChildren({...showChildren, [contentId]: true})
+        }
       },
       
       onError: () => {
@@ -125,10 +134,7 @@ export default function ContentAdd({
           isFolder: true,
           id: contentId
         })
-        
-        if (setShowChildren) {
-          setShowChildren({...showChildren, [contentId]: true})
-        }
+
       } else {
         createFolder.mutate({
           name: contentName,
@@ -143,10 +149,7 @@ export default function ContentAdd({
           isFolder: false,
           folderId: contentId,
         })
-        
-        if (setShowChildren) {
-          setShowChildren({...showChildren, [contentId]: true})
-        }
+
       } else {
         createPage.mutate({
           name: contentName,
