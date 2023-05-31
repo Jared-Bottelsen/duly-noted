@@ -3,7 +3,7 @@ import Page from "./page"
 import { useRouter } from "next/router";
 import { useState } from "react"
 
-export default function Content({ content, user, refetchContent }) {
+export default function Content({ content, refetchContent }) {
   const [showChildren, setShowChildren] = useState({});
   const router = useRouter();
 
@@ -24,7 +24,6 @@ export default function Content({ content, user, refetchContent }) {
                       toggle={toggleChildren}
                       setShowChildren={setShowChildren}
                       showChildren={showChildren}
-                      user={user}
                       folder={folders}
                       id={folders.id}
                       refetchContent={refetchContent}
@@ -48,7 +47,6 @@ export default function Content({ content, user, refetchContent }) {
                       style={{ display: !showChildren[folders.id] ? "none" : "block" }}
                     >
                       <Content
-                        user={user}
                         content={[...folders?.folders, ...folders?.pages]}
                         refetchContent={refetchContent}
                       />

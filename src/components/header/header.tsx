@@ -1,9 +1,11 @@
 import { Avatar, Button, useMediaQuery, useTheme } from "@mui/material"
 import HeaderDropdown from "./header-dropdown/header-dropdown";
 import { MouseEvent, useState } from "react"
+import { useUserContext } from "~/hooks/userContext";
 
-export default function Header({user, signOut}) {
+export default function Header() {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const { currentUser } = useUserContext();
     const handleClick = (event: MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
     }
@@ -27,14 +29,12 @@ export default function Header({user, signOut}) {
                     marginLeft: '0.4rem'
                 }}
             >
-                <Avatar sx={{width: '50px', height: '50px'}} src={user?.image}/>
-                {tablet && user?.name}
+                <Avatar sx={{width: '50px', height: '50px'}} src={currentUser?.image}/>
+                {tablet && currentUser?.name}
             </Button>
             <HeaderDropdown
                 menuAnchor={anchorEl}
                 setMenuAnchor={setAnchorEl}
-                user={user}
-                signOut={signOut}
             ></HeaderDropdown>
         </>
     )

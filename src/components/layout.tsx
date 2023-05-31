@@ -17,14 +17,14 @@ export default function Layout({ children }: { children: React.ReactNode}) {
             {  
               desktop &&
                 <div className={"flex"}>
-                  <Navigation currentUser={session.user}/>
+                  <Navigation />
                   <main>{ children }</main>
                 </div>
             }          
             {
               !desktop &&
                 <div className={"flex flex-col"}>
-                  <MobileNavigation currentUser={session.user}/>
+                  <MobileNavigation />
                   <main>{ children }</main>
                 </div>
             }          

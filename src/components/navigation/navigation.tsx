@@ -5,10 +5,9 @@ import ContentAdd from '../content/content-add';
 import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
-import { MouseEvent, useEffect, useState} from 'react'
+import { MouseEvent, useState} from 'react'
 import { Resizable } from 're-resizable';
-import { signOut } from 'next-auth/react';
-import { trpc } from '~/utils/trpc';
+import { useUserContext } from '~/hooks/userContext';
 
 interface AlertOptions {
     contentType: ContentTypes,
@@ -16,10 +15,14 @@ interface AlertOptions {
     content: string
 }
 
-export default function Navigation({ currentUser }) {
-    const {data: user, refetch} = trpc.user.getWithContent.useQuery(currentUser.id);
+export default function Navigation() {
+    const {
+        currentUser,
+        currentUserContent,
+        refetch,
+        setCurrentUserContent
+    } = useUserContext();
 
-    const [contentArray, setContentArray] = useState<any[]>([]);
     const [alertOpen, setAlertOpen] = useState(false);
     const [alertContent, setAlertContent] = useState('');
     const [alertType, setAlertType] = useState<ContentAlertType>();
@@ -28,22 +31,11 @@ export default function Navigation({ currentUser }) {
     const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
     }
-    
-    useEffect(() => {
-        if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
-          setContentArray([...user.folders, ...user.pages])
-        }
-
-    }, [contentArray, user])
-
-    function userLogout() {
-        signOut();
-    }
 
     function refetchContent(alertOptions?: AlertOptions) {
       refetch().then((updatedContent: any) => {
         const { data } = updatedContent;
-        setContentArray([...data.folders, ...data.pages]);
+        setCurrentUserContent([...data.folders, ...data.pages]);
         if (alertOptions) {
             setAlertOpen(true);
             setAlertType(ContentAlertType.SUCCESS);
@@ -66,21 +58,20 @@ export default function Navigation({ currentUser }) {
             >
                 <aside className="h-screen bg-dark-shade">
 
-                    <Header user={currentUser} signOut={userLogout}/>
+                    <Header />
 
                     <section className='mt-4'>
                         {
-                            !user && 
+                            !currentUser && 
                                 <div className='w-full flex justify-center'>
                                     <CircularProgress />
                                 </div>
                         }
                         {
-                            user && 
+                            currentUser && 
                                 <>
                                     <Content
-                                        user={currentUser}
-                                        content={contentArray}
+                                        content={currentUserContent}
                                         refetchContent={refetchContent}
                                     />
                                     <section>
@@ -96,7 +87,6 @@ export default function Navigation({ currentUser }) {
                                             </Button>
                                         </div>
                                         <ContentAdd
-                                            user={currentUser}
                                             refetchContent={refetchContent}
                                             contentId={''}
                                             contentAddAnchor={anchorEl}

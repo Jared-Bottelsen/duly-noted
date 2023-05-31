@@ -16,9 +16,8 @@ import { FaPlus } from "react-icons/fa";
 import { GiHamburgerMenu } from 'react-icons/gi';
 import Header from "../header/header";
 import { MdOutlineArrowBackIos } from 'react-icons/md';
-import { signOut } from "next-auth/react";
-import { trpc } from "~/utils/trpc";
-import { useEffect, useState, MouseEvent } from "react";
+import { useState, MouseEvent } from "react";
+import { useUserContext } from "~/hooks/userContext";
 
 interface AlertOptions {
     contentType: ContentTypes,
@@ -26,25 +25,17 @@ interface AlertOptions {
     content: string
 }
 
-export default function MobileNavigation({ currentUser }) {
-    const {data: user, refetch} = trpc.user.getWithContent.useQuery(currentUser.id);
+export default function MobileNavigation() {
     const [isOpen, setIsOpen] = useState(false);
-    const [contentArray, setContentArray] = useState<any[]>([]);
     const [alertOpen, setAlertOpen] = useState(false);
     const [alertContent, setAlertContent] = useState('');
     const [alertType, setAlertType] = useState<ContentAlertType>();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
+    const { currentUser, currentUserContent, refetch, setCurrentUserContent } = useUserContext();
+
     const theme = useTheme();
     const tablet = useMediaQuery(theme.breakpoints.up('md'));  
-
-
-    useEffect(() => {
-        if (!contentArray.length && (user?.folders.length || user?.pages.length)) {
-          setContentArray([...user.folders, ...user.pages])
-        }
-
-    }, [contentArray, user])
 
 
     const openDrawer = () => {
@@ -62,7 +53,7 @@ export default function MobileNavigation({ currentUser }) {
     function refetchContent(alertOptions?: AlertOptions) {
         refetch().then((updatedContent: any) => {
           const { data } = updatedContent;
-          setContentArray([...data.folders, ...data.pages]);
+          setCurrentUserContent([...data.folders, ...data.pages]);
           if (alertOptions) {
               setAlertOpen(true);
               setAlertType(ContentAlertType.SUCCESS);
@@ -89,7 +80,7 @@ export default function MobileNavigation({ currentUser }) {
                         <GiHamburgerMenu />
                     </IconButton>
                     <div className="ml-auto">
-                        <Header signOut={signOut} user={user}/>
+                        <Header />
                     </div>
                 </Toolbar>
             </AppBar>
@@ -122,17 +113,16 @@ export default function MobileNavigation({ currentUser }) {
                     </IconButton>
                 </div>
                 {
-                     !user && 
+                     !currentUser && 
                         <div className="w-full flex justify-center">
                             <CircularProgress/>
                         </div>
                 }
                 {
-                    user && 
+                    currentUser && 
                         <>
                             <Content
-                                user={currentUser}
-                                content={contentArray}
+                                content={currentUserContent}
                                 refetchContent={refetchContent}
                             />
                             <div className="flex justify-center mt-6">
@@ -147,7 +137,6 @@ export default function MobileNavigation({ currentUser }) {
                                 </Button>
                             </div>
                             <ContentAdd
-                                user={currentUser}
                                 refetchContent={refetchContent}
                                 contentId={''}
                                 contentAddAnchor={anchorEl}

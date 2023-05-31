@@ -14,7 +14,6 @@ export default function Folder({
   setShowChildren,
   showChildren,
   toggle,
-  user
 }) {
 
   const [isShowing, setIsShowing] = useState(false);
@@ -96,7 +95,6 @@ export default function Folder({
               deleteFunction={setIsDialogOpen}
               hideTripleDot={setIsShowing}
               contentAddProps={{
-                user: user,
                 refetchContent: refetchContent,
                 contentId: folder.id,
                 setShowChildren: setShowChildren,

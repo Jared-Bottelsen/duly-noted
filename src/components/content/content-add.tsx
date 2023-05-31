@@ -3,13 +3,13 @@ import { ChangeEvent, useState } from "react";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { trpc } from "~/utils/trpc";
+import { useUserContext } from "~/hooks/userContext";
 
 export interface ContentAddProps {
   contentId: string,
   refetchContent: Function,
   setShowChildren?: Function,
   showChildren?: {number: boolean},
-  user: any,
   contentAddAnchor?: HTMLElement | null,
   setContentAddAnchor?: null | Function,
   hideTripleDot?: null | Function
@@ -20,7 +20,6 @@ export default function ContentAdd({
     refetchContent,
     setShowChildren,
     showChildren,
-    user,
     contentAddAnchor,
     setContentAddAnchor,
     hideTripleDot
@@ -31,6 +30,8 @@ export default function ContentAdd({
   const [contentName, setContentName] = useState<string>('');
   const [isValidationError, setIsValidationError] = useState(false);
   const open = Boolean(contentAddAnchor);
+
+  const { currentUser } = useUserContext();
 
   const handleClose = () => {
     if (setContentAddAnchor) setContentAddAnchor(null);
@@ -132,7 +133,7 @@ export default function ContentAdd({
         createFolder.mutate({
           name: contentName,
           isFolder: true,
-          userId: user.id
+          userId: currentUser.id
         })
       }
     } else if (isPage) {
@@ -150,7 +151,7 @@ export default function ContentAdd({
         createPage.mutate({
           name: contentName,
           isFolder: false,
-          userId: user.id
+          userId: currentUser.id
         })
       }
     }
@@ -189,73 +190,73 @@ export default function ContentAdd({
         }}
     >
         {
-            (!isFolder && !isPage) &&
-                <MenuList sx={{display: 'flex', alignItems: 'center', flexDirection: 'column'}}>
-                    <MenuItem sx={{width: '100%'}}>
-                        <Button
-                            onClick={() => setIsFolder(true)}
-                            fullWidth={true}
-                            variant="contained"
-                            color="info"
-                            className="flex gap-4"
-                        >
-                            <FaFolderOpen/>
-                            Add Folder
-                        </Button>
-                    </MenuItem>
-                    <MenuItem sx={{width: '100%'}}>
-                        <Button
-                            onClick={() => setIsPage(true)}
-                            fullWidth={true}
-                            variant="contained"
-                            color="info"
-                            className="flex gap-4"
-                        >
-                            <FaFileAlt/>
-                            Add a Page
-                        </Button>
-                    </MenuItem>
-                </MenuList>
+          (!isFolder && !isPage) &&
+              <MenuList sx={{display: 'flex', alignItems: 'center', flexDirection: 'column'}}>
+                  <MenuItem sx={{width: '100%'}}>
+                      <Button
+                          onClick={() => setIsFolder(true)}
+                          fullWidth={true}
+                          variant="contained"
+                          color="info"
+                          className="flex gap-4"
+                      >
+                          <FaFolderOpen/>
+                          Add Folder
+                      </Button>
+                  </MenuItem>
+                  <MenuItem sx={{width: '100%'}}>
+                      <Button
+                          onClick={() => setIsPage(true)}
+                          fullWidth={true}
+                          variant="contained"
+                          color="info"
+                          className="flex gap-4"
+                      >
+                          <FaFileAlt/>
+                          Add a Page
+                      </Button>
+                  </MenuItem>
+              </MenuList>
         }
 
         {
-            (isFolder || isPage) && 
-                <MenuList>
-                    <Paper sx={{backgroundColor: 'gray'}} elevation={0}>
-                        <form onSubmit={() => event?.preventDefault()} className="flex flex-col items-center">
-                            <div className="w-4/5">
-                                <InputLabel
-                                    sx={{color: 'rgb(230 244 241)'}}
-                                    htmlFor="content-name-input"
-                                >
-                                    {isFolder ? 'Folder' : 'Page'} Name
-                                </InputLabel>
-                                <Input
-                                    sx={{color: 'rgb(230 244 241)', width: '100%'}}
-                                    id="content-name-input"
-                                    onChange={(e) => handleInputChange(e)}
-                                    error={isValidationError}
-                                    inputProps={{
-                                      pattern: "[a-zA-Z0-9_| ]{0,20}",
-                                      title: "Alphanumeric Only up to 15 Characters"
-                                    }}
-                                ></Input>
-                                {
-                                  isValidationError &&
-                                    <span className="text-sm float-right" style={{color: 'red'}}>Valid input required</span>
-                                }
-                                <Button
-                                    onClick={() => addContent(contentName)}
-                                    fullWidth={true}
-                                    variant="contained"
-                                    sx={{marginTop: '1rem'}}
-                                >
-                                    Submit
-                                </Button>
-                            </div>
-                        </form>
-                    </Paper>
-                </MenuList>
+          (isFolder || isPage) && 
+              <MenuList>
+                  <Paper sx={{backgroundColor: 'gray'}} elevation={0}>
+                      <form onSubmit={() => event?.preventDefault()} className="flex flex-col items-center">
+                          <div className="w-4/5">
+                              <InputLabel
+                                  sx={{color: 'rgb(230 244 241)'}}
+                                  htmlFor="content-name-input"
+                              >
+                                  {isFolder ? 'Folder' : 'Page'} Name
+                              </InputLabel>
+                              <Input
+                                  sx={{color: 'rgb(230 244 241)', width: '100%'}}
+                                  id="content-name-input"
+                                  onChange={(e) => handleInputChange(e)}
+                                  error={isValidationError}
+                                  inputProps={{
+                                    pattern: "[a-zA-Z0-9_| ]{0,20}",
+                                    title: "Alphanumeric Only up to 15 Characters"
+                                  }}
+                              ></Input>
+                              {
+                                isValidationError &&
+                                  <span className="text-sm float-right" style={{color: 'red'}}>Valid input required</span>
+                              }
+                              <Button
+                                  onClick={() => addContent(contentName)}
+                                  fullWidth={true}
+                                  variant="contained"
+                                  sx={{marginTop: '1rem'}}
+                              >
+                                  Submit
+                              </Button>
+                          </div>
+                      </form>
+                  </Paper>
+              </MenuList>
         }
     </Menu>
   )

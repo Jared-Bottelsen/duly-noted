@@ -1,8 +1,11 @@
 import { Avatar, Button, Menu, MenuItem } from "@mui/material"
+import { signOut } from "next-auth/react";
+import { useUserContext } from "~/hooks/userContext";
 
 
-export default function HeaderDropdown({ menuAnchor, setMenuAnchor, signOut, user}) {
+export default function HeaderDropdown({ menuAnchor, setMenuAnchor}) {
     const isOpen = Boolean(menuAnchor);
+    const { currentUser } = useUserContext();
 
     const handleClose = () => {
         setMenuAnchor(null);
@@ -25,13 +28,13 @@ export default function HeaderDropdown({ menuAnchor, setMenuAnchor, signOut, use
             }}
         >
             <MenuItem sx={{marginBottom: '0.5rem'}} className="flex gap-4">
-                <Avatar src={user?.image}/> {user?.name}
+                <Avatar src={currentUser?.image}/> {currentUser?.name}
             </MenuItem>
             <MenuItem sx={{marginBottom: '1rem', display: 'flex', justifyContent: 'center'}}>
-                {user?.email}
+                {currentUser?.email}
             </MenuItem>
             <MenuItem>
-                <Button variant="contained" color="info" fullWidth={true} onClick={signOut}>
+                <Button variant="contained" color="info" fullWidth={true} onClick={() => signOut()}>
                     Sign Out
                 </Button>
             </MenuItem>
