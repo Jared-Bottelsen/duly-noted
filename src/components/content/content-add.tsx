@@ -11,8 +11,8 @@ export interface ContentAddProps {
   setShowChildren?: Function,
   showChildren?: {number: boolean},
   contentAddAnchor?: HTMLElement | null,
-  setContentAddAnchor?: null | Function,
-  hideTripleDot?: null | Function
+  setContentAddAnchor?: Function | null,
+  hideTripleDot?: Function | null
 }
 
 export default function ContentAdd({
@@ -36,6 +36,7 @@ export default function ContentAdd({
   const handleClose = () => {
     if (setContentAddAnchor) setContentAddAnchor(null);
     if (hideTripleDot) hideTripleDot(false);
+
     setTimeout(() => {
         setIsFolder(false);
         setIsPage(false);
@@ -79,6 +80,10 @@ export default function ContentAdd({
           action: ContentActions.CREATE,
           content: ''
         })
+      },
+
+      onSettled: () => {
+        if (hideTripleDot) hideTripleDot(false);
       }
   })
   
@@ -120,6 +125,10 @@ export default function ContentAdd({
           action: ContentActions.CREATE,
           content: ''
         })
+      },
+
+      onSettled: () => {
+        if (hideTripleDot) hideTripleDot(false);
       }
   })
 

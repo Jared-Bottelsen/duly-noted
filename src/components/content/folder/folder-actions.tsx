@@ -15,10 +15,10 @@ interface FolderActionsProps {
 export default function FolderActions({
     folderActionsAnchor,
     setFolderActionsAnchor,
-    contentAddProps,
     parentAnchorEl,
     deleteFunction,
-    hideTripleDot
+    hideTripleDot,
+    contentAddProps,
 } : FolderActionsProps) {
     const [contentAddAnchor, setContentAddAnchor] = useState<null | HTMLElement>(null);
     const open = Boolean(folderActionsAnchor)

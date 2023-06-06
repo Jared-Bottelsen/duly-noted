@@ -16,7 +16,7 @@ export default function Folder({
   toggle,
 }) {
 
-  const [isShowing, setIsShowing] = useState(false);
+  const [isTripleDotShowing, setIsTripleDotShowing] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
@@ -57,8 +57,8 @@ export default function Folder({
   return (
     <>
       <div
-        onMouseEnter={() => setIsShowing(true)}
-        onMouseLeave={() => setIsShowing(false)} 
+        onMouseEnter={() => setIsTripleDotShowing(true)}
+        onMouseLeave={() => setIsTripleDotShowing(false)} 
         className="flex h-8"
       >
         <button
@@ -80,7 +80,7 @@ export default function Folder({
         </button>
         <div className="ml-auto flex text-xl text-light-teal">
             {
-              (isShowing || !desktop) && 
+              (isTripleDotShowing || !desktop) && 
                 <IconButton
                   sx={{ padding: '5px' }} 
                   onClick={handleShowActionsMenu}
@@ -93,7 +93,7 @@ export default function Folder({
               setFolderActionsAnchor={setActionsAnchorEl}
               parentAnchorEl={tripleDotEl}
               deleteFunction={setIsDialogOpen}
-              hideTripleDot={setIsShowing}
+              hideTripleDot={setIsTripleDotShowing}
               contentAddProps={{
                 refetchContent: refetchContent,
                 contentId: folder.id,
