@@ -4,83 +4,83 @@ import { useRouter } from "next/router";
 import { useState } from "react"
 
 export default function Content({ content, refetchContent }) {
-  const [showChildren, setShowChildren] = useState({});
-  const router = useRouter();
+    const [showChildren, setShowChildren] = useState({});
+    const router = useRouter();
 
-  const toggleChildren = (id) => {
-    setShowChildren({ ...showChildren, [id]: !showChildren[id] });
-  };
+    const toggleChildren = (id) => {
+        setShowChildren({ ...showChildren, [id]: !showChildren[id] });
+    };
 
-  return (
-    <>
-      <div className="pl-4">
-        {
-          content.map((folders) => {
-            return (
-              <div key={folders.id}>
+    return (
+        <>
+            <div className="pl-4">
                 {
-                  folders.isFolder &&
-                    <Folder
-                      toggle={toggleChildren}
-                      setShowChildren={setShowChildren}
-                      showChildren={showChildren}
-                      folder={folders}
-                      id={folders.id}
-                      refetchContent={refetchContent}
-                    />
-                }
-                {
-                  (!folders.folders?.length && !folders.pages?.length) &&
-                    <div
-                      className="border-l-2 border-light-teal"
-                      style={{ display: !showChildren[folders.id] ? "none" : "block" }}
-                    >
-                      <p className="ml-4 text-light-teal italic">
-                        No Content in Folder
-                      </p>
+                content.map((folders) => {
+                    return (
+                    <div key={folders.id}>
+                        {
+                            folders.isFolder &&
+                                <Folder
+                                    toggle={toggleChildren}
+                                    setShowChildren={setShowChildren}
+                                    showChildren={showChildren}
+                                    folder={folders}
+                                    id={folders.id}
+                                    refetchContent={refetchContent}
+                                />
+                        }
+                        {
+                            (!folders.folders?.length && !folders.pages?.length) &&
+                                <div
+                                    className="border-l-2 border-light-teal"
+                                    style={{ display: !showChildren[folders.id] ? "none" : "block" }}
+                                >
+                                    <p className="ml-4 text-light-teal italic">
+                                        No Content in Folder
+                                    </p>
+                                </div>
+                        }
+                        {
+                            folders.folders &&
+                                <div
+                                    className="border-l-2 border-light-teal border-spacing-1"
+                                    style={{ display: !showChildren[folders.id] ? "none" : "block" }}
+                                >
+                                    <Content
+                                        content={[...folders?.folders, ...folders?.pages]}
+                                        refetchContent={refetchContent}
+                                    />
+                                </div>
+                        }
                     </div>
+                    )
+                })
                 }
-                {
-                  folders.folders &&
-                    <div
-                      className="border-l-2 border-light-teal border-spacing-1"
-                      style={{ display: !showChildren[folders.id] ? "none" : "block" }}
-                    >
-                      <Content
-                        content={[...folders?.folders, ...folders?.pages]}
-                        refetchContent={refetchContent}
-                      />
-                    </div>
-                }
-              </div>
-            )
-          })
-        }
-      </div>
+            </div>
 
-      <div className="pl-4">
-        {
-          content.map((pages) => {
-            return (
-              <div key={pages.id}>
+            <div className="pl-4">
                 {
-                  !pages.isFolder &&
-                  <Page
-                    link={{
-                      pathname: '/[user]/page/[pid]',
-                      query: { user: router.query.user, pid: pages.id }
-                    }}
-                    name={pages.name}
-                    id={pages.id}
-                    refetchContent={refetchContent}
-                  />
+                content.map((pages) => {
+                    return (
+                        <div key={pages.id}>
+                            {
+                            !pages.isFolder &&
+                            <Page
+                                link={{
+                                pathname: '/[user]/page/[pid]',
+                                query: { user: router.query.user, pid: pages.id }
+                                }}
+                                name={pages.name}
+                                id={pages.id}
+                                refetchContent={refetchContent}
+                            />
 
+                            }
+                        </div>
+                    )
+                })
                 }
-              </div>
-            )
-          })
-        }
-      </div>
-    </>
-  )
+            </div>
+        </>
+    )
 }

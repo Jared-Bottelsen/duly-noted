@@ -33,20 +33,20 @@ export default function Navigation() {
     }
 
     function refetchContent(alertOptions?: AlertOptions) {
-      refetch().then((updatedContent: any) => {
-        const { data } = updatedContent;
-        setCurrentUserContent([...data.folders, ...data.pages]);
-        if (alertOptions) {
-            setAlertOpen(true);
-            setAlertType(ContentAlertType.SUCCESS);
-            setAlertContent(alertOptions.content);
-        }
-        }).catch(() => {
-            if (alertOptions) {
-                setAlertOpen(true);
-                setAlertType(ContentAlertType.ERROR);
-                setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
-            }
+        refetch().then((updatedContent: any) => {
+            const { data } = updatedContent;
+                setCurrentUserContent([...data.folders, ...data.pages]);
+                if (alertOptions) {
+                    setAlertOpen(true);
+                    setAlertType(ContentAlertType.SUCCESS);
+                    setAlertContent(alertOptions.content);
+                }
+            }).catch(() => {
+                if (alertOptions) {
+                    setAlertOpen(true);
+                    setAlertType(ContentAlertType.ERROR);
+                    setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
+                }
         })
     }
 
