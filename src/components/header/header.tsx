@@ -29,7 +29,11 @@ export default function Header() {
                     marginLeft: '0.4rem'
                 }}
             >
-                <Avatar sx={{width: '50px', height: '50px'}} src={currentUser?.image}/>
+                <Avatar
+                    src={currentUser?.image}
+                    imgProps={{referrerPolicy: "no-referrer"}}
+                    sx={{width: '50px', height: '50px'}}
+                />
                 {tablet && currentUser?.name}
             </Button>
             <HeaderDropdown
