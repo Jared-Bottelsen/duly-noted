@@ -15,6 +15,12 @@ interface AlertOptions {
     content: string
 }
 
+interface SnackbarOptions {
+    isOpen: boolean,
+    type: ContentAlertType,
+    content: string
+}
+
 export default function Navigation() {
     const {
         currentUser,
@@ -23,9 +29,11 @@ export default function Navigation() {
         setCurrentUserContent
     } = useUserContext();
 
-    const [alertOpen, setAlertOpen] = useState(false);
-    const [alertContent, setAlertContent] = useState('');
-    const [alertType, setAlertType] = useState<ContentAlertType>();
+    const [alertOptions, setAlertOptions] = useState<SnackbarOptions>({
+        isOpen: false,
+        type: ContentAlertType.SUCCESS,
+        content: ''
+    });
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
@@ -37,15 +45,19 @@ export default function Navigation() {
             const { data } = updatedContent;
                 setCurrentUserContent([...data.folders, ...data.pages]);
                 if (alertOptions) {
-                    setAlertOpen(true);
-                    setAlertType(ContentAlertType.SUCCESS);
-                    setAlertContent(alertOptions.content);
+                    setAlertOptions({
+                        isOpen: true,
+                        type: ContentAlertType.SUCCESS,
+                        content: alertOptions.content
+                    })
                 }
             }).catch(() => {
                 if (alertOptions) {
-                    setAlertOpen(true);
-                    setAlertType(ContentAlertType.ERROR);
-                    setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
+                    setAlertOptions({
+                        isOpen: true,
+                        type: ContentAlertType.ERROR,
+                        content: `Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`
+                    })
                 }
         })
     }
@@ -100,10 +112,10 @@ export default function Navigation() {
             </Resizable>
 
             <ActionSnackbar
-                alertOpen={alertOpen}
-                setAlertOpen={setAlertOpen}
-                content={alertContent}
-                alertType={alertType}
+                alertOpen={alertOptions.isOpen}
+                setAlertOpen={setAlertOptions}
+                content={alertOptions.content}
+                alertType={alertOptions.type}
             />
         </>
     )

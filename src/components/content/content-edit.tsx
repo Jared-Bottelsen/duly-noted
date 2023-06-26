@@ -47,9 +47,11 @@ export default function ContentEdit({
       }
 
     const changeFolderName = (name: string) => {
-        if (isValidationError || !name || name === currentName) {
+        if (!name || name === currentName) {
             toggleEditMode(folderId);
             return
+        } else if (isValidationError) {
+            return;
         }
 
         updateFolderName.mutate({id: folderId, name: name});

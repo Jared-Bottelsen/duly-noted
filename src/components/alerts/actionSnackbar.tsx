@@ -1,8 +1,13 @@
 import { Alert, Snackbar } from "@mui/material";
+import { ContentAlertType } from "~/utils/content.enums";
 
 export default function ActionSnackbar({ alertOpen, alertType, content, setAlertOpen }) {
     const handleClose = () => {
-        setAlertOpen(false);
+        setAlertOpen({
+            isOpen: false,
+            content: '',
+            type: ContentAlertType.SUCCESS
+        });
     }
 
     return (
