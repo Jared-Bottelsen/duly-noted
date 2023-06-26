@@ -1,4 +1,5 @@
 import { Button, Menu, MenuItem, MenuList } from "@mui/material";
+import { BsPencilSquare } from "react-icons/bs";
 import ContentAdd, { ContentAddProps } from "../content-add";
 import { FaPlus, FaTrash } from "react-icons/fa";
 import { useState } from "react";
@@ -9,7 +10,9 @@ interface FolderActionsProps {
     contentAddProps: ContentAddProps,
     parentAnchorEl: null | HTMLElement
     deleteFunction: Function,
-    hideTripleDot: Function
+    hideTripleDot: Function,
+    toggleFolderEdit: Function,
+    folderId: number
 }
 
 export default function FolderActions({
@@ -19,6 +22,8 @@ export default function FolderActions({
     deleteFunction,
     hideTripleDot,
     contentAddProps,
+    toggleFolderEdit,
+    folderId
 } : FolderActionsProps) {
     const [contentAddAnchor, setContentAddAnchor] = useState<null | HTMLElement>(null);
     const open = Boolean(folderActionsAnchor)
@@ -36,6 +41,12 @@ export default function FolderActions({
     const handleDeleteClick = () => {
         handleClose();
         deleteFunction(true);
+    }
+
+    const handleEditClick = () => {
+        hideTripleDot(false);
+        setFolderActionsAnchor(null);
+        toggleFolderEdit(folderId)
     }
 
     return (
@@ -66,6 +77,17 @@ export default function FolderActions({
                             sx={{display: 'flex', gap: '0.6rem'}}
                         >
                             <FaPlus className="font-xl"/> Add Content
+                        </Button>
+                    </MenuItem>
+                    <MenuItem sx={{display: 'flex', alignItems: 'center'}}>
+                        <Button
+                            onClick={handleEditClick}
+                            fullWidth={true}
+                            variant="contained"
+                            color="warning"
+                            sx={{display: 'flex', gap: '0.6rem'}}
+                        >
+                            <BsPencilSquare className="font-xl"/> Edit Folder
                         </Button>
                     </MenuItem>
                     <MenuItem sx={{display: 'flex', alignItems: 'center',}}>

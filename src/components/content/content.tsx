@@ -1,3 +1,4 @@
+import ContentEdit from "./content-edit";
 import Folder from "./folder/folder";
 import Page from "./page"
 import { useRouter } from "next/router";
@@ -5,28 +6,43 @@ import { useState } from "react"
 
 export default function Content({ content, refetchContent }) {
     const [showChildren, setShowChildren] = useState({});
+    const [isFolderEditMode, setIsFolderEditMode] = useState({});
     const router = useRouter();
 
     const toggleChildren = (id) => {
         setShowChildren({ ...showChildren, [id]: !showChildren[id] });
     };
 
+    const toggleFolderEdit = (id: number) => {
+        setIsFolderEditMode({ ...isFolderEditMode, [id]: !isFolderEditMode[id]})
+    }
+
     return (
         <>
-            <div className="pl-4">
+            <div className="pl-4 w-full">
                 {
                 content.map((folders) => {
                     return (
                     <div key={folders.id}>
                         {
-                            folders.isFolder &&
+                            (folders.isFolder && !isFolderEditMode[folders.id]) &&
                                 <Folder
                                     toggle={toggleChildren}
+                                    toggleFolderEdit={toggleFolderEdit}
                                     setShowChildren={setShowChildren}
                                     showChildren={showChildren}
                                     folder={folders}
                                     id={folders.id}
                                     refetchContent={refetchContent}
+                                />
+                        }
+                        {
+                            (folders.isFolder && isFolderEditMode[folders.id]) &&
+                                <ContentEdit
+                                    refetchContent={refetchContent}
+                                    toggleEditMode={toggleFolderEdit}
+                                    currentName={folders.name}
+                                    folderId={folders.id}
                                 />
                         }
                         {
