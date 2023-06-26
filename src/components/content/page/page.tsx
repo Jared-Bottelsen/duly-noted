@@ -1,4 +1,4 @@
-import ConfirmDialog from "../alerts/confirm";
+import ConfirmDialog from "../../alerts/confirm";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
 import Link from "next/link";

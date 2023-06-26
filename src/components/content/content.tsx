@@ -1,6 +1,6 @@
 import ContentEdit from "./content-edit";
 import Folder from "./folder/folder";
-import Page from "./page"
+import Page from "./page/page"
 import { useRouter } from "next/router";
 import { useState } from "react"
 
