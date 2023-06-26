@@ -84,7 +84,7 @@ export default function FolderActions({
                             onClick={handleEditClick}
                             fullWidth={true}
                             variant="contained"
-                            color="warning"
+                            color="info"
                             sx={{display: 'flex', gap: '0.6rem'}}
                         >
                             <BsPencilSquare className="font-xl"/> Edit Folder
