@@ -31,14 +31,13 @@ export default function Navigation() {
                 <aside className="h-screen bg-dark-shade">
 
                     <Header />
-
+                    {
+                        !currentUser && 
+                            <div className='w-full flex justify-center'>
+                                <CircularProgress />
+                            </div>
+                    }
                     <section className='mt-4 navigation-container'>
-                        {
-                            !currentUser && 
-                                <div className='w-full flex justify-center'>
-                                    <CircularProgress />
-                                </div>
-                        }
                         {
                             currentUser && 
                                 <>
