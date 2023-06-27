@@ -4,27 +4,27 @@ import { authOptions } from "../../api/auth/[...nextauth]";
 import { useRouter } from "next/router";
 
 export default function Page() {
-  const router = useRouter();
-  return (
-    <>
-      <h1>Some Test Text for this Route</h1>
-      <h2>{router.query.pid}</h2>
-    </>
-  )
-}
+    const router = useRouter();
+    return (
+            <>
+                <h1>Some Test Text for this Route</h1>
+                <h2>{router.query.pid}</h2>
+            </>
+        )
+    }
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const userSession = await getServerSession(context.req, context.res, authOptions);
+    export async function getServerSideProps(context: GetServerSidePropsContext) {
+        const userSession = await getServerSession(context.req, context.res, authOptions);
 
-  if (!userSession) {
+    if (!userSession) {
+        return {
+            redirect: { destination: "/sign-in"}
+        }
+    } 
+
     return {
-      redirect: { destination: "/sign-in"}
+        props: {
+            userSession: userSession
+        }
     }
-  } 
-
-  return {
-    props: {
-      userSession: userSession
-    }
-  }
 }

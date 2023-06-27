@@ -25,49 +25,49 @@ export default function Content({ content }) {
                 {
                 content.map((folders) => {
                     return (
-                    <div key={folders.id}>
-                        {
-                            (folders.isFolder && !isFolderEditMode[folders.id]) &&
-                                <Folder
-                                    toggle={toggleChildren}
-                                    toggleFolderEdit={toggleFolderEdit}
-                                    setShowChildren={setShowChildren}
-                                    showChildren={showChildren}
-                                    folder={folders}
-                                    id={folders.id}
-                                />
-                        }
-                        {
-                            (folders.isFolder && isFolderEditMode[folders.id]) &&
-                                <ContentEdit
-                                    toggleEditMode={toggleFolderEdit}
-                                    currentName={folders.name}
-                                    folderId={folders.id}
-                                />
-                        }
-                        {
-                            (!folders.folders?.length && !folders.pages?.length) &&
-                                <div
-                                    className="border-l-2 border-light-teal"
-                                    style={{ display: !showChildren[folders.id] ? "none" : "block" }}
-                                >
-                                    <p className="ml-4 text-light-teal italic">
-                                        No Content in Folder
-                                    </p>
-                                </div>
-                        }
-                        {
-                            folders.folders &&
-                                <div
-                                    className="border-l-2 border-light-teal border-spacing-1"
-                                    style={{ display: !showChildren[folders.id] ? "none" : "block" }}
-                                >
-                                    <Content
-                                        content={[...folders?.folders, ...folders?.pages]}
+                        <div key={folders.id}>
+                            {
+                                (folders.isFolder && !isFolderEditMode[folders.id]) &&
+                                    <Folder
+                                        toggle={toggleChildren}
+                                        toggleFolderEdit={toggleFolderEdit}
+                                        setShowChildren={setShowChildren}
+                                        showChildren={showChildren}
+                                        folder={folders}
+                                        id={folders.id}
                                     />
-                                </div>
-                        }
-                    </div>
+                            }
+                            {
+                                (folders.isFolder && isFolderEditMode[folders.id]) &&
+                                    <ContentEdit
+                                        toggleEditMode={toggleFolderEdit}
+                                        currentName={folders.name}
+                                        folderId={folders.id}
+                                    />
+                            }
+                            {
+                                (!folders.folders?.length && !folders.pages?.length) &&
+                                    <div
+                                        className="border-l-2 border-light-teal"
+                                        style={{ display: !showChildren[folders.id] ? "none" : "block" }}
+                                    >
+                                        <p className="ml-4 text-light-teal italic">
+                                            No Content in Folder
+                                        </p>
+                                    </div>
+                            }
+                            {
+                                folders.folders &&
+                                    <div
+                                        className="border-l-2 border-light-teal border-spacing-1"
+                                        style={{ display: !showChildren[folders.id] ? "none" : "block" }}
+                                    >
+                                        <Content
+                                            content={[...folders?.folders, ...folders?.pages]}
+                                        />
+                                    </div>
+                            }
+                        </div>
                     )
                 })
                 }
@@ -75,24 +75,24 @@ export default function Content({ content }) {
 
             <div className="pl-4">
                 {
-                content.map((pages) => {
-                    return (
-                        <div key={pages.id}>
-                            {
-                            !pages.isFolder &&
-                            <Page
-                                link={{
-                                pathname: '/[user]/page/[pid]',
-                                query: { user: router.query.user, pid: pages.id }
-                                }}
-                                name={pages.name}
-                                id={pages.id}
-                            />
+                    content.map((pages) => {
+                        return (
+                            <div key={pages.id}>
+                                {
+                                !pages.isFolder &&
+                                <Page
+                                    link={{
+                                    pathname: '/[user]/page/[pid]',
+                                    query: { user: router.query.user, pid: pages.id }
+                                    }}
+                                    name={pages.name}
+                                    id={pages.id}
+                                />
 
-                            }
-                        </div>
-                    )
-                })
+                                }
+                            </div>
+                        )
+                    })
                 }
             </div>
         </>

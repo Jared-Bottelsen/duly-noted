@@ -105,9 +105,7 @@ export default function MobileNavigation() {
                 {
                     currentUser && 
                         <>
-                            <Content
-                                content={currentUserContent}
-                            />
+                            <Content content={currentUserContent} />
                             <div className="flex justify-center mt-6">
                                 <Button
                                     onClick={handleAddContentClick}

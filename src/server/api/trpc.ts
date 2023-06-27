@@ -4,18 +4,18 @@ import { initTRPC } from "@trpc/server";
 import superjson from "superjson";
 
 export function createContext({
-  req,
-  res,
+    req,
+    res,
 }: {
-  req: NextApiRequest;
-  res: NextApiResponse;
-}) {
-  return { req, res };
+    req: NextApiRequest;
+    res: NextApiResponse;
+    }) {
+        return { req, res };
 }
 
 export type Context = inferAsyncReturnType<typeof createContext>;
 
 export const t = initTRPC.context<Context>().create({
-  transformer: superjson,
+    transformer: superjson,
 });
 

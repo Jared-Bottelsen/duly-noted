@@ -4,9 +4,9 @@ import { userRouter } from "./user";
 import { pageRouter } from "./page";
 
 export const appRouter = t.router({
-  folder: folderRouter,
-  page: pageRouter,
-  user: userRouter
+    folder: folderRouter,
+    page: pageRouter,
+    user: userRouter
 });
 
  export type AppRouter = typeof appRouter;

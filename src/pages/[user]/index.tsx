@@ -3,29 +3,29 @@ import { getServerSession } from 'next-auth';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 
 export default function Users({ userSession }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-  if (userSession) {
-    return (
-      <>
-        <div className='bg-cream h-screen'>
-        </div>
-      </>
-    )
-  }
+    if (userSession) {
+        return (
+            <>
+                <div className='bg-cream h-screen'>
+                </div>
+            </>
+        )
+    }
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const userSession = await getServerSession(context.req, context.res, authOptions);
+    const userSession = await getServerSession(context.req, context.res, authOptions);
 
-  if (!userSession) {
+    if (!userSession) {
+            return {
+            redirect: { destination: "/sign-in"}
+        }
+    } 
+
     return {
-      redirect: { destination: "/sign-in"}
+            props: {
+            userSession: userSession
+        }
     }
-  } 
-
-  return {
-    props: {
-      userSession: userSession
-    }
-  }
 }
   

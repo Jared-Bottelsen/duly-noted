@@ -13,39 +13,39 @@ interface ProviderInfo {
 }
 
 function Signin({ providers }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-  return (
-    <>
-      <main className='flex h-screen justify-center items-center bg-cream'>
-        <section className='flex justify-center items-center px-12 py-48 md:p-56 glass-bg-border'>
-          {Object.values(providers as any).map((provider: ProviderInfo) => {
-            return (
-              <button key={provider.name} onClick={() => signIn(provider.id)}>
-                <Image src="/google-button.png" height="250" width="250" alt="signin with Google"></Image>
-              </button>
-            );
-          })}
-        </section>
-      </main>
-    </>
-  );
+    return (
+        <>
+            <main className='flex h-screen justify-center items-center bg-cream'>
+                <section className='flex justify-center items-center px-12 py-48 md:p-56 glass-bg-border'>
+                    {Object.values(providers as any).map((provider: ProviderInfo) => {
+                        return (
+                            <button key={provider.name} onClick={() => signIn(provider.id)}>
+                                <Image src="/google-button.png" height="250" width="250" alt="signin with Google"></Image>
+                            </button>
+                        );
+                    })}
+                </section>
+            </main>
+        </>
+    );
 }
 
 export default Signin;
 
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const { req, res } = context;
-  const session = await getServerSession(req, res, authOptions);
+    const { req, res } = context;
+    const session = await getServerSession(req, res, authOptions);
 
-  if (session) {
+    if (session) {
+        return {
+            redirect: { destination: `/${session.user?.name?.replace(/ /g, '_')}`}
+        };
+    }
+
     return {
-      redirect: { destination: `/${session.user?.name?.replace(/ /g, '_')}`}
+        props: {
+            providers: await getProviders(),
+        },
     };
-  }
-
-  return {
-    props: {
-      providers: await getProviders(),
-    },
-  };
 }
