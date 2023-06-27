@@ -32,7 +32,7 @@ export default function MobileNavigation() {
     const [alertType, setAlertType] = useState<ContentAlertType>();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
-    const { currentUser, currentUserContent, refetch, setCurrentUserContent } = useUserContext();
+    const { currentUser, currentUserContent } = useUserContext();
 
     const theme = useTheme();
     const tablet = useMediaQuery(theme.breakpoints.up('md'));  
@@ -49,24 +49,6 @@ export default function MobileNavigation() {
     const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
     }
-
-    function refetchContent(alertOptions?: AlertOptions) {
-        refetch().then((updatedContent: any) => {
-          const { data } = updatedContent;
-          setCurrentUserContent([...data.folders, ...data.pages]);
-          if (alertOptions) {
-              setAlertOpen(true);
-              setAlertType(ContentAlertType.SUCCESS);
-              setAlertContent(alertOptions.content);
-          }
-          }).catch(() => {
-              if (alertOptions) {
-                  setAlertOpen(true);
-                  setAlertType(ContentAlertType.ERROR);
-                  setAlertContent(`Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`);
-              }
-          })
-      }
 
     return (
         <>
@@ -123,7 +105,6 @@ export default function MobileNavigation() {
                         <>
                             <Content
                                 content={currentUserContent}
-                                refetchContent={refetchContent}
                             />
                             <div className="flex justify-center mt-6">
                                 <Button
@@ -137,7 +118,6 @@ export default function MobileNavigation() {
                                 </Button>
                             </div>
                             <ContentAdd
-                                refetchContent={refetchContent}
                                 contentId={''}
                                 contentAddAnchor={anchorEl}
                                 setContentAddAnchor={setAnchorEl}

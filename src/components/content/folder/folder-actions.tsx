@@ -105,7 +105,6 @@ export default function FolderActions({
             </Menu>
 
             <ContentAdd
-                refetchContent={contentAddProps.refetchContent}
                 contentId={contentAddProps.contentId}
                 setShowChildren={contentAddProps.setShowChildren}
                 showChildren={contentAddProps.showChildren}

@@ -22,12 +22,7 @@ interface SnackbarOptions {
 }
 
 export default function Navigation() {
-    const {
-        currentUser,
-        currentUserContent,
-        refetch,
-        setCurrentUserContent
-    } = useUserContext();
+    const { currentUser, currentUserContent } = useUserContext();
 
     const [alertOptions, setAlertOptions] = useState<SnackbarOptions>({
         isOpen: false,
@@ -38,28 +33,6 @@ export default function Navigation() {
 
     const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
-    }
-
-    function refetchContent(alertOptions?: AlertOptions) {
-        refetch().then((updatedContent: any) => {
-            const { data } = updatedContent;
-                setCurrentUserContent([...data.folders, ...data.pages]);
-                if (alertOptions) {
-                    setAlertOptions({
-                        isOpen: true,
-                        type: ContentAlertType.SUCCESS,
-                        content: alertOptions.content
-                    })
-                }
-            }).catch(() => {
-                if (alertOptions) {
-                    setAlertOptions({
-                        isOpen: true,
-                        type: ContentAlertType.ERROR,
-                        content: `Failed to ${alertOptions.action} ${alertOptions.contentType}, please try again`
-                    })
-                }
-        })
     }
 
     return (
@@ -84,7 +57,6 @@ export default function Navigation() {
                                 <>
                                     <Content
                                         content={currentUserContent}
-                                        refetchContent={refetchContent}
                                     />
                                     <section>
                                         <div className='flex justify-center mt-6'>
@@ -99,7 +71,6 @@ export default function Navigation() {
                                             </Button>
                                         </div>
                                         <ContentAdd
-                                            refetchContent={refetchContent}
                                             contentId={''}
                                             contentAddAnchor={anchorEl}
                                             setContentAddAnchor={setAnchorEl}

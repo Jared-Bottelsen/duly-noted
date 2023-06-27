@@ -5,17 +5,19 @@ import Link from "next/link";
 import { trpc } from "~/utils/trpc";
 import { IconButton, useMediaQuery, useTheme } from "@mui/material";
 import { useState } from "react";
+import { useUserContext } from "~/hooks/userContext";
 
 interface PageLinkProps {
     id: string,
     link: { pathname: string, query: { user: any, pid: string } },
     name: string,
-    refetchContent: Function
 }
 
-export default function PageLink({id, link, name, refetchContent}: PageLinkProps) {
+export default function PageLink({id, link, name}: PageLinkProps) {
     const [buttonsVisible, setButtonsVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    const { refetchContent } = useUserContext()
 
     const theme = useTheme();
     const desktop = useMediaQuery(theme.breakpoints.up('lg'));  

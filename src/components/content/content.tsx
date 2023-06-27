@@ -1,12 +1,14 @@
+import { useUserContext } from "~/hooks/userContext";
 import ContentEdit from "./content-edit";
 import Folder from "./folder/folder";
 import Page from "./page/page"
 import { useRouter } from "next/router";
 import { useState } from "react"
 
-export default function Content({ content, refetchContent }) {
+export default function Content({ content }) {
     const [showChildren, setShowChildren] = useState({});
     const [isFolderEditMode, setIsFolderEditMode] = useState({});
+    const { refetchContent } = useUserContext()
     const router = useRouter();
 
     const toggleChildren = (id) => {
@@ -33,13 +35,11 @@ export default function Content({ content, refetchContent }) {
                                     showChildren={showChildren}
                                     folder={folders}
                                     id={folders.id}
-                                    refetchContent={refetchContent}
                                 />
                         }
                         {
                             (folders.isFolder && isFolderEditMode[folders.id]) &&
                                 <ContentEdit
-                                    refetchContent={refetchContent}
                                     toggleEditMode={toggleFolderEdit}
                                     currentName={folders.name}
                                     folderId={folders.id}
@@ -64,7 +64,6 @@ export default function Content({ content, refetchContent }) {
                                 >
                                     <Content
                                         content={[...folders?.folders, ...folders?.pages]}
-                                        refetchContent={refetchContent}
                                     />
                                 </div>
                         }
@@ -88,7 +87,6 @@ export default function Content({ content, refetchContent }) {
                                 }}
                                 name={pages.name}
                                 id={pages.id}
-                                refetchContent={refetchContent}
                             />
 
                             }

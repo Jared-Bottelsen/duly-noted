@@ -5,15 +5,16 @@ import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { RxCross1 } from 'react-icons/rx';
 import { trpc } from "~/utils/trpc";
 import { FaFolderOpen } from 'react-icons/fa';
+import { useUserContext } from '~/hooks/userContext';
 
 export default function ContentEdit({
     folderId,
     currentName,
     toggleEditMode,
-    refetchContent
 }) {
     const [isValidationError, setIsValidationError] = useState(false);
     const [folderName, setFolderName] = useState(currentName);
+    const { refetchContent } = useUserContext();
 
     const updateFolderName = trpc.folder.renameFolder.useMutation({
         onSuccess: () => {

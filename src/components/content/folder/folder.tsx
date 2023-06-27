@@ -6,11 +6,11 @@ import FolderActions from './folder-actions';
 import { IconButton, useMediaQuery, useTheme } from "@mui/material";
 import { MouseEvent, useState } from "react";
 import { trpc } from "~/utils/trpc";
+import { useUserContext } from '~/hooks/userContext';
 
 export default function Folder({
     folder,
     id,
-    refetchContent,
     setShowChildren,
     showChildren,
     toggle,
@@ -22,6 +22,8 @@ export default function Folder({
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
     const [tripleDotEl, setTripleDotEl] = useState<null | HTMLElement>(null);
+
+    const { refetchContent } = useUserContext();
 
     const theme = useTheme();
     const desktop = useMediaQuery(theme.breakpoints.up('lg'));
@@ -98,7 +100,6 @@ export default function Folder({
                         toggleFolderEdit={toggleFolderEdit}
                         folderId={folder.id}
                         contentAddProps={{
-                            refetchContent: refetchContent,
                             contentId: folder.id,
                             setShowChildren: setShowChildren,
                             showChildren: showChildren,

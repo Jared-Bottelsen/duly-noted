@@ -7,7 +7,6 @@ import { useUserContext } from "~/hooks/userContext";
 
 export interface ContentAddProps {
     contentId: string,
-    refetchContent: Function,
     setShowChildren?: Function,
     showChildren?: {number: boolean},
     contentAddAnchor?: HTMLElement | null,
@@ -17,7 +16,6 @@ export interface ContentAddProps {
 
 export default function ContentAdd({
     contentId,
-    refetchContent,
     setShowChildren,
     showChildren,
     contentAddAnchor,
