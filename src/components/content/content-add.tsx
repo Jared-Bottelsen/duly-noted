@@ -3,6 +3,7 @@ import { ChangeEvent, useState } from "react";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { useUserContext } from "~/hooks/userContext";
 import useFolderApi from "~/hooks/folderApi";
+import usePageApi from "~/hooks/pageApi";
 
 export interface ContentAddProps {
     contentId: string,
@@ -36,6 +37,14 @@ export default function ContentAdd({
         showChildren,
         setShowChildren
     });
+
+    const { createPage, createChildPage } = usePageApi({
+        contentId,
+        hideTripleDot,
+        showChildren,
+        setShowChildren
+    });
+
     const handleClose = () => {
         if (setContentAddAnchor) setContentAddAnchor(null);
         if (hideTripleDot) hideTripleDot(false);
@@ -46,86 +55,40 @@ export default function ContentAdd({
         }, 500)
     }
 
-    
-    const createPage = trpc.page.create.useMutation({
-        onSuccess: () => {
-            refetchContent({
-            contentType: ContentTypes.PAGE,
-            action: ContentActions.CREATE,
-            content: 'Page Successfully Created'
-            })
-        },
-        
-        onError: () => {
-            refetchContent({
-            contentType: ContentTypes.PAGE,
-            action: ContentActions.CREATE,
-            content: ''
-            })
-        }
-    })
-
-    const createChildPage = trpc.page.createChildPage.useMutation({
-        onSuccess: () => {
-
-            refetchContent({
-            contentType: ContentTypes.PAGE,
-            action: ContentActions.CREATE,
-            content: 'Child Page Successfully Created'
-            })
-
-            if (setShowChildren) {
-            setShowChildren({...showChildren, [contentId]: true})
-            }
-        },
-        
-        onError: () => {
-            refetchContent({
-            contentType: ContentTypes.PAGE,
-            action: ContentActions.CREATE,
-            content: ''
-            })
-        },
-
-        onSettled: () => {
-            if (hideTripleDot) hideTripleDot(false);
-        }
-    })
-
     function addContent(contentName: string) {
 
         if (isValidationError || !contentName) return;
 
         if (isFolder) {
-        if (contentId) {
-            createChildFolder.mutate({
-                name: contentName,
-                isFolder: true,
-                id: contentId
-            })
+            if (contentId) {
+                createChildFolder.mutate({
+                    name: contentName,
+                    isFolder: true,
+                    id: contentId
+                })
 
-        } else {
-            createFolder.mutate({
-                name: contentName,
-                isFolder: true,
-                userId: currentUser.id
-            })
-        }
-        } else if (isPage) {
-        if (contentId) {
-            createChildPage.mutate({
-                name: contentName,
-                isFolder: false,
-                folderId: contentId,
-            })
+            } else {
+                createFolder.mutate({
+                    name: contentName,
+                    isFolder: true,
+                    userId: currentUser.id
+                })
+            }
+            } else if (isPage) {
+            if (contentId) {
+                createChildPage.mutate({
+                    name: contentName,
+                    isFolder: false,
+                    folderId: contentId,
+                })
 
-        } else {
-            createPage.mutate({
-                name: contentName,
-                isFolder: false,
-                userId: currentUser.id
-            })
-        }
+            } else {
+                createPage.mutate({
+                    name: contentName,
+                    isFolder: false,
+                    userId: currentUser.id
+                })
+            }
         }
         setTimeout(() => {
             setIsFolder(false);
