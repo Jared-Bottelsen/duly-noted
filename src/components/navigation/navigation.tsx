@@ -7,28 +7,15 @@ import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import { MouseEvent, useState} from 'react'
 import { Resizable } from 're-resizable';
+import { useAtom } from 'jotai';
 import { useUserContext } from '~/hooks/userContext';
-
-interface AlertOptions {
-    contentType: ContentTypes,
-    action: ContentActions,
-    content: string
-}
-
-interface SnackbarOptions {
-    isOpen: boolean,
-    type: ContentAlertType,
-    content: string
-}
+import { snackbarOptions } from '~/hooks/snackbarState';
 
 export default function Navigation() {
     const { currentUser, currentUserContent } = useUserContext();
 
-    const [alertOptions, setAlertOptions] = useState<SnackbarOptions>({
-        isOpen: false,
-        type: ContentAlertType.SUCCESS,
-        content: ''
-    });
+    const [alertOptions, setAlertOptions]  = useAtom(snackbarOptions);
+
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleAddContentClick = (event: MouseEvent<HTMLElement>) => {

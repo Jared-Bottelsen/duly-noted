@@ -16,8 +16,10 @@ import { FaPlus } from "react-icons/fa";
 import { GiHamburgerMenu } from 'react-icons/gi';
 import Header from "../header/header";
 import { MdOutlineArrowBackIos } from 'react-icons/md';
+import { useAtom } from 'jotai';
 import { useState, MouseEvent } from "react";
 import { useUserContext } from "~/hooks/userContext";
+import { snackbarOptions } from "~/hooks/snackbarState";
 
 interface AlertOptions {
     contentType: ContentTypes,
@@ -28,11 +30,11 @@ interface AlertOptions {
 export default function MobileNavigation() {
     const [isOpen, setIsOpen] = useState(false);
     const [alertOpen, setAlertOpen] = useState(false);
-    const [alertContent, setAlertContent] = useState('');
-    const [alertType, setAlertType] = useState<ContentAlertType>();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const { currentUser, currentUserContent } = useUserContext();
+
+    const [alertOptions, setAlertOptions] = useAtom(snackbarOptions);
 
     const theme = useTheme();
     const tablet = useMediaQuery(theme.breakpoints.up('md'));  
@@ -127,10 +129,10 @@ export default function MobileNavigation() {
 
             </Drawer>
             <ActionSnackbar
-                alertOpen={alertOpen}
-                setAlertOpen={setAlertOpen}
-                content={alertContent}
-                alertType={alertType}
+                alertOpen={alertOptions.isOpen}
+                setAlertOpen={setAlertOptions}
+                content={alertOptions.content}
+                alertType={alertOptions.type}
             />
         </>
     )

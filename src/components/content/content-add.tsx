@@ -1,8 +1,6 @@
 import { Button, Input, InputLabel, Menu, MenuItem, MenuList, Paper } from "@mui/material";
 import { ChangeEvent, useState } from "react";
-import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
-import { trpc } from "~/utils/trpc";
 import { useUserContext } from "~/hooks/userContext";
 
 export interface ContentAddProps {
