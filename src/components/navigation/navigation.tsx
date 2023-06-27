@@ -32,7 +32,7 @@ export default function Navigation() {
 
                     <Header />
 
-                    <section className='mt-4'>
+                    <section className='mt-4 navigation-container'>
                         {
                             !currentUser && 
                                 <div className='w-full flex justify-center'>
@@ -42,29 +42,29 @@ export default function Navigation() {
                         {
                             currentUser && 
                                 <>
-                                    <Content
-                                        content={currentUserContent}
-                                    />
-                                    <section>
-                                        <div className='flex justify-center mt-6'>
-                                            <Button
-                                                onClick={handleAddContentClick}
-                                                sx={{width: '250px'}}
-                                                startIcon={<FaPlus />}
-                                                variant='contained'
-                                                color='info'
-                                            >
-                                                Add Content
-                                            </Button>
-                                        </div>
-                                        <ContentAdd
-                                            contentId={''}
-                                            contentAddAnchor={anchorEl}
-                                            setContentAddAnchor={setAnchorEl}
-                                        />
-                                    </section>
+                                    <div className='overflow-auto'>
+                                        <Content content={currentUserContent} />
+                                    </div>
                                 </>
                         }
+                    </section>
+                    <section>
+                        <div className='flex justify-center mt-6'>
+                            <Button
+                                onClick={handleAddContentClick}
+                                sx={{width: '250px'}}
+                                startIcon={<FaPlus />}
+                                variant='contained'
+                                color='info'
+                            >
+                                Add Content
+                            </Button>
+                        </div>
+                        <ContentAdd
+                            contentId={''}
+                            contentAddAnchor={anchorEl}
+                            setContentAddAnchor={setAnchorEl}
+                        />
                     </section>
                 </aside>
             </Resizable>

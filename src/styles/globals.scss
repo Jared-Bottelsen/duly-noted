@@ -17,3 +17,8 @@
 .glass-bg {
     @extend %glass;
 }
+
+.navigation-container {
+    max-height: 80%;
+    overflow: auto;
+}

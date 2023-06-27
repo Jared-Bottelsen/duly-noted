@@ -21,7 +21,7 @@ export default function Content({ content }) {
 
     return (
         <>
-            <div className="pl-4 w-full">
+            <div className="pl-4 w-full h-4/5">
                 {
                 content.map((folders) => {
                     return (
