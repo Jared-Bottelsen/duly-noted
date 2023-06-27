@@ -2,6 +2,7 @@ import { Button, Input, InputLabel, Menu, MenuItem, MenuList, Paper } from "@mui
 import { ChangeEvent, useState } from "react";
 import { FaFileAlt, FaFolderOpen } from "react-icons/fa";
 import { useUserContext } from "~/hooks/userContext";
+import useFolderApi from "~/hooks/folderApi";
 
 export interface ContentAddProps {
     contentId: string,
@@ -29,6 +30,12 @@ export default function ContentAdd({
 
     const { currentUser } = useUserContext();
 
+    const { createFolder, createChildFolder } = useFolderApi({
+        contentId,
+        hideTripleDot,
+        showChildren,
+        setShowChildren
+    });
     const handleClose = () => {
         if (setContentAddAnchor) setContentAddAnchor(null);
         if (hideTripleDot) hideTripleDot(false);
@@ -39,49 +46,6 @@ export default function ContentAdd({
         }, 500)
     }
 
-    const createFolder = trpc.folder.create.useMutation({
-        onSuccess: () => {
-            refetchContent({
-                contentType: ContentTypes.FOLDER,
-                action: ContentActions.CREATE,
-                content: 'Folder Successfully Created!'
-            }) 
-      },
-      
-        onError: () => {
-            refetchContent({
-            contentType: ContentTypes.FOLDER,
-            action: ContentActions.CREATE,
-            content: ''
-            })
-        }
-    });
-
-    const createChildFolder = trpc.folder.createChildFolder.useMutation({
-        onSuccess: () => {   
-            if (setShowChildren) {
-            setShowChildren({...showChildren, [contentId]: true})
-            }
-
-            refetchContent({
-            contentType: ContentTypes.FOLDER,
-            action: ContentActions.CREATE,
-            content: 'Child Folder Successfully Created!'
-            })
-        },
-        
-        onError: () => {
-            refetchContent({
-            contentType: ContentTypes.FOLDER,
-            action: ContentActions.CREATE,
-            content: ''
-            })
-        },
-
-        onSettled: () => {
-            if (hideTripleDot) hideTripleDot(false);
-        }
-    })
     
     const createPage = trpc.page.create.useMutation({
         onSuccess: () => {
@@ -166,8 +130,11 @@ export default function ContentAdd({
         setTimeout(() => {
             setIsFolder(false);
             setIsPage(false);
-        }, 500)
-        if (setContentAddAnchor) setContentAddAnchor(null);
+        }, 500);
+
+        if (setContentAddAnchor) {
+            setContentAddAnchor(null);
+        }
     }
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
