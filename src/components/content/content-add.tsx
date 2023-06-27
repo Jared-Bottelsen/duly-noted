@@ -75,21 +75,20 @@ export default function ContentAdd({
                 })
             }
             } else if (isPage) {
-            if (contentId) {
-                createChildPage.mutate({
-                    name: contentName,
-                    isFolder: false,
-                    folderId: contentId,
-                })
-
-            } else {
-                createPage.mutate({
-                    name: contentName,
-                    isFolder: false,
-                    userId: currentUser.id
-                })
+                if (contentId) {
+                    createChildPage.mutate({
+                        name: contentName,
+                        isFolder: false,
+                        folderId: contentId,
+                    })
+                } else {
+                    createPage.mutate({
+                        name: contentName,
+                        isFolder: false,
+                        userId: currentUser.id
+                    })
+                }
             }
-        }
         setTimeout(() => {
             setIsFolder(false);
             setIsPage(false);
