@@ -9,7 +9,7 @@ import {
     useMediaQuery,
     useTheme 
 } from "@mui/material";
-import { ContentActions, ContentAlertType, ContentTypes } from "~/utils/content.enums";
+import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import ContentAdd from "../content/content-add";
 import Content from "../content/content";
 import { FaPlus } from "react-icons/fa";
@@ -29,7 +29,6 @@ interface AlertOptions {
 
 export default function MobileNavigation() {
     const [isOpen, setIsOpen] = useState(false);
-    const [alertOpen, setAlertOpen] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const { currentUser, currentUserContent } = useUserContext();
