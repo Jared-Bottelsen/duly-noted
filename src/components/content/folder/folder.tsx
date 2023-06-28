@@ -19,7 +19,6 @@ export default function Folder({
 
     const [isTripleDotShowing, setIsTripleDotShowing] = useState<boolean>(false);
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
-    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
     const [tripleDotEl, setTripleDotEl] = useState<null | HTMLElement>(null);
 
@@ -103,8 +102,6 @@ export default function Folder({
                             contentId: folder.id,
                             setShowChildren: setShowChildren,
                             showChildren: showChildren,
-                            contentAddAnchor: anchorEl,
-                            setContentAddAnchor: setAnchorEl
                         }}
                     />
                 </div>
