@@ -21,12 +21,6 @@ import { useState, MouseEvent } from "react";
 import { useUserContext } from "~/hooks/userContext";
 import { snackbarOptions } from "~/hooks/snackbarState";
 
-interface AlertOptions {
-    contentType: ContentTypes,
-    action: ContentActions,
-    content: string
-}
-
 export default function MobileNavigation() {
     const [isOpen, setIsOpen] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);

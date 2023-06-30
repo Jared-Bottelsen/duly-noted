@@ -32,13 +32,13 @@ export default function Navigation() {
                     <Header />
                     {
                         !currentUser && 
-                            <div className='w-full h-full flex flex-col items-center mt-12'>
-                                <CircularProgress sx={{color: 'rgba(255, 255, 255, 0.4)'}}/>
+                            <div className='w-full h-full flex flex-col items-center mt-24'>
+                                <CircularProgress sx={{color: 'rgba(255, 255, 255, 0.2)'}}/>
                                 <div className='mt-auto mb-4'>
                                     <Skeleton
                                         height={60}
                                         width={250}
-                                        style={{backgroundColor: 'rgba(255, 255, 255, 0.2)'}}
+                                        style={{backgroundColor: 'rgba(255, 255, 255, 0.1)'}}
                                     ></Skeleton>
                                 </div>
                             </div>
