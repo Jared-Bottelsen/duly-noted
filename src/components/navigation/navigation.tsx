@@ -1,5 +1,5 @@
 import ActionSnackbar from '../alerts/actionSnackbar';
-import { Button, CircularProgress } from '@mui/material';
+import { Button, CircularProgress, Skeleton } from '@mui/material';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
 import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
@@ -28,43 +28,48 @@ export default function Navigation() {
                 minWidth={300}
                 maxWidth={500}
             >
-                <aside className="h-screen bg-dark-shade">
-
+                <aside className="h-full bg-dark-shade flex flex-col">
                     <Header />
                     {
                         !currentUser && 
-                            <div className='w-full flex justify-center'>
-                                <CircularProgress />
+                            <div className='w-full h-full flex flex-col items-center mt-12'>
+                                <CircularProgress sx={{color: 'rgba(255, 255, 255, 0.4)'}}/>
+                                <div className='mt-auto mb-4'>
+                                    <Skeleton
+                                        height={60}
+                                        width={250}
+                                        style={{backgroundColor: 'rgba(255, 255, 255, 0.2)'}}
+                                    ></Skeleton>
+                                </div>
                             </div>
                     }
-                    <section className='mt-4 navigation-container'>
-                        {
-                            currentUser && 
-                                <>
+                    {
+                        currentUser && 
+                            <>
+                                <section className='mt-4 navigation-container'>
                                     <div className='overflow-auto'>
                                         <Content content={currentUserContent} />
                                     </div>
-                                </>
-                        }
-                    </section>
-                    <section>
-                        <div className='flex justify-center mt-6'>
-                            <Button
-                                onClick={handleAddContentClick}
-                                sx={{width: '250px'}}
-                                startIcon={<FaPlus />}
-                                variant='contained'
-                                color='info'
-                            >
-                                Add Content
-                            </Button>
-                        </div>
-                        <ContentAdd
-                            contentId={''}
-                            contentAddAnchor={anchorEl}
-                            setContentAddAnchor={setAnchorEl}
-                        />
-                    </section>
+                                </section>
+
+                                <div className='flex justify-center mt-auto mb-5'>
+                                    <Button
+                                        onClick={handleAddContentClick}
+                                        sx={{width: '250px', height: '40px'}}
+                                        startIcon={<FaPlus />}
+                                        variant='contained'
+                                        color='info'
+                                    >
+                                        Add Content
+                                    </Button>
+                                </div>
+                                <ContentAdd
+                                    contentId={''}
+                                    contentAddAnchor={anchorEl}
+                                    setContentAddAnchor={setAnchorEl}
+                                />
+                            </>
+                    }
                 </aside>
             </Resizable>
 
