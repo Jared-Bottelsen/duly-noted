@@ -28,7 +28,7 @@ export default function Navigation() {
                 minWidth={300}
                 maxWidth={500}
             >
-                <aside className="h-full bg-dark-shade flex flex-col">
+                <aside className="h-screen bg-dark-shade flex flex-col">
                     <Header />
                     {
                         !currentUser && 
