@@ -2,7 +2,6 @@ import ActionSnackbar from '../alerts/actionSnackbar';
 import { Button, CircularProgress, Skeleton } from '@mui/material';
 import Content from '../content/content';
 import ContentAdd from '../content/content-add';
-import { ContentTypes, ContentActions, ContentAlertType } from '~/utils/content.enums';
 import { FaPlus } from 'react-icons/fa';
 import Header from "../header/header";
 import { MouseEvent, useState} from 'react'
@@ -24,10 +23,7 @@ export default function Navigation() {
 
     return (
         <>
-            <Resizable
-                minWidth={300}
-                maxWidth={500}
-            >
+            <Resizable minWidth={300} maxWidth={500}>
                 <aside className="h-screen bg-dark-shade flex flex-col">
                     <Header />
                     {
@@ -47,9 +43,7 @@ export default function Navigation() {
                         currentUser && 
                             <>
                                 <section className='mt-4 navigation-container'>
-                                    <div className='overflow-auto'>
-                                        <Content content={currentUserContent} />
-                                    </div>
+                                    <Content content={currentUserContent} />
                                 </section>
 
                                 <div className='flex justify-center mt-auto mb-5'>

@@ -19,6 +19,24 @@
 }
 
 .navigation-container {
-    max-height: 75%;
-    overflow: auto;
+    max-height: 80%;
+    overflow-y: hidden;
+    overflow-x: auto;
+
+    &:hover {
+        overflow-y: scroll;
+    }
+
+    &::-webkit-scrollbar {
+        background-color: #2a2930;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #718fad;
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
 }
