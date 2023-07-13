@@ -1,3 +1,5 @@
+@use './variables';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -28,11 +30,11 @@
     }
 
     &::-webkit-scrollbar {
-        background-color: #2a2930;
+        background-color: variables.$dark-shade;
     }
 
     &::-webkit-scrollbar-thumb {
-        background-color: #718fad;
+        background-color: variables.$main;
         border-radius: 10px;
     }
 

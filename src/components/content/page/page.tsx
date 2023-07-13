@@ -59,8 +59,8 @@ export default function PageLink({id, link, name}: PageLinkProps) {
                             text-light-teal
                             text-xl'
                     >
-                    <FaFileAlt />
-                    <p>{name}</p>  
+                        <FaFileAlt />
+                        <p>{name}</p>  
                     </div>
                 </Link>
                 {

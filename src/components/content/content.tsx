@@ -48,7 +48,7 @@ export default function Content({ content }) {
                             {
                                 (!folders.folders?.length && !folders.pages?.length) &&
                                     <div
-                                        className="border-l-2 border-light-teal"
+                                        className="border-l-2 border-light-teal ml-1"
                                         style={{ display: !showChildren[folders.id] ? "none" : "block" }}
                                     >
                                         <p className="ml-4 text-light-teal italic">
@@ -59,7 +59,7 @@ export default function Content({ content }) {
                             {
                                 folders.folders &&
                                     <div
-                                        className="border-l-2 border-light-teal border-spacing-1"
+                                        className="border-l-2 border-light-teal border-spacing-1 ml-1"
                                         style={{ display: !showChildren[folders.id] ? "none" : "block" }}
                                     >
                                         <Content
