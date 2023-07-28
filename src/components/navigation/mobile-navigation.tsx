@@ -101,7 +101,7 @@ export default function MobileNavigation() {
                             <div className="navigation-container">
                                 <Content content={currentUserContent} />
                             </div>
-                            <div className="flex justify-center mt-6">
+                            <div className="flex justify-center mt-auto mb-5">
                                 <Button
                                     onClick={handleAddContentClick}
                                     sx={{width: '250px'}}

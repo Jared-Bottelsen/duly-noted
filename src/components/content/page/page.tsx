@@ -1,9 +1,10 @@
 import ConfirmDialog from "../../alerts/confirm";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
-import Link from "next/link";
-import { trpc } from "~/utils/trpc";
 import { IconButton, useMediaQuery, useTheme } from "@mui/material";
+import Link from "next/link";
+import Router from "next/router";
+import { trpc } from "~/utils/trpc";
 import { useState } from "react";
 import { useUserContext } from "~/hooks/userContext";
 
@@ -29,6 +30,10 @@ export default function PageLink({id, link, name}: PageLinkProps) {
                 action: ContentActions.DELETE,
                 content: 'Page Deleted Successfully!'
             })
+
+            if (Router.asPath.includes(id)) {
+                Router.push('/');
+            }
         },
 
         onError: () => {
@@ -43,6 +48,7 @@ export default function PageLink({id, link, name}: PageLinkProps) {
     function deletePage() {
         deleteMutation.mutate(id);
     }
+
     return (
         <>
             <div
