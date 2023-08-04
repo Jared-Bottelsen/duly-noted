@@ -30,7 +30,7 @@ export default function Header() {
                                 display: 'flex',
                                 gap: '1rem',
                                 justifyContent: 'start',
-                                marginLeft: '0.4rem'
+                                margin: '0.4rem 0 0.4rem 0.4rem',
                             }}
                         >
                             <Avatar
