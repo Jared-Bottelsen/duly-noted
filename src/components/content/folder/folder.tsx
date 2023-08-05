@@ -4,7 +4,7 @@ import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFolderOpen } from "react-icons/fa";
 import FolderActions from './folder-actions';
 import { IconButton, useMediaQuery, useTheme } from "@mui/material";
-import { MouseEvent, useState } from "react";
+import { createRef, useState } from "react";
 import { trpc } from "~/utils/trpc";
 import { useUserContext } from '~/hooks/userContext';
 
@@ -22,14 +22,16 @@ export default function Folder({
     const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
     const [tripleDotEl, setTripleDotEl] = useState<null | HTMLElement>(null);
 
+    const tripleDotAnchor = createRef<HTMLDivElement>();
+
     const { refetchContent } = useUserContext();
 
     const theme = useTheme();
     const desktop = useMediaQuery(theme.breakpoints.up('lg'));
 
-    const handleShowActionsMenu = (event: MouseEvent<HTMLElement>) => {
-        setActionsAnchorEl(event.currentTarget);
-        setTripleDotEl(event.currentTarget);
+    const handleShowActionsMenu = () => {
+        setActionsAnchorEl(tripleDotAnchor.current as HTMLDivElement);
+        setTripleDotEl(tripleDotAnchor.current as HTMLDivElement);
     }
  
     const deleteFolder = trpc.folder.deleteFolder.useMutation({
@@ -80,7 +82,7 @@ export default function Folder({
                     </div>
                 </div>
                 </button>
-                <div className="ml-auto flex text-xl text-light-teal">
+                <div ref={tripleDotAnchor} className="ml-auto flex text-xl w-10 text-light-teal">
                     {
                         (isTripleDotShowing || !desktop) && 
                             <IconButton
