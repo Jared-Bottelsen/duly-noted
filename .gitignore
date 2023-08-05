@@ -37,6 +37,6 @@ next-env.d.ts
 
 # prisma
 .env
-
+.env.development
 # VSCode
 /.vscode
