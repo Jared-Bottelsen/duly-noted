@@ -22,13 +22,14 @@
 
 .navigation-container {
     max-height: 80%;
-    overflow-y: hidden;
-
+    padding-bottom: 0.5rem;
+        
     &:hover {
         overflow-y: scroll;
-    }
 
-    &::-webkit-scrollbar {
-        display: none;
+        &::-webkit-scrollbar {
+            height: 0;
+            width: 0;
+        }
     }
 }
