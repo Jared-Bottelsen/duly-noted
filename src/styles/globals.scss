@@ -23,23 +23,12 @@
 .navigation-container {
     max-height: 80%;
     overflow-y: hidden;
-    overflow-x: auto;
 
     &:hover {
         overflow-y: scroll;
-        overflow-x: hidden;
     }
 
     &::-webkit-scrollbar {
-        background-color: variables.$dark-shade;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background-color: variables.$main;
-        border-radius: 10px;
-    }
-
-    &::-webkit-scrollbar-corner {
-        background-color: transparent;
+        display: none;
     }
 }

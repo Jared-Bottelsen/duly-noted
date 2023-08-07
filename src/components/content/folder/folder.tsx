@@ -82,7 +82,7 @@ export default function Folder({
                     </div>
                 </div>
                 </button>
-                <div ref={tripleDotAnchor} className="ml-auto flex text-xl w-8 text-light-teal">
+                <div ref={tripleDotAnchor} className="ml-auto flex text-xl w-10 text-light-teal">
                     {
                         (isTripleDotShowing || !desktop) && 
                             <IconButton
