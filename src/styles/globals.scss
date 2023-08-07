@@ -26,10 +26,10 @@
         
     &:hover {
         overflow-y: scroll;
+    }
 
-        &::-webkit-scrollbar {
-            height: 0;
-            width: 0;
-        }
+    &::-webkit-scrollbar {
+        height: 0;
+        width: 0;
     }
 }
