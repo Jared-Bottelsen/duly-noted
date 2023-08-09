@@ -9,7 +9,6 @@ import {
     useMediaQuery,
     useTheme 
 } from "@mui/material";
-import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import ContentAdd from "../content/content-add";
 import Content from "../content/content";
 import { FaPlus } from "react-icons/fa";

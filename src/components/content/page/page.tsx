@@ -1,6 +1,6 @@
 import ConfirmDialog from "../../alerts/confirm";
 import { ContentActions, ContentTypes } from "~/utils/content.enums";
-import { FaFileAlt, FaTrashAlt } from "react-icons/fa"
+import { FaFileAlt } from "react-icons/fa"
 import { IconButton, useMediaQuery, useTheme } from "@mui/material";
 import Link from "next/link";
 import Router from "next/router";

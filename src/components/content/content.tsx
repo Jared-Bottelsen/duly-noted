@@ -1,4 +1,3 @@
-import { useUserContext } from "~/hooks/userContext";
 import ContentEdit from "./content-edit";
 import Folder from "./folder/folder";
 import Page from "./page/page"
@@ -9,7 +8,6 @@ export default function Content({ content }) {
     const [showChildren, setShowChildren] = useState({});
     const [isFolderEditMode, setIsFolderEditMode] = useState({});
     const [isPageEditMode, setIsPageEditMode] = useState({});
-    const { refetchContent } = useUserContext()
     const router = useRouter();
 
     const toggleChildren = (id) => {
