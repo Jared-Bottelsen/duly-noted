@@ -8,6 +8,7 @@ import { useState } from "react"
 export default function Content({ content }) {
     const [showChildren, setShowChildren] = useState({});
     const [isFolderEditMode, setIsFolderEditMode] = useState({});
+    const [isPageEditMode, setIsPageEditMode] = useState({});
     const { refetchContent } = useUserContext()
     const router = useRouter();
 
@@ -17,6 +18,10 @@ export default function Content({ content }) {
 
     const toggleFolderEdit = (id: number) => {
         setIsFolderEditMode({ ...isFolderEditMode, [id]: !isFolderEditMode[id]})
+    }
+
+    const togglePageEdit = (id: number) => { 
+        setIsPageEditMode({ ...isPageEditMode, [id]: !isPageEditMode[id]})
     }
 
     return (
@@ -42,7 +47,8 @@ export default function Content({ content }) {
                                     <ContentEdit
                                         toggleEditMode={toggleFolderEdit}
                                         currentName={folders.name}
-                                        folderId={folders.id}
+                                        contentId={folders.id}
+                                        isFolder={folders.isFolder}
                                     />
                             }
                             {
@@ -79,7 +85,7 @@ export default function Content({ content }) {
                         return (
                             <div key={pages.id}>
                                 {
-                                !pages.isFolder &&
+                                (!pages.isFolder && !isPageEditMode[pages.id]) &&
                                 <Page
                                     link={{
                                     pathname: '/[user]/page/[pid]',
@@ -87,8 +93,18 @@ export default function Content({ content }) {
                                     }}
                                     name={pages.name}
                                     id={pages.id}
+                                    togglePageEdit={togglePageEdit}
                                 />
 
+                                }
+                                {
+                                    (!pages.isFolder && isPageEditMode[pages.id]) &&
+                                    <ContentEdit
+                                        toggleEditMode={togglePageEdit}
+                                        currentName={pages.name}
+                                        contentId={pages.id}
+                                        isFolder={pages.isFolder}
+                                    />
                                 }
                             </div>
                         )

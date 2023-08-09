@@ -1,4 +1,4 @@
-import { IFolder, IFolderNameUpdateBody } from "~/utils/contentTypes";
+import { IFolder, IContentNameUpdateBody } from "~/utils/contentTypes";
 import prisma from "~/server/db";
 import { t } from "~/server/api/trpc";
 
@@ -33,7 +33,7 @@ export const folderRouter  = t.router({
         )
     }),
 
-    renameFolder: t.procedure.input(IFolderNameUpdateBody).mutation(({ input }) => {
+    renameFolder: t.procedure.input(IContentNameUpdateBody).mutation(({ input }) => {
         return (
             prisma.folder.update({
                 where: {

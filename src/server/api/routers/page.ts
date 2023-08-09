@@ -1,4 +1,4 @@
-import { IPage } from '~/utils/contentTypes';
+import { IContentNameUpdateBody, IPage } from '~/utils/contentTypes';
 import prisma from '~/server/db';
 import { t } from '~/server/api/trpc';
 import { z } from 'zod';
@@ -33,6 +33,19 @@ export const pageRouter = t.router({
             prisma.page.delete({
                 where: {
                 id: input
+                }
+            })
+        )
+    }),
+
+    renamePage: t.procedure.input(IContentNameUpdateBody).mutation(({ input }) => {
+        return (
+            prisma.page.update({
+                where: {
+                    id: input.id
+                },
+                data: {
+                    name: input.name,
                 }
             })
         )

@@ -15,7 +15,7 @@ export const IFolder = z.object({
     pages: z.array(IPage).optional()
 })
 
-export const IFolderNameUpdateBody = z.object({
+export const IContentNameUpdateBody = z.object({
     id: z.string(),
     name: z.string()
 })

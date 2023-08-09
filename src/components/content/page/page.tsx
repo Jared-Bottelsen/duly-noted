@@ -5,23 +5,34 @@ import { IconButton, useMediaQuery, useTheme } from "@mui/material";
 import Link from "next/link";
 import Router from "next/router";
 import { trpc } from "~/utils/trpc";
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { useUserContext } from "~/hooks/userContext";
+import PageActions from "./page-actions";
+import { BsThreeDots } from "react-icons/bs";
 
 interface PageLinkProps {
     id: string,
     link: { pathname: string, query: { user: any, pid: string } },
     name: string,
+    togglePageEdit: Function
 }
 
-export default function PageLink({id, link, name}: PageLinkProps) {
+export default function PageLink({id, link, name, togglePageEdit}: PageLinkProps) {
     const [buttonsVisible, setButtonsVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [actionsAnchorEl, setActionsAnchorEl] = useState<null | HTMLElement>(null);
+
+    const tripleDotAnchor = createRef<HTMLDivElement>();
 
     const { refetchContent } = useUserContext()
 
     const theme = useTheme();
+
     const desktop = useMediaQuery(theme.breakpoints.up('lg'));  
+
+    const handleShowActionsMenu = () => {
+        setActionsAnchorEl(tripleDotAnchor.current as HTMLDivElement);
+    }
 
     const deleteMutation = trpc.page.deletePage.useMutation({
         onSuccess: () => {
@@ -54,9 +65,9 @@ export default function PageLink({id, link, name}: PageLinkProps) {
             <div
                 onMouseEnter={() => setButtonsVisible(true)}
                 onMouseLeave={() => setButtonsVisible(false)}
-                className="flex h-8 justify-between items-center"
+                className="flex h-8"
             >
-                <Link href={link} className="w-full">
+                <Link href={link} className="w-full p-0">
                     <div
                         className='
                             flex
@@ -69,21 +80,23 @@ export default function PageLink({id, link, name}: PageLinkProps) {
                         <p>{name}</p>  
                     </div>
                 </Link>
-                {
-                    (buttonsVisible || !desktop) &&
-                        <IconButton
-                            sx={{
-                                display: 'flex',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                fontSize: '1.2rem',
-                                padding: '8px 0'
-                            }}
-                            onClick={() => setIsDialogOpen(true)}
-                        >
-                            <FaTrashAlt className="text-light-teal mr-2"/>
-                        </IconButton>
-                }
+                <div ref={tripleDotAnchor} className="text-xl w-10">
+                        {
+                            (buttonsVisible || !desktop) &&
+                                <IconButton onClick={() => handleShowActionsMenu()}>
+                                    <BsThreeDots className="text-light-teal mr-2"/>
+                                </IconButton>
+                        }
+                    <PageActions
+                        pageActionsAnchor={actionsAnchorEl}
+                        setPageActionsAnchor={setActionsAnchorEl}
+                        deleteFunction={setIsDialogOpen}
+                        pageId={id}
+                        setIsTripleDotShowing={setButtonsVisible}
+                        togglePageEdit={togglePageEdit}
+                        
+                    />
+                </div>
             </div>
             <ConfirmDialog
                 isDialogOpen={isDialogOpen}
