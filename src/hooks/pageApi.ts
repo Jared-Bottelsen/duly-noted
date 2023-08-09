@@ -2,7 +2,15 @@ import { ContentTypes, ContentActions } from "~/utils/content.enums"
 import { trpc } from "~/utils/trpc"
 import { useUserContext } from "./userContext"
 
-const usePageApi = ({ contentId, hideTripleDot, showChildren, setShowChildren}) => {
+interface IUsePageApi {
+    contentId: string;
+    hideTripleDot?: Function | null;
+    showChildren?: { number: boolean };
+    setShowChildren?: Function | null;
+    toggleEditMode?: Function | null;
+}
+
+const usePageApi = ({ contentId, hideTripleDot, showChildren, setShowChildren, toggleEditMode}: IUsePageApi) => {
 
     const { refetchContent } = useUserContext();
 
@@ -32,7 +40,7 @@ const usePageApi = ({ contentId, hideTripleDot, showChildren, setShowChildren}) 
                 content: 'Child Page Successfully Created'
             })
 
-            setShowChildren({...showChildren, [contentId]: true})
+            setShowChildren && setShowChildren({...showChildren, [contentId]: true})
         },
         
         onError: () => {
@@ -44,13 +52,33 @@ const usePageApi = ({ contentId, hideTripleDot, showChildren, setShowChildren}) 
         },
 
         onSettled: () => {
-            hideTripleDot(false);
+           hideTripleDot && hideTripleDot(false);
         }
     })
 
+    const updatePageName = trpc.page.renamePage.useMutation({
+        onSuccess: () => {
+            refetchContent({
+                contentType: ContentTypes.PAGE,
+                action: ContentActions.UPDATE,
+                content: 'Page Name Successfully Updated'
+            });
+            toggleEditMode && toggleEditMode(contentId);
+        },
+        onError: () => {
+            refetchContent({
+                contentType: ContentTypes.PAGE,
+                action: ContentActions.UPDATE,
+                content: ''
+            });
+            toggleEditMode && toggleEditMode(contentId);
+        }
+    });
+
     return {
         createChildPage,
-        createPage
+        createPage,
+        updatePageName
     }
 }
 

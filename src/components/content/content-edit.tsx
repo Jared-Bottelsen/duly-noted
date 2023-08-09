@@ -1,11 +1,10 @@
 import { AiOutlineCheck } from 'react-icons/ai';
 import { ChangeEvent, useState } from "react";
-import { ContentActions, ContentTypes } from "~/utils/content.enums";
 import { FaFileAlt, FaFolderOpen } from 'react-icons/fa';
 import { IconButton, Input } from "@mui/material";
 import { RxCross1 } from 'react-icons/rx';
-import { trpc } from "~/utils/trpc";
-import { useUserContext } from '~/hooks/userContext';
+import usePageApi from '~/hooks/pageApi';
+import useFolderApi from '~/hooks/folderApi';
 
 export default function ContentEdit({
     contentId,
@@ -15,46 +14,15 @@ export default function ContentEdit({
 }) {
     const [isValidationError, setIsValidationError] = useState(false);
     const [contentName, setContentName] = useState(currentName);
-    const { refetchContent } = useUserContext();
 
-    const updateFolderName = trpc.folder.renameFolder.useMutation({
-        onSuccess: () => {
-            refetchContent({
-                contentType: ContentTypes.FOLDER,
-                action: ContentActions.UPDATE,
-                content: 'Folder Name Successfully Updated'      
-            }
-            )
-            toggleEditMode(contentId);
-        },
-
-        onError: () => {
-            refetchContent({
-                contentType: ContentTypes.FOLDER,
-                action: ContentActions.UPDATE,
-                content: ''
-            });
-            toggleEditMode(contentId);
-        }
+    const { updatePageName } = usePageApi({
+        contentId,
+        toggleEditMode
     });
 
-    const updatePageName = trpc.page.renamePage.useMutation({
-        onSuccess: () => {
-            refetchContent({
-                contentType: ContentTypes.PAGE,
-                action: ContentActions.UPDATE,
-                content: 'Page Name Successfully Updated'
-            });
-            toggleEditMode(contentId);
-        },
-        onError: () => {
-            refetchContent({
-                contentType: ContentTypes.PAGE,
-                action: ContentActions.UPDATE,
-                content: ''
-            });
-            toggleEditMode(contentId);
-        }
+    const { updateFolderName } = useFolderApi({
+        contentId,
+        toggleEditMode
     });
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
