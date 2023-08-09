@@ -10,7 +10,13 @@ interface IUseFolderApi {
     toggleEditMode?: Function | null;
 }
 
-const useFolderApi = ({contentId, showChildren, setShowChildren, hideTripleDot, toggleEditMode}: IUseFolderApi) => {
+const useFolderApi = ({
+    contentId,
+    showChildren,
+    setShowChildren,
+    hideTripleDot,
+    toggleEditMode
+}: IUseFolderApi) => {
 
     const { refetchContent } = useUserContext();
 

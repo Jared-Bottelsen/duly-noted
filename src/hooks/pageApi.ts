@@ -10,7 +10,13 @@ interface IUsePageApi {
     toggleEditMode?: Function | null;
 }
 
-const usePageApi = ({ contentId, hideTripleDot, showChildren, setShowChildren, toggleEditMode}: IUsePageApi) => {
+const usePageApi = ({
+    contentId,
+    hideTripleDot,
+    showChildren,
+    setShowChildren,
+    toggleEditMode
+}: IUsePageApi) => {
 
     const { refetchContent } = useUserContext();
 
