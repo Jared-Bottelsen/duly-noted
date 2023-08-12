@@ -1,5 +1,6 @@
 import { useEditor, EditorContent } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit";
+import styles from './editor.module.scss';
 
 const Editor = () => {
     const editor = useEditor({
@@ -10,7 +11,9 @@ const Editor = () => {
     })
 
     return (
-        <EditorContent editor={editor} />
+        <div className="h-screen flex justify-center items-center">
+            <EditorContent className={styles.ProseMirror} editor={editor} />
+        </div>
     )
 };
 
