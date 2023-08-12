@@ -1,14 +1,12 @@
-import { GetServerSidePropsContext } from "next";
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../../api/auth/[...nextauth]";
-import { useRouter } from "next/router";
+import Editor  from '~/components/editor/editor';
 
-export default function Page() {
-    const router = useRouter();
+export default function Page(props: InferGetServerSidePropsType<typeof getServerSideProps>) {
     return (
             <>
-                <h1>Some Test Text for this Route</h1>
-                <h2>{router.query.pid}</h2>
+                <Editor></Editor>
             </>
         )
     }
