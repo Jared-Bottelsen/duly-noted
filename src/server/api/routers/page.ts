@@ -49,5 +49,15 @@ export const pageRouter = t.router({
                 }
             })
         )
-    })
+    }),
+
+    getPage: t.procedure.input(z.string()).query(({ input }) => {
+        return (
+            prisma.page.findUnique({
+                where: {
+                    id: input 
+                }
+            })
+        )
+    }),
 })
