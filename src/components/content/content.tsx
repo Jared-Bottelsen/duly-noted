@@ -83,26 +83,26 @@ export default function Content({ content }) {
                         return (
                             <div key={pages.id}>
                                 {
-                                (!pages.isFolder && !isPageEditMode[pages.id]) &&
-                                <Page
-                                    link={{
-                                    pathname: '/[user]/page/[pid]',
-                                    query: { user: router.query.user, pid: pages.id }
-                                    }}
-                                    name={pages.name}
-                                    id={pages.id}
-                                    togglePageEdit={togglePageEdit}
-                                />
+                                    (!pages.isFolder && !isPageEditMode[pages.id]) &&
+                                        <Page
+                                            link={{
+                                                pathname: '/[user]/page/[pid]',
+                                                query: { user: router.query.user, pid: pages.id }
+                                            }}
+                                            name={pages.name}
+                                            id={pages.id}
+                                            togglePageEdit={togglePageEdit}
+                                        />
 
                                 }
                                 {
                                     (!pages.isFolder && isPageEditMode[pages.id]) &&
-                                    <ContentEdit
-                                        toggleEditMode={togglePageEdit}
-                                        currentName={pages.name}
-                                        contentId={pages.id}
-                                        isFolder={pages.isFolder}
-                                    />
+                                        <ContentEdit
+                                            toggleEditMode={togglePageEdit}
+                                            currentName={pages.name}
+                                            contentId={pages.id}
+                                            isFolder={pages.isFolder}
+                                        />
                                 }
                             </div>
                         )
