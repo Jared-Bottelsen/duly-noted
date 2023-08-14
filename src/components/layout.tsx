@@ -18,7 +18,9 @@ export default function Layout({ children }: { children: React.ReactNode}) {
                         desktop &&
                             <div className={"flex"}>
                                 <Navigation />
-                                <main>{ children }</main>
+                                <div className="w-full">
+                                    <main>{ children }</main>
+                                </div>
                             </div>
                         }          
                         {
