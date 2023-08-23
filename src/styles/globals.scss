@@ -4,6 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+    overflow: hidden;
+}
+
 %glass {
     background: rgba(42, 41, 48, 0.35);
     backdrop-filter: blur(11.4px);
@@ -29,4 +33,9 @@
         height: 0;
         width: 0;
     }
+}
+
+.ProseMirror {
+    height: 100%;
+    width: 100%;
 }

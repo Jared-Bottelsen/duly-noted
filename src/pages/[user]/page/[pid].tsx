@@ -6,6 +6,7 @@ import Editor  from '~/components/editor/editor';
 import { RealRouter } from '~/server/api/routers/_app';
 import superjson from 'superjson';
 import { trpc } from "~/utils/trpc";
+import { useUserContext } from "~/hooks/userContext";
 
 export default function Page(props: InferGetServerSidePropsType<typeof getServerSideProps>) {
     const { pid } = props;
@@ -14,11 +15,25 @@ export default function Page(props: InferGetServerSidePropsType<typeof getServer
     
     const { data: page } = pageQuery;
 
+    const { currentUser} = useUserContext();
+
     return (
             <>
-                <div className="h-screen">
-                    <Editor page={page}></Editor>
-                </div>
+                {
+                    !currentUser &&
+                        <div className="h-screen flex justify-center mt-20">
+                            <div className="flex flex-col items-center">
+                                <h1 className="text-4xl text-dark-shade">Loading...</h1>
+                            </div>
+                        </div>
+                }
+                {
+                    currentUser &&
+                        <div className="h-screen">
+                            <Editor page={page}></Editor>
+                        </div>
+                }
+
             </>
         )
     }

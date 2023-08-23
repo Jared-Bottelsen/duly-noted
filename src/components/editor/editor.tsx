@@ -1,6 +1,5 @@
 import { useEditor, EditorContent } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit";
-import styles from './editor.module.scss';
 import Toolbar from "./toolbar/toolbar";
 
 const Editor = ({ page }) => {
@@ -21,7 +20,9 @@ const Editor = ({ page }) => {
                         </div>
                 }
                 <Toolbar />
-                <EditorContent className={styles.ProseMirror} editor={editor} />
+                <div className="w-4/5 h-min-content border-2 border-dark-accent rounded">
+                    <EditorContent className="ProseMirror" editor={editor} />
+                </div>
             </div>
         </>
     )
