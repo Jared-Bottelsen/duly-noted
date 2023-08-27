@@ -1,14 +1,22 @@
 import { useEditor, EditorContent } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit";
+import Underline from "@tiptap/extension-underline";
 import Toolbar from "./toolbar/toolbar";
 
 const Editor = ({ page }) => {
     const editor = useEditor({
         extensions: [
-            StarterKit
+            StarterKit,
+            Underline
         ],
-        content: `<p>Hello World! 🌎️</p>`,
-    })
+        autofocus: true,
+        editorProps: {
+            attributes: {
+                class: "p-4"
+            }
+        },
+        content: page && page.content
+     })
 
     return (
         <>
@@ -19,7 +27,7 @@ const Editor = ({ page }) => {
                             <h1 className="py-12 text-4xl text-dark-shade">{page.name}</h1>
                         </div>
                 }
-                <Toolbar />
+                <Toolbar editor={editor}/>
                 <div className="w-4/5 h-min-content border-2 border-dark-accent rounded">
                     <EditorContent className="ProseMirror" editor={editor} />
                 </div>
