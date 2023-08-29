@@ -8,9 +8,10 @@ export const pageRouter = t.router({
         return (
             prisma.page.create({
                 data: {
-                name: input.name,
-                isFolder: input.isFolder,
-                userId: input.userId
+                    name: input.name,
+                    isFolder: input.isFolder,
+                    userId: input.userId,
+                    content: ''
                 }
             })
         )
@@ -20,9 +21,10 @@ export const pageRouter = t.router({
         return (
             prisma.page.create({
                 data: {
-                name: input.name,
-                isFolder: input.isFolder,
-                folderId: input.folderId,
+                    name: input.name,
+                    isFolder: input.isFolder,
+                    folderId: input.folderId,
+                    content: ''
                 }
             })
         )
@@ -32,7 +34,7 @@ export const pageRouter = t.router({
         return (
             prisma.page.delete({
                 where: {
-                id: input
+                    id: input
                 }
             })
         )
@@ -56,6 +58,29 @@ export const pageRouter = t.router({
             prisma.page.findUnique({
                 where: {
                     id: input 
+                }
+            })
+        )
+    }),
+
+    updatePageContent: t.procedure.input(z.object({
+        uid: z.string(),
+        pid: z.string(),
+        content: z.string()
+    })).mutation(({ input }) => {
+        return (
+            prisma.page.upsert({
+                where: {
+                    id: input.pid
+                },
+                update: {
+                    content: input.content,
+                },
+                create: {
+                    userId: input.uid,
+                    name: 'No Page Existed',
+                    isFolder: false,
+                    content: input.content,
                 }
             })
         )

@@ -1,12 +1,18 @@
 import { MdFormatBold } from "react-icons/md";
 import { MdFormatItalic } from "react-icons/md";
 import { MdFormatUnderlined } from "react-icons/md";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Toolbar({ editor }) {
     const [bold, setBold] = useState(false);
     const [italic, setItalic] = useState(false);
     const [underline, setUnderline] = useState(false);
+
+    useEffect(() => {
+        setBold(editor?.isActive("bold"));
+        setItalic(editor?.isActive("italic"));
+        setUnderline(editor?.isActive("underline"));
+    }, [editor]);
 
     const setBoldState = () => {
         editor.chain().focus().toggleBold().run();
@@ -28,7 +34,17 @@ export default function Toolbar({ editor }) {
     };
     return (
         <>
-            <menu className="flex border-solid border-2 border-dark-shade rounded mb-2 w-4/5 p-2">
+            <menu 
+                className="
+                    flex
+                    border-solid
+                    border-2
+                    border-dark-shade
+                    rounded
+                    mb-2
+                    w-4/5
+                    p-2
+                ">
                 <div className="flex justify-evenly items-center text-xl gap-1">
                     <button
                         id="bold"
@@ -44,6 +60,7 @@ export default function Toolbar({ editor }) {
                         <MdFormatBold />
                     </button>
                     <button
+                        id="italic"
                         onClick={ setItalicState }
                         className={`
                             p-2 
@@ -56,6 +73,7 @@ export default function Toolbar({ editor }) {
                         <MdFormatItalic />
                     </button>
                     <button
+                        id="underline"
                         onClick={ setUnderlineState }
                         className={`
                             p-2
@@ -63,6 +81,7 @@ export default function Toolbar({ editor }) {
                             border-2
                             border-dark-accent
                             hover:bg-cream
+                            rounded-md
                         `}
                     >
                         <MdFormatUnderlined />

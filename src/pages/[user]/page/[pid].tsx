@@ -30,7 +30,7 @@ export default function Page(props: InferGetServerSidePropsType<typeof getServer
                 {
                     currentUser &&
                         <div className="h-screen">
-                            <Editor page={page}></Editor>
+                            <Editor page={page} content={page?.content}></Editor>
                         </div>
                 }
 

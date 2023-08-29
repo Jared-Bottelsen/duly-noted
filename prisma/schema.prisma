@@ -61,7 +61,7 @@ model Page {
   id       String  @id @default(cuid())
   name     String
   isFolder Boolean
-  content  String?
+  content  String
 
   folder   Folder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
   folderId String?

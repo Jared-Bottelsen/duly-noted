@@ -4,7 +4,8 @@ export const IPage = z.object({
     name: z.string(),
     isFolder: z.boolean(),
     userId: z.string(),
-    folderId: z.string()
+    folderId: z.string(),
+    content: z.string().optional(),
 })
 
 export const IFolder = z.object({

@@ -81,10 +81,28 @@ const usePageApi = ({
         }
     });
 
+    const updatePageContent = trpc.page.updatePageContent.useMutation({
+        onSuccess: () => {
+            refetchContent({
+                contentType: ContentTypes.PAGE,
+                action: ContentActions.UPDATE,
+                content: 'Page Content Successfully Updated'
+            });
+        },
+        onError: () => {
+            refetchContent({
+                contentType: ContentTypes.PAGE,
+                action: ContentActions.UPDATE,
+                content: ''
+            });
+        }
+    });
+
     return {
         createChildPage,
         createPage,
-        updatePageName
+        updatePageName,
+        updatePageContent
     }
 }
 
