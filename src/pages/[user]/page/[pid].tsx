@@ -5,15 +5,10 @@ import { authOptions } from "../../api/auth/[...nextauth]";
 import Editor  from '~/components/editor/editor';
 import { RealRouter } from '~/server/api/routers/_app';
 import superjson from 'superjson';
-import { trpc } from "~/utils/trpc";
 import { useUserContext } from "~/hooks/userContext";
 
 export default function Page(props: InferGetServerSidePropsType<typeof getServerSideProps>) {
-    const { pid } = props;
-
-    const pageQuery = trpc.page.getPage.useQuery(pid as string);
-    
-    const { data: page } = pageQuery;
+    const { page } = props;
 
     const { currentUser} = useUserContext();
 
@@ -61,8 +56,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
         props: {
             userSession: userSession,
-            trpcState: helper.dehydrate(),
-            pid: pid
+            page: (helper.dehydrate() as any).json.queries[0].state.data,
         }
     }
 }
