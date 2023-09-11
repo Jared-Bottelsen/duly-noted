@@ -5,11 +5,12 @@ import Toolbar from "./toolbar/toolbar";
 import usePageApi from "~/hooks/pageApi";
 import { useUserContext } from "~/hooks/userContext";
 import { useCallback, useRef } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const Editor = ({ page, content }) => {
     const { updatePageContent } = usePageApi({contentId: page.id});
     const { currentUser } = useUserContext();
+    const [pageContent, setPageContent] = useState(content);
     let updateTimeout = useRef(setTimeout(() => {}, 0));
 
     const editor = useEditor({
@@ -35,16 +36,19 @@ const Editor = ({ page, content }) => {
             if (updateTimeout.current) {
                 clearTimeout(updateTimeout.current);
             }
+
             updateTimeout.current = setTimeout(() => {
-                console.log(editor.getHTML());
-                updateContent(editor.getHTML());
+                if (editor.getHTML() !== pageContent) {
+                    updateContent(editor.getHTML());
+                    setPageContent(editor.getHTML());
+                }
             }, 4000);
         });
 
         return () => {
             editor?.off("update");
         }
-    }, [editor, updateTimeout, updateContent]);
+    }, [content, editor, pageContent, updateTimeout, updateContent]);
 
     return (
         <>
