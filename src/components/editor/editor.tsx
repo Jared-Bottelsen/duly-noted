@@ -4,14 +4,13 @@ import Underline from "@tiptap/extension-underline";
 import Toolbar from "./toolbar/toolbar";
 import usePageApi from "~/hooks/pageApi";
 import { useUserContext } from "~/hooks/userContext";
+import { useCallback, useRef } from "react";
+import { useEffect } from "react";
 
 const Editor = ({ page, content }) => {
     const { updatePageContent } = usePageApi({contentId: page.id});
     const { currentUser } = useUserContext();
-
-    const updateContent = (content) => {
-        updatePageContent.mutate({ pid: page.id, uid: currentUser.id, content: content});
-    };
+    let updateTimeout = useRef(setTimeout(() => {}, 0));
 
     const editor = useEditor({
         extensions: [
@@ -27,6 +26,26 @@ const Editor = ({ page, content }) => {
         content: content,
      }, [content]);
 
+    const updateContent = useCallback((content) => {
+        updatePageContent.mutate({ pid: page.id, uid: currentUser.id, content: content});
+    }, [updatePageContent, page, currentUser]);
+
+    useEffect(() => {
+        editor?.on("update", () => {
+            if (updateTimeout.current) {
+                clearTimeout(updateTimeout.current);
+            }
+            updateTimeout.current = setTimeout(() => {
+                console.log(editor.getHTML());
+                updateContent(editor.getHTML());
+            }, 4000);
+        });
+
+        return () => {
+            editor?.off("update");
+        }
+    }, [editor, updateTimeout, updateContent]);
+
     return (
         <>
             <div className="flex flex-col h-full items-center">
@@ -36,7 +55,6 @@ const Editor = ({ page, content }) => {
                             <h1 className="py-12 text-4xl text-dark-shade">{page.name}</h1>
                         </div>
                 }
-                <button onClick={() => updateContent(editor?.getHTML())} type="button">Save Page Content</button>
                 <Toolbar editor={editor}/>
                 <div className="w-4/5 h-min-content border-2 border-dark-accent rounded">
                     <EditorContent className="ProseMirror" editor={editor} />
