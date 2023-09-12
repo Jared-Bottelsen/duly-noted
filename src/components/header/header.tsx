@@ -23,6 +23,7 @@ export default function Header() {
                             onClick={handleClick}
                             size="medium"
                             fullWidth={true}
+                            disableRipple={true}
                             sx={{
                                 color: 'rgb(230 244 241)',
                                 fontSize: '18px',
