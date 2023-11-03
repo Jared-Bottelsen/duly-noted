@@ -15,7 +15,18 @@ const Editor = ({ page, content }) => {
 
     const editor = useEditor({
         extensions: [
-            StarterKit,
+            StarterKit.configure({
+                bulletList: {
+                    HTMLAttributes: {
+                        class: 'list-disc pl-4'
+                    }
+                },
+                orderedList: {
+                    HTMLAttributes: {
+                        class: 'list-decimal pl-4'
+                    }
+                },
+            }),
             Underline
         ],
         autofocus: 'end',
