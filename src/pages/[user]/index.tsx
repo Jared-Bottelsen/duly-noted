@@ -6,7 +6,7 @@ export default function Users({ userSession }: InferGetServerSidePropsType<typeo
     if (userSession) {
         return (
             <>
-                <div className='bg-cream h-screen'>
+                <div className='bg-cream'>
                 </div>
             </>
         )

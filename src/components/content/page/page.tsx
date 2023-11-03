@@ -80,11 +80,11 @@ export default function PageLink({id, link, name, togglePageEdit}: PageLinkProps
                         <p>{name}</p>  
                     </div>
                 </Link>
-                <div ref={tripleDotAnchor} className="text-xl w-10">
+                <div ref={tripleDotAnchor} className="text-xl w-10 flex justify-center items-center">
                         {
                             (buttonsVisible || !desktop) &&
                                 <IconButton onClick={() => handleShowActionsMenu()}>
-                                    <BsThreeDots className="text-light-teal mr-2"/>
+                                    <BsThreeDots className="text-light-teal"/>
                                 </IconButton>
                         }
                     <PageActions

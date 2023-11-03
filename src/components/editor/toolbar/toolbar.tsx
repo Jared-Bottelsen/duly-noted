@@ -41,9 +41,11 @@ export default function Toolbar({ editor }) {
                     border-2
                     border-dark-shade
                     rounded
+                    text-xl
                     mb-2
                     w-4/5
                     p-2
+                    gap-2
                 ">
                 <div className="flex justify-evenly items-center text-xl gap-1">
                     <button
