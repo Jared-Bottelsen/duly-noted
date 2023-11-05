@@ -10,6 +10,7 @@ export default function Toolbar({ editor }) {
     const [underline, setUnderline] = useState(false);
     const [list, setList] = useState(false);
     const [orderedList, setOrderedList] = useState(false);
+    const [horizontalRule, setHorizontalRule] = useState(false);
 
     useEffect(() => {
         setBold(editor?.isActive("bold"));
@@ -17,6 +18,7 @@ export default function Toolbar({ editor }) {
         setUnderline(editor?.isActive("underline"));
         setList(editor?.isActive("bulletList"));
         setOrderedList(editor?.isActive("orderedList"));    
+        setHorizontalRule(editor?.isActive("horizontalRule"));
     }, [editor]);
 
     const setBoldState = () => {
@@ -46,6 +48,11 @@ export default function Toolbar({ editor }) {
     const setOrderedListState = () => {
         editor.chain().focus().toggleOrderedList().run();
         setOrderedList(editor.isActive("orderedList"));
+    };
+
+    const setHorizontalRuleState = () => {
+        editor.chain().focus().setHorizontalRule().run();
+        setHorizontalRule(editor.isActive("horizontalRule"));
     };
     return (
         <>
@@ -140,6 +147,22 @@ export default function Toolbar({ editor }) {
                     >
                         <MdFormatListNumbered />
                     </button>
+                </div>
+                <div className="flex items-center">
+                    <button
+                        id="horizontal-rule"
+                        onClick={ setHorizontalRuleState }
+                        className={`
+                            p-2
+                            border-2
+                            border-dark-accent
+                            hover:bg-cream
+                            rounded-md
+                            ${setColorState(horizontalRule)}
+                        `}
+                    >
+                        <MdHorizontalRule />
+                    </button> 
                 </div>
             </menu>
         </>

@@ -29,7 +29,6 @@ const Editor = ({ page, content }) => {
             }),
             Underline
         ],
-        autofocus: 'end',
         editorProps: {
             attributes: {
                 class: "p-4"
@@ -63,7 +62,7 @@ const Editor = ({ page, content }) => {
 
     return (
         <>
-            <div className="flex flex-col h-full items-center">
+            <div className="flex flex-col h-full items-center overflow-y-auto pb-12">
                 {
                     page &&
                         <div >

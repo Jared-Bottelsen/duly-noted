@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode}) {
                         desktop &&
                             <div className={"flex relative"}>
                                 <Navigation />
-                                <div className="w-full overflow-scroll">
+                                <div className="w-full">
                                     <main>{ children }</main>
                                 </div>
                             </div>
