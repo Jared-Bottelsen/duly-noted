@@ -1,4 +1,5 @@
 import { ContentTypes, ContentActions } from "~/utils/content.enums"
+import Router  from "next/router";
 import { trpc } from "~/utils/trpc"
 import { useUserContext } from "./userContext"
 
@@ -18,15 +19,19 @@ const usePageApi = ({
     toggleEditMode
 }: IUsePageApi) => {
 
-    const { refetchContent } = useUserContext();
+    const { refetchContent, currentUser } = useUserContext();
+
+    const basePath = currentUser.name ? `/${currentUser.name.replace(/ /g, '_')}` : '';
 
     const createPage = trpc.page.create.useMutation({
-        onSuccess: () => {
+        onSuccess: (page) => {
             refetchContent({
                 contentType: ContentTypes.PAGE,
                 action: ContentActions.CREATE,
                 content: 'Page Successfully Created'
-            })
+            });
+
+        routeToPage(page.id);
         },
         
         onError: () => {
@@ -39,14 +44,16 @@ const usePageApi = ({
     })
 
     const createChildPage = trpc.page.createChildPage.useMutation({
-        onSuccess: () => {
+        onSuccess: (page) => {
             refetchContent({
                 contentType: ContentTypes.PAGE,
                 action: ContentActions.CREATE,
                 content: 'Child Page Successfully Created'
             })
 
-            setShowChildren && setShowChildren({...showChildren, [contentId]: true})
+            setShowChildren && setShowChildren({...showChildren, [contentId]: true});
+
+            routeToPage(page.id);
         },
         
         onError: () => {
@@ -97,6 +104,10 @@ const usePageApi = ({
             });
         }
     });
+
+    const routeToPage = (pageId: string) => {
+        Router.push(`${basePath}/page/${pageId}`);
+    };
 
     return {
         createChildPage,
