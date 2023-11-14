@@ -9,7 +9,7 @@ html {
 }
 
 %glass {
-    background: rgba(42, 41, 48, 0.35);
+    background: transparentize(variables.$light-shade, 0.95);
     backdrop-filter: blur(11.4px);
     -webkit-backdrop-filter: blur(11.4px);
 }
@@ -17,7 +17,15 @@ html {
 .glass-bg-border {
     @extend %glass;
     border-radius: 16px;
+    width: 300px;
+    height: 275px;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+
+    @media (min-width: 768px) {
+        width: 600px;
+    }
 }
 
 .glass-bg {

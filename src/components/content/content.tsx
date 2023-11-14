@@ -77,7 +77,7 @@ export default function Content({ content }) {
                 }
             </div>
 
-            <div className="pl-4">
+            <div className="pl-4 mt-1">
                 {
                     content.map((pages) => {
                         return (
