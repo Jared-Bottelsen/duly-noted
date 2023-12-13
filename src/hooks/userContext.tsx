@@ -22,9 +22,9 @@ export default function UserContext({ children }) {
     const { data : userSession } = useSession();
     const [currentUserContent, setCurrentUserContent] = useState<any[]>([]);
 
-    let currentUserId = userSession ? userSession.user.id : '';
+    const currentUserId = userSession ? userSession.user.id : '';
 
-    const {data: currentUser, refetch} = trpc.user.getWithContent.useQuery(currentUserId);
+    const { data: currentUser, refetch } = trpc.user.getWithContent.useQuery(currentUserId);
 
     const [, setAlertOptions] = useAtom(snackbarOptions)
 
