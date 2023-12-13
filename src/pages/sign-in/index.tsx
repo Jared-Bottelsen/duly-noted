@@ -4,7 +4,6 @@ import { getProviders, signIn } from 'next-auth/react';
 import { getServerSession } from 'next-auth/next';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
 import Image from 'next/image';
-import { useMediaQuery, useTheme } from '@mui/material';
 
 interface ProviderInfo {
   callbackUrl: string,
@@ -15,13 +14,9 @@ interface ProviderInfo {
 }
 
 function Signin({ providers }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-    const theme = useTheme();
-    const mobile = useMediaQuery(theme.breakpoints.down('md'));
-
     return (
         <>
             <main className='h-screen bg-light-shade'>
-                {/* <Image src="/paper-bg.jpg" fill sizes='100vw' alt='paper-background'></Image> */}
                 <div className='absolute'>
                 </div>
                 <div className='flex justify-center items-center h-full'>
