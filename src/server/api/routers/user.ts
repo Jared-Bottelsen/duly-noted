@@ -19,9 +19,7 @@ export const userRouter = t.router({
          */
         return (
             prisma.user.findFirst({
-                where: {
-                id: input  
-                },
+                where: { id: input },
                 include: {
                     pages: true,
                     folders: { 
@@ -31,7 +29,7 @@ export const userRouter = t.router({
                                 include: {
                                     pages: true,
                                     folders: {
-                                            include: {
+                                        include: {
                                                 pages: true,
                                                 folders: {
                                                     include: {
@@ -79,7 +77,7 @@ export const userRouter = t.router({
                                     }
                                 }
                             }
-                        },
+                        }
                     }
                 })
             )
