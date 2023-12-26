@@ -59,14 +59,9 @@ export default function Toolbar({ editor }) {
             <menu 
                 className="
                     flex
-                    border-solid
-                    border-2
-                    border-dark-shade
-                    rounded
                     text-xl
                     mb-2
                     w-4/5
-                    p-2
                     gap-2
                 ">
                 <div className="flex justify-evenly items-center text-xl gap-1">
@@ -79,6 +74,8 @@ export default function Toolbar({ editor }) {
                             border-2
                             border-dark-accent
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                         `}
                     >
                         <MdFormatBold />
@@ -92,6 +89,8 @@ export default function Toolbar({ editor }) {
                             border-2
                             border-dark-accent
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                         `}
                     >
                         <MdFormatItalic />
@@ -106,6 +105,8 @@ export default function Toolbar({ editor }) {
                             border-dark-accent
                             hover:bg-cream
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                         `}
                     >
                         <MdFormatUnderlined />
@@ -128,6 +129,8 @@ export default function Toolbar({ editor }) {
                             border-dark-accent
                             hover:bg-cream
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                             ${setColorState(list)}
                         `}
                     >
@@ -142,6 +145,8 @@ export default function Toolbar({ editor }) {
                             border-dark-accent
                             hover:bg-cream
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                             ${setColorState(orderedList)}
                         `}
                     >
@@ -158,6 +163,8 @@ export default function Toolbar({ editor }) {
                             border-dark-accent
                             hover:bg-cream
                             rounded-md
+                            shadow-md
+                            shadow-dark-accent
                             ${setColorState(horizontalRule)}
                         `}
                     >
