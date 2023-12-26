@@ -14,8 +14,7 @@ interface AlertOptions {
 const userContext = React.createContext<any>({
     currentUser: {},
     currentUserContent: [],
-    refetch: null,
-    setCurrentUserContent: null
+    refetchContent: Function
 });
 
 export default function UserContext({ children }) {
@@ -62,10 +61,9 @@ export default function UserContext({ children }) {
             value={{
                 currentUser: currentUser,
                 currentUserContent: currentUserContent,
-                refetch: refetch,
                 refetchContent: refetchContent,
-                setCurrentUserContent: setCurrentUserContent}}>
-            {children}
+            }}>
+                {children}
         </userContext.Provider>
     )
 }
