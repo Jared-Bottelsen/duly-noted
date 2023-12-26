@@ -73,6 +73,7 @@ export default function Toolbar({ editor }) {
                             ${ setColorState(bold) }
                             border-2
                             border-dark-accent
+                            hover:bg-cream
                             rounded-md
                             shadow-md
                             shadow-dark-accent
@@ -88,6 +89,7 @@ export default function Toolbar({ editor }) {
                             ${ setColorState(italic) }
                             border-2
                             border-dark-accent
+                            hover:bg-cream
                             rounded-md
                             shadow-md
                             shadow-dark-accent
