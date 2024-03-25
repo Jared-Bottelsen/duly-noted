@@ -19,15 +19,15 @@ export const folderRouter  = t.router({
         return (
             prisma.folder.update({
                 where: {
-                id: input.id,
+                    id: input.id,
                 },
                 data: {
-                folders: {
-                    create: {
-                    name: input.name,
-                    isFolder: input.isFolder,
-                    }
-                }          
+                    folders: {
+                        create: {
+                            name: input.name,
+                            isFolder: input.isFolder,
+                        }
+                    }          
                 }
             })
         )
@@ -37,10 +37,10 @@ export const folderRouter  = t.router({
         return (
             prisma.folder.update({
                 where: {
-                id: input.id
+                    id: input.id
                 },
                 data: {
-                name: input.name
+                    name: input.name
                 }
             })
         )
@@ -50,7 +50,7 @@ export const folderRouter  = t.router({
         return (
             prisma.folder.delete({
                 where: {
-                id: input.id
+                    id: input.id
                 }
             })
         )
