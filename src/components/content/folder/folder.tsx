@@ -67,6 +67,7 @@ export default function Folder({
             >
                 <button
                     onClick={() => toggle(id)} 
+                    data-testid="toggle-button"
                     className='
                         flex
                         gap-2
@@ -78,7 +79,7 @@ export default function Folder({
                 <div className="flex justify-start">
                     <div className="flex items-center gap-2">
                         <FaFolderOpen className=" text-main"/>
-                        <p>{folder.name}</p> 
+                        <p data-testid="folder-name">{folder.name}</p> 
                     </div>
                 </div>
                 </button>
@@ -88,6 +89,7 @@ export default function Folder({
                             <IconButton
                                 sx={{ padding: '5px' }} 
                                 onClick={handleShowActionsMenu}
+                                data-testid="triple-dot-button"
                             >
                                 <BsThreeDots className='text-light-teal self-center'/>
                             </IconButton>
