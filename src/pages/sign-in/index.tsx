@@ -1,5 +1,4 @@
 import { authOptions } from '../api/auth/[...nextauth]';
-import { FaGithub } from "react-icons/fa";
 import { getProviders, signIn } from 'next-auth/react';
 import { getServerSession } from 'next-auth/next';
 import { GetServerSidePropsContext, InferGetServerSidePropsType } from 'next';
@@ -39,10 +38,6 @@ function Signin({ providers }: InferGetServerSidePropsType<typeof getServerSideP
                                         </button>
                                     );
                                 })}
-                                <button className='github-button text-light-shade text-xl font-bold'>
-                                    <FaGithub className='text-3xl m-auto' />
-                                    <span className='mr-auto'>Sign in With Github</span>
-                                </button>
                             </div>
                     </section>
                 </div>
